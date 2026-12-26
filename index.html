@@ -99,7 +99,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-c
 [data-new]::after{content:"nouveau";display:none;margin-left:8px;padding:1px 8px;border-radius:99px;background:#be35dd;color:#fff;font-size:13px;font-weight:600;vertical-align:1px}
 .shownew [data-new]::after{display:inline-block}
 @media(max-width:1099px){#wide{display:none}
-.who{display:grid;grid-template-columns:repeat(4,auto);gap:6px;padding:10px 16px;position:sticky;top:0;z-index:5;background:var(--stage)}
+.who{display:flex;overflow-x:auto;gap:6px;padding:10px 16px;position:sticky;top:0;z-index:5;background:var(--stage)}
 .stage{display:block;padding:0 16px 8px}.dev{display:none;height:auto;max-width:560px;margin:auto}.dev.on{display:flex}.desk{max-width:none}
 .screen{border-width:2px;border-radius:20px;min-height:480px}.play{display:grid;gap:8px}.steps{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}.more{overflow-x:auto}.more span{margin-left:0}.play button{font-size:14px;line-height:1.25;padding:6px 10px}}
 @media(max-width:560px){.cols{display:flex;flex-direction:column;align-items:stretch}.body{padding-inline:14px}.tabs{padding-inline:8px}td,th{padding:8px 2px}}
@@ -154,6 +154,19 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-c
 @media(max-width:700px){#obs{padding-inline:12px}.sp{grid-template-columns:44px minmax(0,1fr) 58px;gap:2px 8px}.sp .bx{grid-column:1/-1;order:9}#obs .lg button{grid-template-columns:100px 44px minmax(0,1fr)}#obs .lg button>span:last-child{grid-column:1/-1}}
 #obs .flash{animation:fo 1.6s}@keyframes fo{0%,45%{background:#7d2a97;box-shadow:0 0 0 5px #7d2a97;border-radius:4px}}
 </style>
+<style>
+#hd{display:none;max-width:1540px;margin:auto;padding:16px 20px 32px}.hd #hd{display:block}.hd .stage,.hd .feed{display:none}
+.hk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.hk div{background:#fff;border-radius:12px;padding:10px 14px}.hk b{display:block;font-size:24px;line-height:1.2}
+.hb2{display:grid;gap:14px;grid-template-columns:minmax(300px,400px) minmax(0,1fr);align-items:start}
+.hl{display:grid;gap:8px}.hl button{display:grid;gap:3px;text-align:left;padding:12px 14px;border-color:#fff}.hl button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:400;border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}.hl b{font-size:16px;line-height:1.3}
+.hc{background:#fff;border-radius:14px;padding:18px;display:grid;gap:16px}.hc h2{font-size:22px}.hc blockquote{margin:0;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:16px}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.hf div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.hr{border:1px dashed #a98bb8;border-radius:10px;padding:10px 12px;font-size:15px}
+.hh{list-style:none;margin:0;padding:0;display:grid;gap:2px}.hh li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.hh li:first-child{border-top:0}.hh span:first-child{color:var(--purple);font-weight:600}
+.hback{display:none}
+@media(max-width:1099px){.hb2{display:block}.pick .hl,.pick .hfil,.pick .hk{display:none}.hb2:not(.pick) .hc{display:none}.hback{display:inline-block;justify-self:start}#hd{padding-inline:12px}.hk{grid-template-columns:1fr 1fr}}
+</style>
+<section id="hd" aria-label="Support"></section>
 <section id="obs" aria-label="Observabilité"></section>
 <section class="feed"><h2>Ce que fait l’API en même temps</h2><p class="grey">Les événements marqués « nouveau » n’existent pas encore dans mon code.</p><ol id="feed"></ol></section>
 <div id="toast" role="status"></div><div id="tip" aria-hidden="true"></div>
@@ -279,7 +292,7 @@ function fresh(){
   ledger.sort((a,b)=>a.day-b.day);
   const T=[[1000,1289,8,'Merci pour le conseil du vin !'],[500,1271,3],[800,1262,11],[2000,1249,6,'Très belle soirée, service parfait.'],[300,1236,2],[1000,1221,9],[500,1206,4]],M=[[500,858,5,'Le plat du jour était parfait.'],[200,846,3],[1000,829,7],[500,812,10],[800,793,2],[300,771,4]];
   return {run:1,tab:'client',mtab:'service',etab:'home',emp:'alice',lang:'fr',showNew:false,day:0,clock:1300,closed:false,seq:100,
-    rule,draft:structuredClone(RULE),nextRule:null,roles:structuredClone(ROLES),edit:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,hours:{midi:{from:690,to:900},soir:{from:1110,to:1470}},open:openDays()},team,past:[],late:[],obs:false,ot:'m',q:'',traces:[],olog:[],tr:null,lq:'',lv:'all',fired:{},view:'soir',svf:'all',days:7,pick:null,wide:false,
+    rule,draft:structuredClone(RULE),nextRule:null,roles:structuredClone(ROLES),edit:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,hours:{midi:{from:690,to:900},soir:{from:1110,to:1470}},open:openDays()},team,past:[],late:[],obs:false,hd:false,hs:null,reserve:20000,ot:'m',q:'',traces:[],olog:[],tr:null,lq:'',lv:'all',fired:{},view:'soir',svf:'all',days:7,pick:null,wide:false,
     tips:[...T.map(x=>[...x.slice(0,3),x[3]||'','soir']),...M.map(x=>[...x.slice(0,3),x[3]||'','midi'])].map(([c,t,table,msg,sv],i)=>({id:'t'+(90-i),c,to:'all',table,t,sv,st:'ok',msg})),
     closings,ledger,requests:[],inc:null,fix:null,
     cl:{step:'form',c:500,other:'',to:'all',who:null,pay:'phone',tip:null,msg:'',sent:false,receipt:false},
@@ -294,7 +307,7 @@ const note=(e,d,isNew)=>{S.log.unshift({t:S.clock,e,d,isNew:!!isNew});S.log.leng
 let toastTimer;
 const say=t=>{S.toast=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{S.toast='';$('toast').textContent=''},4200)};
 const later=(ms,f)=>{const run=S.run;setTimeout(()=>{if(S.run===run){f();draw()}},ms)};
-const go=tab=>{if(S.obs)return;S.tab=tab;if(matchMedia('(max-width:1099px)').matches)requestAnimationFrame(()=>$('stage').scrollIntoView())};
+const go=tab=>{if(S.obs||S.hd)return;S.tab=tab;if(matchMedia('(max-width:1099px)').matches)requestAnimationFrame(()=>$('stage').scrollIntoView())};
 
 /* ---------- observabilité : traces, logs, métriques, alertes (simulés) ---------- */
 const hex=n=>((n*2654435761)>>>0).toString(16).padStart(8,'0');
@@ -502,6 +515,95 @@ function payout(id){
 }
 const toMin=v=>{const [h,m]=v.split(':').map(Number);return (h<6?h+24:h)*60+m};
 
+/* ---------- support : client, restaurant, employé ---------- */
+const WHO={client:'Client',restaurant:'Restaurant',employe:'Employé'};
+const caseBy=id=>S.hs.cases.find(c=>c.id===id)||liveCases().find(c=>c.id===id);
+/* un montant différent arrivé pendant la démo ouvre un dossier tout seul */
+const liveCases=()=>[...S.tips,...S.late].filter(t=>t.st==='held').map(t=>({id:'live-'+t.id,kind:'live',tip:t.id,who:'client',name:`Table ${t.table}, ${hm(t.t)}`,title:'Montant différent, à décider',say:'Dossier ouvert par le système, avant même que le client appelle.',st:'new',facts:[['Demandé',eur(t.c)],['Débité par le PSP',eur(t.recv)],['Partage','bloqué']],rule:'Un montant différent n’est jamais partagé avant une décision.',log:[['Système','tip.anomaly amount_mismatch']]}));
+const allCases=()=>[...liveCases(),...S.hs.cases];
+const toDo=()=>S.hs?allCases().filter(c=>c.st!=='done').length:0;
+const lg=(c,who,t)=>{c.log.push([who,t])};
+const waitFor=(c,msec,f)=>{c.st='wait';later(msec,()=>{c.st='new';f()})};
+const closeCase=(c,t)=>{c.st='done';c.end=t;lg(c,'Support','Dossier fermé, la personne est prévenue.');note('support.case_closed',`${c.kind} · ${c.id}`,1)};
+/* un remboursement a sa clé : un double clic ne rembourse pas deux fois */
+const refund=(c,cents,after)=>{lg(c,'Support',`Rembourse ${eur(cents)}, clé refund-${c.id}`);note('refund.created',`${eur(cents)} · Idempotency-Key refund-${c.id}`,1);waitFor(c,1500,()=>{lg(c,'PSP',`Webhook : remboursement de ${eur(cents)} confirmé`);note('refund.succeeded',`${eur(cents)} · source: webhook`,1);after()})};
+/* ajoute un pourboire retrouvé : dans la journée si elle est ouverte, sinon en ajustement */
+function addFound(cents,table,t){
+  const x={id:'t'+(++S.seq),c:cents,to:'all',table,t,sv:'soir',st:'ok',src:'reconciliation',msg:''};
+  if(S.day===0&&!S.closed){S.tips.push(x);S.tips.sort((a,b)=>b.t-a.t);return 'Il est dans le partage de ce soir.'}
+  const p=S.past.find(p=>p.d===0);if(p){Object.assign(x,{day:0,team:p.team,rule:p.rule});S.late.push(x);settle(x)}
+  return 'La journée était clôturée : c’est un ajustement.';
+}
+const SUP={
+  live:{a:()=>[['ok','Accepter le montant débité',1],['back','Tout rembourser']],ok:c=>decide(c.tip,true),back:c=>decide(c.tip,false)},
+  amount:{a:c=>c.step?[['diff','Rembourser 45,00 €',1],['all','Rembourser 50,00 €']]:[['ask','Demander au PSP',1]],
+    ask:c=>{lg(c,'Support','Demande le vrai montant au PSP');waitFor(c,1100,()=>{c.step=1;lg(c,'PSP','50,00 € débités sur la carte')})},
+    diff:c=>refund(c,4500,()=>closeCase(c,'Le client a payé 5,00 €, comme prévu. '+addFound(500,4,1296))),
+    all:c=>refund(c,5000,()=>closeCase(c,'Le client a tout récupéré. Rien n’est partagé.'))},
+  double:{a:()=>[['one','Rembourser le deuxième',1],['two','Ce sont deux vrais pourboires']],
+    one:c=>refund(c,1000,()=>{S.reserve-=1000;lg(c,'Système','Réserve du restaurant : 10,00 € en moins');closeCase(c,'Le client est remboursé. Les parts déjà données ne changent pas.')}),
+    two:c=>{lg(c,'Client','Confirme : un pour lui, un pour son ami');closeCase(c,'Rien à rembourser.')}},
+  pending:{a:()=>[['ask','Demander au PSP',1]],
+    ask:c=>{lg(c,'Support','Demande le statut au PSP');waitFor(c,1200,()=>{lg(c,'PSP','succeeded, 8,00 €');closeCase(c,'Le paiement est confirmé, le client ne repaie pas. '+addFound(800,2,1291))})}},
+  dispute:{a:()=>[['proof','Envoyer les preuves',1],['lose','Accepter la perte']],
+    proof:c=>{lg(c,'Support','Envoie le reçu, l’heure, la table et la clé de paiement');waitFor(c,1700,()=>{lg(c,'Banque','Preuves acceptées');closeCase(c,'Contestation gagnée. L’argent reste au restaurant.')})},
+    lose:c=>{S.reserve-=2000;lg(c,'Système','Réserve du restaurant : 20,00 € en moins');closeCase(c,'La réserve paie. L’employé garde sa part.')}},
+  forgot:{a:c=>[['fix',`Le restaurant complète ${eur(c.due)}`,1],['no',`${c.first} n’était pas là`]],
+    fix:c=>{S.reserve-=c.due;const id='c'+(++S.seq);S.closings.unshift({id,day:c.day,sv:'soir',adj:true,total:c.due,n:0,rule:c.rl,shares:{[c.emp]:c.due}});S.ledger.push({id:'l'+(++S.seq),emp:c.emp,kind:'adj',c:c.due,day:c.day,sv:'soir'});lg(c,'Gérant','D’accord, le restaurant paie');lg(c,'Système',`Ligne d’ajustement : ${eur(c.due)} pour ${c.first}`);note('closing.adjusted',`${eur(c.due)} · soir, ${c.first}`,1);closeCase(c,`${c.first} a sa part. Les autres ne perdent rien.`)},
+    no:c=>{lg(c,'Gérant','S’est trompé de jour');closeCase(c,'Aucun changement.')}},
+  gap:{a:c=>c.step?[['link','Rattacher et confirmer',1]]:[['find','Chercher le paiement',1]],
+    find:c=>{lg(c,'Support','Compare les paiements du PSP avec la base');waitFor(c,1200,()=>{c.step=1;lg(c,'Système','Trouvé : pay_7f21, webhook reçu avant que le pourboire existe');c.facts=[...c.facts,['Paiement trouvé','pay_7f21, 10,00 €']]})},
+    link:c=>{lg(c,'Support','Rattache pay_7f21 au bon pourboire');closeCase(c,'Les deux totaux sont égaux. '+addFound(1000,6,1284))}},
+  access:{a:c=>c.step?[['cut','Couper l’accès',1]]:[['who','Vérifier qui demande',1]],
+    who:c=>{lg(c,'Support','Rappelle le numéro déjà enregistré du propriétaire');waitFor(c,1100,()=>{c.step=1;lg(c,'Propriétaire','Confirme : Marc est parti')})},
+    cut:c=>{lg(c,'Système','Compte de Marc désactivé, sessions fermées');note('manager.access_revoked','marc',1);closeCase(c,'Marc ne peut plus entrer. Tout ce qu’il a fait reste dans l’historique.')}},
+  iban:{a:c=>c.step?[['again','Relancer le virement',1]]:[['ask','Demander un nouvel IBAN',1]],
+    ask:c=>{lg(c,'Support','Envoie un lien dans l’application de Bruno');waitFor(c,1500,()=>{c.step=1;person('bruno').iban='7712';lg(c,'Bruno','Change son IBAN dans son application');lg(c,'Système','Nouveau compte •••• 7712')})},
+    again:c=>{const b=balance('bruno');if(b<=0){closeCase(c,'Le solde de Bruno est déjà versé.');return}payout('bruno');lg(c,'Support',`Relance ${eur(b)} avec une nouvelle clé`);waitFor(c,2700,()=>{lg(c,'PSP','Webhook : virement arrivé');closeCase(c,`${eur(b)} sur le nouveau compte de Bruno.`)})}},
+  kyc:{a:()=>[['ask','Demander une nouvelle photo',1]],
+    ask:c=>{lg(c,'Support','Explique : la photo était floue');waitFor(c,1900,()=>{lg(c,'Sami','Envoie une nouvelle photo au PSP');lg(c,'PSP','Identité vérifiée');person('sami').kyc=true;note('identity.verified','Sami',1);closeCase(c,`Sami peut recevoir ses ${eur(balance('sami'))}.`)})}},
+  lost:{a:c=>c.step?[['back','Rendre le montant',1]]:[['ask','Demander au PSP',1]],
+    ask:c=>{lg(c,'Support','Demande le statut du virement');waitFor(c,1200,()=>{c.step=1;lg(c,'PSP','Rejeté par la banque hier, webhook perdu')})},
+    back:c=>{const p=S.ledger.find(l=>l.id===c.row);if(p&&p.st==='sent'){p.st='failed';S.ledger.push({id:'l'+(++S.seq),emp:'chloe',kind:'back',c:-p.c,day:S.day});note('payout.failed',`${eur(-p.c)} · rendu à Chloé`,1)}lg(c,'Système','Le montant est revenu sur son solde');closeCase(c,'Chloé peut le redemander. Il n’a pas été payé deux fois.')}},
+  share:{a:c=>c.step?[['boss','Envoyer au gérant',1]]:[['show','Montrer le calcul',1]],
+    show:c=>{c.step=1;lg(c,'Support',c.calc);lg(c,'Alice','Je suis restée jusqu’à 1 h')},
+    boss:c=>{lg(c,'Support','Envoie la question au gérant');waitFor(c,1600,()=>{lg(c,'Gérant','Confirme : partie à 0 h 30');closeCase(c,'Le calcul est juste. Alice a la réponse et le détail.')})}}
+};
+function seedHd(st){
+  const keep=S;S=st;
+  const last=st.closings.find(c=>c.sv==='soir'&&!c.adj),x=HIST[last.day],out=st.team.find(p=>!last.shares[p.id]);
+  const team=x.team.map(p=>p.id===out.id?{...p,sh:{...p.sh,soir:{...p.sh.soir,on:true}}}:p),due=compute(x.tips.filter(t=>t.sv==='soir'),crew(team,'soir'),x.rule,last.day+60).out[out.id];
+  const lost=st.ledger.find(l=>l.emp==='chloe'&&l.kind==='payout');if(lost)lost.st='sent';
+  const when=dayName(last.day,{weekday:'long',day:'numeric'}),wallet=sum(st.closings.map(c=>c.total));
+  const C=(id,who,name,title,say,facts,rule,log,more={})=>({id,kind:id,who,name,title,say,facts,rule,log,st:'new',step:0,...more});
+  st.hs={sel:'amount',f:'all',cases:[
+    C('amount','client','Sarah, table 4','On m’a pris 50 € au lieu de 5 €','« Je voulais laisser 5 €. Ma banque montre 50 €. »',[['Demandé','5,00 €'],['Annoncé par le PSP','50,00 €'],['Partage','bloqué']],'Le PSP dit combien la carte a payé. On ne partage rien avant une décision.',[['Système','tip.anomaly amount_mismatch, rien n’est partagé']]),
+    C('double','client','Karim, table 9','J’ai payé deux fois','« La page a rechargé, j’ai payé encore. »',[['Premier','10,00 € à 20:12:04'],['Deuxième','10,00 € à 20:12:51'],['Journée','déjà clôturée']],'Après la clôture, on ne reprend rien aux employés : la réserve du restaurant paie.',[['Système','Deux clés différentes, même carte, même table']]),
+    C('pending','client','Julie, table 2','La page tourne encore','« Est-ce que je dois payer une deuxième fois ? »',[['Montant','8,00 €'],['Statut','en attente'],['Depuis','4 min']],'On ne dit jamais « repayez » avant la réponse du PSP.',[['Système','Webhook pas encore reçu']]),
+    C('dispute','client','Banque du client','Paiement contesté','« Mon client ne reconnaît pas ce paiement. »',[['Montant','20,00 €'],['Date','il y a 6 jours'],['Argent','déjà versé aux employés']],'L’employé ne rembourse jamais. Si on perd, la réserve du restaurant paie.',[['PSP','Contestation ouverte, réponse avant 7 jours']]),
+    C('forgot','restaurant','Gérant du Bistrot',`J’ai oublié ${out.name}, c’est clôturé`,`« ${out.name} travaillait ${when} au soir. »`,[['Service',`${when}, soir`],['Partagé',`${eur(last.total)} à ${Object.keys(last.shares).length}`],[`Part de ${out.name}`,eur(due)]],'Une clôture ne change jamais. On ajoute une ligne d’ajustement.',[['Système','Journée déjà clôturée']],{emp:out.id,first:out.name,due,day:last.day,rl:last.rule}),
+    C('gap','restaurant','Contrôle de la nuit','Il y a 10 € de trop chez le PSP','Dossier ouvert par le contrôle automatique.',[['Chez le PSP',eur(wallet+1000)],['Dans notre registre',eur(wallet)],['Écart','10,00 €']],'Chaque nuit, le PSP et le registre doivent avoir le même total.',[['Système','webhook.orphan : paiement sans pourboire']]),
+    C('access','restaurant','Propriétaire','Un ancien gérant a encore accès','« Marc est parti lundi, coupez son accès. »',[['Compte','marc'],['Dernière connexion','hier, 23:10'],['Droits','clôture et réglages']],'On vérifie qui demande avant de toucher à un accès.',[['Système','Demande reçue par e-mail']]),
+    C('iban','employe','Bruno','Mon virement est refusé','« J’ai changé de banque. »',[['Raison','compte fermé'],['Son argent','rendu sur son solde'],['Compte','•••• 0937']],'Le support ne voit et ne tape jamais un IBAN. L’employé le change lui-même.',[['PSP','payout.failed account_closed']]),
+    C('kyc','employe','Sami','Je ne peux pas recevoir mon argent','« Mon solde est bloqué. »',[['Identité','photo refusée'],['Réservé',eur(balance('sami'))],['Virement','impossible']],'Le PSP vérifie l’identité, pas nous. La part reste réservée.',[['PSP','Document illisible']]),
+    C('lost','employe','Chloé','Virement envoyé, mais pas reçu','« L’application dit en route depuis deux jours. »',[['Montant',lost?eur(-lost.c):'—'],['Statut chez nous','en route'],['Webhook','rien reçu']],'On ne renvoie jamais avant de savoir, sinon on paie deux fois.',[['Système','payout.created, puis plus rien']],{row:lost?.id}),
+    C('share','employe','Alice','Ma part est trop basse','« Hier j’ai travaillé plus que ça. »',[['Service',`${when}, soir`],['Sa part',eur(last.shares.alice||0)],['Règle',RULES[last.rule]]],'Le support explique le calcul. Seul le gérant change les heures.',[['Système','Aucune anomalie sur ce service']],{calc:`${eur(last.total)} partagés à ${Object.keys(last.shares).length}, plus les pourboires donnés à une personne`})
+  ]};
+  S=keep;return st;
+}
+function hdView(){
+  const h=S.hs,all=allCases(),list=all.filter(c=>h.f==='all'||c.who===h.f),n=k=>all.filter(c=>c.st===k).length;
+  const wide=!matchMedia('(max-width:1099px)').matches,c=all.find(x=>x.id===h.sel)||(wide?list[0]:null),tag=c=>`<span class="tag ${{new:'bad',wait:'wait',done:'ok'}[c.st]}">${{new:'à traiter',wait:'on attend',done:'réglé'}[c.st]}</span>`;
+  return `<div class="oh"><div><h2 data-new>Support</h2><p style="font-size:15px">Les problèmes d’argent et de compte, au même endroit.</p></div><p style="font-size:14px">Dossiers simulés. Chaque action est notée et reliée aux trois écrans.</p></div>
+  <div class="${c&&(wide||h.sel)?'pick ':''}hb2" style="display:block"><div class="hk"><div><span class="grey">À traiter</span><b class="num" data-k="h-new">${n('new')}</b></div><div><span class="grey">On attend</span><b class="num">${n('wait')}</b></div><div><span class="grey">Réglés</span><b class="num" data-k="h-done">${n('done')}</b></div><div><span class="grey">Réserve du restaurant</span><b class="num" data-k="h-res">${eur(S.reserve)}</b></div></div>
+  <div class="wrap hfil" style="margin-bottom:12px" role="group" aria-label="Qui">${[['all','Tous'],...Object.entries(WHO)].map(([k,l])=>`<button data-a="hfil:${k}" aria-pressed="${h.f===k}">${l} <span class="grey">${all.filter(c=>(k==='all'||c.who===k)&&c.st!=='done').length}</span></button>`).join('')}</div></div>
+  <div class="hb2 ${h.sel?'pick':''}"><div class="hl">${list.map(x=>`<button data-a="hsel:${x.id}" aria-pressed="${c===x}"><span class="row"><span class="grey">${WHO[x.who]} · ${x.name}</span>${tag(x)}</span><b>${x.title}</b></button>`).join('')||'<p>Aucun dossier ici.</p>'}</div>
+  ${c?`<article class="hc"><button class="hback" data-a="hsel:">← Tous les dossiers</button><div><p class="row"><span class="grey">${WHO[c.who]} · ${c.name}</span>${tag(c)}</p><h2 style="margin-top:4px">${c.title}</h2></div><blockquote>${c.say}</blockquote>
+    <div><h3 style="margin-bottom:8px">Ce qu’on sait</h3><div class="hf">${c.facts.map(([l,v])=>`<div><span class="grey">${l}</span><br><b>${v}</b></div>`).join('')}</div></div><p class="hr"><b>La règle :</b> ${c.rule}</p>
+    ${c.st==='done'?`<div class="box" style="background:var(--okbg);border-color:var(--okbg)"><b>Réglé</b><p>${c.end}</p></div>`:c.st==='wait'?'<div class="row" style="justify-content:flex-start"><div class="ring" style="margin:0;width:28px;height:28px;border-width:4px"></div><span>On attend la réponse…</span></div>':`<div class="wrap">${SUP[c.kind].a(c).map(([k,l,p])=>`<button class="${p?'go':''}" data-a="hdo:${c.id}:${k}">${l}</button>`).join('')}</div>`}
+    <div><h3 style="margin-bottom:4px">Historique</h3><ol class="hh">${c.log.map(([w,t])=>`<li><span>${w}</span><span>${t}</span></li>`).join('')}</ol></div></article>`:''}</div>`;
+}
+
 /* ---------- écran du client ---------- */
 const TXT={fr:{table:'Table 12',bill:'Votre addition',midi:'Ce midi',soir:'Ce soir',shut:'Le restaurant est fermé pour l’instant. Votre pourboire est gardé, et l’équipe le recevra.',round:'Arrondir à 50 €',other:'Autre montant (€)',who:'Pour qui ?',all:'Toute l’équipe',salle:'La salle',bar:'Le bar',one:'Une personne',pick:'Qui voulez-vous remercier ?',full:'reçoit tout.',half:'reçoit # %, l’équipe partage le reste.',how:'Payer avec',phone:'Mon téléphone',phone2:'Apple Pay, Google Pay',card:'Ma carte',pay:'Payer',wait:'Paiement en cours…',slow:'Nous vérifions avec votre banque',slow2:'Ne payez pas une deuxième fois. Cette page se met à jour toute seule.',held:'Paiement reçu, montant à vérifier',held2:'Le restaurant regarde et vous répond.',err:'Le paiement n’est pas passé',err2:'Vous n’avez pas été débité. Vous pouvez réessayer.',retry:'Réessayer',ref:'Vous êtes remboursé',ref2:'Le restaurant a annulé ce paiement.',thanks:'Merci !',goes:'vont à',word:'Un mot pour ',team:'l’équipe',send:'Envoyer',sent:'Message envoyé à ',receipt:'Voir mon reçu',again:'Nouveau pourboire',title:'Un pourboire pour l’équipe ?'},
 en:{table:'Table 12',bill:'Your bill',midi:'At lunch today',soir:'Tonight',shut:'The restaurant is closed right now. Your tip is kept, and the team will receive it.',round:'Round up to €50',other:'Other amount (€)',who:'Who is it for?',all:'Whole team',salle:'Service',bar:'Bar',one:'One person',pick:'Who would you like to thank?',full:'receives all of it.',half:'receives #%, the team shares the rest.',how:'Pay with',phone:'My phone',phone2:'Apple Pay, Google Pay',card:'My card',pay:'Pay',wait:'Payment in progress…',slow:'We are checking with your bank',slow2:'Please do not pay twice. This page updates by itself.',held:'Payment received, amount to check',held2:'The restaurant is looking into it.',err:'The payment did not go through',err2:'You have not been charged. You can try again.',retry:'Try again',ref:'You have been refunded',ref2:'The restaurant cancelled this payment.',thanks:'Thank you!',goes:'for',word:'A word for ',team:'the team',send:'Send',sent:'Message sent to ',receipt:'See my receipt',again:'New tip',title:'A tip for the team?'}};
@@ -593,7 +695,7 @@ function gCheck({held,wait,lost}){
 }
 function payroll(){return S.team.map(p=>{const m=S.closings.filter(c=>c.shares[p.id]);return {p,n:m.filter(c=>!c.adj).length,c:sum(m.map(c=>c.shares[p.id]))}})}
 function gClosings(){
-  return `<div class="cols"><div><h2>Services clôturés</h2><div class="list" style="margin-top:6px">${S.closings.map((c,i)=>`<details id="${c.id}" ${i===0?'open':''}><summary><span>${esc(dayName(c.day,{weekday:'long',day:'numeric'}))}, ${c.sv}${c.adj?' <span class="tag p">ajustement</span>':''}<br><span class="grey">${c.n} pourboire${c.n>1?'s':''} · ${RULES[c.rule].toLowerCase()}</span></span><b class="num">${eur(c.total)}</b></summary>${Object.entries(c.shares).map(([id,v])=>`<p class="row grey" style="padding:3px 0"><span>${person(id).name}</span><span class="num">${eur(v)}</span></p>`).join('')}</details>`).join('')}</div></div>
+  return `<div class="cols"><div><h2>Services clôturés</h2><div class="list" style="margin-top:6px">${S.closings.map((c,i)=>`<details id="${c.id}" ${i===0?'open':''}><summary><span>${esc(dayName(c.day,{weekday:'long',day:'numeric'}))}, ${c.sv}${c.adj?' <span class="tag p">ajustement</span>':''}<br><span class="grey">${c.n?`${c.n} pourboire${c.n>1?'s':''}`:'payé par le restaurant'} · ${RULES[c.rule].toLowerCase()}</span></span><b class="num">${eur(c.total)}</b></summary>${Object.entries(c.shares).map(([id,v])=>`<p class="row grey" style="padding:3px 0"><span>${person(id).name}</span><span class="num">${eur(v)}</span></p>`).join('')}</details>`).join('')}</div></div>
     <div class="box"><h3 data-new>Export pour la paie</h3><table><thead><tr><th>Personne</th><th>Services</th><th>Total</th></tr></thead><tbody>${payroll().map(x=>`<tr><td>${x.p.name}</td><td>${x.n}</td><td class="num"><b>${eur(x.c)}</b></td></tr>`).join('')}</tbody></table><button data-a="copy">Copier pour la paie</button><p class="grey">Le même total que les clôtures, au centime.</p></div></div>`;
 }
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -721,25 +823,27 @@ function draw(){
   document.body.classList.toggle('shownew',S.showNew);
   const mx=$('more')?.scrollLeft||0,nowT=times().filter(([t])=>t<=S.clock+3).at(-1)||times()[0];
   $('play').innerHTML='<div class="steps">'+[['s1','1. Le client laisse 10 €'],['s2',`2. Il est ${S.cfg.dayEnd} h, on clôture`],['s3','3. L’employé reçoit']].map(([a,l])=>`<button class="go" data-a="${a}">${l}</button>`).join('')
-    +'</div><div class="more" id="more">'+(S.obs?'':'<span>Incidents</span>')+(S.obs?[]:[['webhook','Webhook perdu'],['amount','Montant différent'],['bank','Virement refusé']]).map(([k,l])=>`<button data-a="inc:${k}" aria-pressed="${S.inc===k}">${l}</button>`).join('')
-    +`<button data-a="obs" aria-pressed="${S.obs}">${S.obs?'Revenir aux trois écrans':'Observabilité'}</button><label class="at"><span>Il est</span><select id="clock" data-c="clock" aria-label="Heure de la démo">${S.closed?`<option value="" selected>${hm(S.clock)}, journée clôturée</option>`:''}${times().map(([t,l])=>`<option value="${t}" ${!S.closed&&l===nowT[1]?'selected':''}>${l}</option>`).join('')}</select></label><button data-a="shownew" aria-pressed="${S.showNew}">Nouveautés</button><button data-a="reset">Recommencer</button></div>`;$('more').scrollLeft=mx;
-  $('who').innerHTML=[['client','Client'],['gerant','Gérant'],['employe','Employé'],['obs','Observabilité']].map(([k,l])=>`<button style="padding-inline:4px;font-size:14px" data-a="tab:${k}" aria-current="${S.tab===k}">${l}</button>`).join('');
-  document.body.classList.toggle('obs',S.obs);if(S.obs)$('obs').innerHTML=nb(obsView());
+    +'</div><div class="more" id="more">'+(S.obs||S.hd?'':'<span>Incidents</span>')+(S.obs||S.hd?[]:[['webhook','Webhook perdu'],['amount','Montant différent'],['bank','Virement refusé']]).map(([k,l])=>`<button data-a="inc:${k}" aria-pressed="${S.inc===k}">${l}</button>`).join('')
+    +`<button data-a="hd" aria-pressed="${S.hd}">${S.hd?'Revenir aux trois écrans':`Support${toDo()?` <span class="dot">${toDo()}</span>`:''}`}</button><button data-a="obs" aria-pressed="${S.obs}">${S.obs?'Revenir aux trois écrans':'Observabilité'}</button><label class="at"><span>Il est</span><select id="clock" data-c="clock" aria-label="Heure de la démo">${S.closed?`<option value="" selected>${hm(S.clock)}, journée clôturée</option>`:''}${times().map(([t,l])=>`<option value="${t}" ${!S.closed&&l===nowT[1]?'selected':''}>${l}</option>`).join('')}</select></label><button data-a="shownew" aria-pressed="${S.showNew}">Nouveautés</button><button data-a="reset">Recommencer</button></div>`;$('more').scrollLeft=mx;
+  $('who').innerHTML=[['client','Client'],['gerant','Gérant'],['employe','Employé'],['hd','Support'],['obs','Observabilité']].map(([k,l])=>`<button style="flex:1 0 auto;padding-inline:12px;font-size:14px" data-a="tab:${k}" aria-current="${S.tab===k}">${l}</button>`).join('');
+  document.body.classList.toggle('obs',S.obs);document.body.classList.toggle('hd',S.hd);if(S.hd)$('hd').innerHTML=nb(hdView());if(S.obs)$('obs').innerHTML=nb(obsView());
   document.querySelectorAll('.dev').forEach(d=>d.classList.toggle('on',d.dataset.dev===S.tab));
   $('stage').classList.toggle('wide',S.wide);$('wide').textContent=S.wide?'Voir les trois écrans':'Agrandir';
   $('emp').innerHTML=S.team.map(p=>`<option value="${p.id}" ${p.id===S.emp?'selected':''}>${p.name}${p.off?' (parti)':''}</option>`).join('');
   put('client',client());put('gerant',gerant());put('employe',employe());
   $('feed').innerHTML=S.log.slice(0,7).map(l=>`<li><span>${hm(l.t)}</span><b>${esc(l.e)}</b><span>${esc(l.d)}${l.isNew?' <em>nouveau</em>':''}</span></li>`).join('');
   $('toast').textContent=S.toast;
+  if(S.tab==='hd'||S.tab==='obs')$('who').scrollLeft=999;
   const cur={};document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;cur[k]=e.textContent;if(k in seen&&seen[k]!==cur[k])e.classList.add('flash')});seen={...seen,...cur};
   const back=fid?$(fid):fa?document.querySelector(`[data-a="${CSS.escape(fa)}"]`):null;
   if(back&&back!==document.activeElement){back.focus({preventScroll:true});if(pos!=null)try{back.setSelectionRange(pos,pos)}catch{}}
 }
 const newForm=()=>{Object.assign(S.cl,{step:'form',c:S.cfg.presets[1],other:'',to:'all',who:null,tip:null,msg:'',sent:false,receipt:false})};
 const ACT={
-  tab:k=>{S.obs=k==='obs';if(S.obs){S.tab=k;scrollTo(0,0)}else go(k)},obs:()=>{S.obs=!S.obs;S.tab=S.obs?'obs':'gerant';scrollTo(0,0)},trace:id=>{S.tr=id;S.ot='t'},noop:()=>{},q:v=>{S.q=v||'';if(v)scrollTo({top:0})},only:id=>{S.lq=id;S.lv='all'},ot:k=>{S.ot=k;const B=S.traces.find(t=>t.why);if(B){S.tr=B.id;if(k==='l'&&!S.lq)S.lq=B.id}},retry:()=>{S.cl.step='form';pay()},
+  tab:k=>{S.obs=k==='obs';S.hd=k==='hd';if(S.hd)S.hs.sel=null;if(S.obs||S.hd){S.tab=k;scrollTo(0,0)}else go(k)},obs:()=>{S.obs=!S.obs;S.hd=false;S.tab=S.obs?'obs':'gerant';scrollTo(0,0)},
+  hd:()=>{S.hd=!S.hd;S.obs=false;S.tab=S.hd?'hd':'gerant';scrollTo(0,0)},hsel:id=>{S.hs.sel=id||null;if(matchMedia('(max-width:1099px)').matches)scrollTo(0,0)},hfil:k=>{S.hs.f=k},hdo:(id,k)=>{const c=caseBy(id);if(c&&c.st==='new')SUP[c.kind][k](c)},trace:id=>{S.tr=id;S.ot='t'},noop:()=>{},q:v=>{S.q=v||'';if(v)scrollTo({top:0})},only:id=>{S.lq=id;S.lv='all'},ot:k=>{S.ot=k;const B=S.traces.find(t=>t.why);if(B){S.tr=B.id;if(k==='l'&&!S.lq)S.lq=B.id}},retry:()=>{S.cl.step='form';pay()},
   prob:k=>{if(['wait','slow'].includes(S.cl.step))return say('Un paiement est déjà en cours : attendez quelques secondes.');S.ot='m';S.q='';S.lq='';S.lv='all';if(k==='bank'){const p=[person(S.emp),...S.team].find(p=>p.kyc&&!p.off&&balance(p.id)>0);if(!p)return say('Aucun solde à verser. Cliquez sur Recommencer.');S.inc='bank';return payout(p.id)}newForm();S.cl.c=1000;S.inc=k;pay()},lv:k=>{S.lv=k},clearlog:()=>{S.lq=''},mtab:k=>{S.mtab=k},etab:k=>{S.etab=k},lang:k=>{S.lang=k},shownew:()=>{S.showNew=!S.showNew},
-  reset:()=>{const run=S.run+1,o=S.obs;S=seedObs(fresh());S.run=run;if(o){S.obs=true;S.tab='obs'}seen={}},
+  reset:()=>{const run=S.run+1,o=S.obs,h=S.hd;S=seedHd(seedObs(fresh()));S.run=run;if(o){S.obs=true;S.tab='obs'}if(h){S.hd=true;S.tab='hd'}seen={}},
   inc:k=>{S.inc=S.inc===k?null:k;if(S.inc)say(k==='bank'?'Le prochain virement sera refusé. Allez chez l’employé.':'Le prochain paiement aura ce problème. Payez côté client.')},
   s1:()=>{S.wide=false;if(['wait','slow'].includes(S.cl.step))return;newForm();S.cl.c=1000;S.mtab='service';go('client');pay()},
   s2:()=>{S.mtab='service';S.etab='home';go('gerant');S.closed?say('Déjà clôturé. Ouvrez le service suivant ou faites payer un client.'):closeDay()},
@@ -783,7 +887,7 @@ document.addEventListener('change',e=>{if(e.target.id==='emp'){S.emp=e.target.va
 document.addEventListener('input',e=>{if(e.target.dataset?.i==='msg')S.cl.msg=e.target.value;if(e.target.id==='other'){CHG.other(e.target.value);const b=document.querySelector('#client [data-a=pay]');if(b)b.textContent=b.textContent.split(' · ')[0]+' · '+eur(S.cl.c||0)}});
 const tip=e=>{const t=e.target.closest?.('[data-tip]'),el=$('tip');el.textContent=t?t.dataset.tip:'';if(!t)return;const b=t.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientX?e.clientY:b.top;el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x-el.offsetWidth/2))+'px';el.style.top=Math.max(8,y-el.offsetHeight-14)+'px'};
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')tip(e)});document.addEventListener('focusin',tip);document.addEventListener('focusout',()=>{$('tip').textContent=''});
-S=seedObs(fresh());
+S=seedHd(seedObs(fresh()));
 draw();
 }
 </script>
