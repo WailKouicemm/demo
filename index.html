@@ -156,15 +156,28 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-c
 </style>
 <style>
 #hd{display:none;max-width:1540px;margin:auto;padding:16px 20px 32px}.hd #hd{display:block}.hd .stage,.hd .feed{display:none}
-.hk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.hk div{background:#fff;border-radius:12px;padding:10px 14px}.hk b{display:block;font-size:24px;line-height:1.2}
-.hb2{display:grid;gap:14px;grid-template-columns:minmax(300px,400px) minmax(0,1fr);align-items:start}
-.hl{display:grid;gap:8px}.hl button{display:grid;gap:3px;text-align:left;padding:12px 14px;border-color:#fff}.hl button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:400;border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}.hl b{font-size:16px;line-height:1.3}
-.hc{background:#fff;border-radius:14px;padding:18px;display:grid;gap:16px}.hc h2{font-size:22px}.hc blockquote{margin:0;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:16px}
-.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.hf div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.hr{border:1px dashed #a98bb8;border-radius:10px;padding:10px 12px;font-size:15px}
-.hh{list-style:none;margin:0;padding:0;display:grid;gap:2px}.hh li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.hh li:first-child{border-top:0}.hh span:first-child{color:var(--purple);font-weight:600}
+.hbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.hbar input{flex:1 1 220px;max-width:380px}.hbar select{width:auto}
+.hb2{display:grid;gap:14px;grid-template-columns:330px minmax(0,1fr);align-items:start}
+.mo{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.hl{background:#fff;border-radius:12px;overflow:hidden}.hl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:15px}.hl button:last-child{border-bottom:0}.hl button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:400;box-shadow:inset 4px 0 0 var(--purple)}.hl b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl .grey{font-size:13px}
+.hc{background:#fff;border-radius:12px;padding:16px;container-type:inline-size;min-width:0}.hc h2{font-size:20px}.hc h3{font-size:16px;margin:0 0 6px}
+.hg,.hg>div{display:flex;flex-direction:column;gap:18px;min-width:0}.hg>div{display:contents}.hg section{min-width:0}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}
+@container(min-width:860px){.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}.hg>div{display:flex}}
+.hm{white-space:pre-line;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.ck{table-layout:fixed}.ck td,.ck th{text-align:left;vertical-align:top;padding:7px 8px 7px 0;overflow-wrap:anywhere}.ck td{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}.ck td:first-child,.ck th:first-child{width:29%;font-family:inherit;font-size:14px}.ck th,.ck th:first-child{font-size:13px}.ck tr.df td{background:#fff1c9}
+.ha{display:flex;flex-wrap:wrap;gap:8px}.ha button{min-height:42px;font-size:15px;padding:6px 14px}.ha .no{color:var(--grey);background:#f6f3f8;border-color:var(--line)}
+.fo{border:1px solid var(--purple);border-radius:10px;padding:12px;margin-top:10px;display:grid;gap:10px}.fo label{display:grid;gap:4px;font-size:14px}.fo p{font-size:14px}.fo .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mh{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;text-align:center;font-size:13px;line-height:1.25;font-weight:600;align-items:end}.mh.bl{font-weight:700;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.mb{position:relative;padding:4px 0 8px}.mb>u{position:absolute;top:0;bottom:0;border-left:1px dashed #cbbdd4}.mm{position:relative;padding:7px 0 3px}.mm p{font-size:14px;display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;background:#fff}
+.ar{position:relative;height:18px}.ar i{position:absolute;top:8px;border-top:2px solid var(--purple)}.ar i::before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--purple);top:-5px}.ar i::after{content:"";position:absolute;top:-7px;border:6px solid transparent}
+.ar .rt::before{left:-4px}.ar .rt::after{right:-2px;border-left:9px solid var(--purple);border-right:0}.ar .lt::before{right:-4px}.ar .lt::after{left:-2px;border-right:9px solid var(--purple);border-left:0}
+.pd .ar i{border-top-style:dashed}.pd .ar b{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:#be35dd;animation:mv 1.3s ease-in-out infinite}@keyframes mv{from{left:var(--a)}to{left:var(--b)}}
+.ko .ar i{border-color:var(--bad);border-top-style:dashed}.ko .ar i::before{background:var(--bad)}.ko .ar .rt::after{border-left-color:var(--bad)}.ko p{color:var(--bad)}
+.ev{border:1px solid var(--line);border-radius:10px;overflow:hidden}.ev button{display:grid;grid-template-columns:114px 34px minmax(0,1fr) 14px;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:38px;padding:6px 10px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}.ev button:last-child{border-bottom:0}.ev .grey{font-size:13px;white-space:nowrap}.ev button span:nth-child(3){overflow-wrap:anywhere}.ev pre{margin:0;padding:10px 12px;background:var(--night);color:#f3ecf7;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .hback{display:none}
-@media(max-width:1099px){.hb2{display:block}.pick .hl,.pick .hfil,.pick .hk{display:none}.hb2:not(.pick) .hc{display:none}.hback{display:inline-block;justify-self:start}#hd{padding-inline:12px}.hk{grid-template-columns:1fr 1fr}}
+@media(max-width:1099px){.hb2{display:block}.pick .hl,.pick .hbar{display:none}.hb2:not(.pick) .hc{display:none}.hback{display:inline-block;margin-bottom:12px}#hd{padding-inline:12px}.hc{padding:14px}.hbar input{max-width:none;flex-basis:100%}}
+@media(max-width:560px){.ev button{grid-template-columns:minmax(0,1fr) auto 14px;gap:0 8px}.ev button span:nth-child(3){grid-column:1/-1;order:4;font-weight:600}}
+@media(prefers-reduced-motion:reduce){.pd .ar b{animation:none;left:var(--b)}}
 </style>
 <section id="hd" aria-label="Support"></section>
 <section id="obs" aria-label="Observabilité"></section>
@@ -515,93 +528,247 @@ function payout(id){
 }
 const toMin=v=>{const [h,m]=v.split(':').map(Number);return (h<6?h+24:h)*60+m};
 
-/* ---------- support : client, restaurant, employé ---------- */
-const WHO={client:'Client',restaurant:'Restaurant',employe:'Employé'};
-const caseBy=id=>S.hs.cases.find(c=>c.id===id)||liveCases().find(c=>c.id===id);
-/* un montant différent arrivé pendant la démo ouvre un dossier tout seul */
-const liveCases=()=>[...S.tips,...S.late].filter(t=>t.st==='held').map(t=>({id:'live-'+t.id,kind:'live',tip:t.id,who:'client',name:`Table ${t.table}, ${hm(t.t)}`,title:'Montant différent, à décider',say:'Dossier ouvert par le système, avant même que le client appelle.',st:'new',facts:[['Demandé',eur(t.c)],['Débité par le PSP',eur(t.recv)],['Partage','bloqué']],rule:'Un montant différent n’est jamais partagé avant une décision.',log:[['Système','tip.anomaly amount_mismatch']]}));
-const allCases=()=>[...liveCases(),...S.hs.cases];
-const toDo=()=>S.hs?allCases().filter(c=>c.st!=='done').length:0;
-const lg=(c,who,t)=>{c.log.push([who,t])};
-const waitFor=(c,msec,f)=>{c.st='wait';later(msec,()=>{c.st='new';f()})};
-const closeCase=(c,t)=>{c.st='done';c.end=t;lg(c,'Support','Dossier fermé, la personne est prévenue.');note('support.case_closed',`${c.kind} · ${c.id}`,1)};
-/* un remboursement a sa clé : un double clic ne rembourse pas deux fois */
-const refund=(c,cents,after)=>{lg(c,'Support',`Rembourse ${eur(cents)}, clé refund-${c.id}`);note('refund.created',`${eur(cents)} · Idempotency-Key refund-${c.id}`,1);waitFor(c,1500,()=>{lg(c,'PSP',`Webhook : remboursement de ${eur(cents)} confirmé`);note('refund.succeeded',`${eur(cents)} · source: webhook`,1);after()})};
+/* ---------- support : on compare notre base et le PSP, puis on décide ---------- */
+const WHO={client:'Client',restaurant:'Restaurant',employe:'Employé'},P2=n=>String(n).padStart(2,'0');
+const dm=d=>{const x=at(d);return P2(x.getDate())+'/'+P2(x.getMonth()+1)};
+const ts=(d,m,s=0)=>(d?dm(d)+' ':'')+hm(m)+':'+P2(s);
+const nowS=()=>{S.hs.tick=(S.hs.tick+7)%60;return ts(0,S.clock,S.hs.tick)};
+const ev=(t,src,name,data)=>{t.ev.push({at:nowS(),src,name,data})};
+const hdWait=(t,label,msec,f)=>{t.busy=label;later(msec,()=>{t.busy='';f()})};
+const cents=v=>/^\s*\d+([.,]\d{1,2})?\s*€?\s*$/.test(v)?Math.round(parseFloat(v.replace(',','.'))*100):0;
+const REASON={requested_by_customer:'Demandé par le client',duplicate:'Paiement en double',fraudulent:'Fraude'};
+/* un montant différent arrivé pendant la démo ouvre un dossier ; si le gérant décide, le dossier se ferme */
+function syncHd(){
+  const h=S.hs;if(!h)return;
+  for(const t of [...S.tips,...S.late])if(t.st==='held'&&!h.cases.some(c=>c.live===t.id)){
+    const pid='pay_'+hex(t.t+S.seq).slice(0,6),e='evt_'+hex(S.seq+3).slice(0,6);
+    h.cases.unshift({id:String(++h.n),kind:'live',type:'pay',live:t.id,who:'client',from:'Alerte automatique',sub:`tip.anomaly sur ${t.id}`,msg:`Table ${t.table}, ${hm(t.t)}. Aucun message du client pour l’instant.`,age:'à l’instant',st:'open',cols:PAYACC,
+      pays:[{tip:t.id,pid,req:t.c,db:'pending',psp:'succeeded',got:t.recv,back:0,card:'Visa •••• 4242',at:ts(0,t.t,12),key:hex(t.t).slice(0,8),wh:e+', signature valide',sent:'200 au 1er essai',table:t.table}],
+      mv:[{at:ts(0,t.t,14),n:'Paiement',f:0,t:1,c:t.recv,st:'succeeded'}],
+      ev:[{at:ts(0,t.t,12),src:'api',name:'tip.created',data:{tipId:t.id,amountCents:t.c,currency:'EUR'}},{at:ts(0,t.t,14),src:'psp',name:'payment.succeeded',data:{id:e,type:'payment.succeeded',data:{paymentId:pid,reference:t.id,amountCents:t.recv,currency:'EUR'}}},{at:ts(0,t.t,14),src:'api',name:'tip.anomaly',data:{tipId:t.id,reason:'amount_mismatch',expected:{amountCents:t.c,currency:'EUR'},received:{amountCents:t.recv,currency:'EUR'}}}]});
+  }
+  for(const c of h.cases)if(c.live&&c.st==='open'&&!c.busy&&!c.pays[0].final){const t=tipBy(c.live);if(!t||t.st!=='held'){c.st='done';c.end='Le gérant a décidé depuis sa page « À vérifier ».';if(h.form&&h.sel===c.id)h.form=null}}
+}
+const toDo=()=>{syncHd();return S.hs?S.hs.cases.filter(c=>c.st!=='done').length:0};
+const caseBy=id=>S.hs.cases.find(c=>c.id===id);
+const PAYACC=['Carte du client','Compte pourboires','Réserve du restaurant','Soldes des employés'];
+const HACT={pay:['psp','refund','accept','create','dispute'],payout:['psp','iban','back','again'],day:['recalc','adjust','send'],user:['psp','doc','verify','off']};
+const HLAB={psp:'Interroger le PSP',refund:'Rembourser…',accept:'Accepter le montant débité',create:'Créer le pourboire manquant',dispute:'Répondre au litige…',iban:'Demander un nouvel IBAN',back:'Rendre sur le solde',again:'Relancer le virement',recalc:'Recalculer le partage',adjust:'Ajouter un ajustement…',send:'Envoyer le calcul',doc:'Redemander le document',verify:'Rappeler le propriétaire',off:'Désactiver le compte'};
+/* pourquoi une action n'est pas possible maintenant ; vide = possible */
+function hdWhy(t,k){
+  const p=t.pays?.[0],o=t.po;
+  if(t.st==='done')return 'Ce dossier est fermé.';
+  if(t.type==='pay'){
+    if(k==='refund')return t.disp?'Pas de remboursement pendant un litige : la banque a déjà repris l’argent.':t.pays.every(p=>p.psp!=='succeeded')?'Aucun débit confirmé pour l’instant.':t.pays.every(p=>p.got<=p.back)?'Tout est déjà remboursé.':'';
+    if(k==='accept')return p.db!=='pending'||p.psp!=='succeeded'||p.req===p.got-p.back?'Les montants ne demandent pas de décision.':t.kind==='amount'?'Le client conteste ce montant.':p.back?'Un remboursement est déjà fait.':'';
+    if(k==='create')return p.tip?'Le pourboire existe déjà dans notre base.':p.got===p.back?'Tout est déjà remboursé.':'';
+    if(k==='dispute')return !t.disp?'Aucun litige sur ce paiement.':t.disp!=='needs_response'?'Le litige est déjà fermé.':'';
+  }
+  if(t.type==='payout'){
+    if(k==='iban')return o.psp!=='failed'?'Aucun refus de la banque connu.':o.code!=='account_closed'?'Le refus ne vient pas de l’IBAN.':o.iban2?'Le nouvel IBAN est déjà là.':'';
+    if(k==='back')return o.psp==='?'?'On ne sait pas encore si la banque a payé.':o.back?'Le montant est déjà revenu sur le solde.':o.psp!=='failed'?'Le virement n’a pas échoué.':'';
+    if(k==='again')return !o.back?'Le premier virement n’est pas terminé : risque de payer deux fois.':o.code==='account_closed'&&!o.iban2?'Le même IBAN serait encore refusé.':balance(t.emp)<=0?'Son solde est vide.':'';
+  }
+  if(t.type==='day'){
+    if(k==='adjust')return !t.calc?'Recalculez d’abord le partage.':t.due-t.adj<=0?'Le recalcul donne la même part que la clôture.':'';
+    if(k==='send')return !t.calc?'Recalculez d’abord le partage.':t.sent?'Le calcul est déjà envoyé.':'';
+  }
+  if(t.type==='user'){
+    if(k==='psp')return t.kind==='access'?'Un gérant n’a pas de compte chez le PSP.':'';
+    if(k==='doc')return t.kind==='access'?'Un gérant n’a pas de document à envoyer.':t.kyc==='verified'?'L’identité est déjà vérifiée.':t.kyc==='?'?'Interrogez d’abord le PSP pour connaître la raison.':'';
+    if(k==='verify')return t.kind==='kyc'?'Sami écrit depuis son compte, déjà connecté.':t.checked?'Le propriétaire a déjà confirmé.':'';
+    if(k==='off')return t.kind==='kyc'?'Sami travaille toujours au restaurant.':!t.checked?'La demande vient d’une adresse inconnue : vérifiez d’abord.':t.off?'Le compte est déjà désactivé.':'';
+  }
+  return '';
+}
+/* ce qui manque pour fermer le dossier ; vide = prêt */
+function hdLeft(t){
+  const p=t.pays?.[0],o=t.po;
+  if(t.kind==='double'){const net=sum(t.pays.map(p=>p.got-p.back));return net>1000?`Le client est encore débité de ${eur(net)}.`:''}
+  if(t.disp)return t.disp==='needs_response'?'Le litige attend une réponse.':'';
+  if(t.type==='pay')return !p.tip&&p.got&&p.got===p.back?'':!p.tip?'Le paiement n’a pas de pourboire dans notre base.':p.final?'':p.psp==='?'?'Le statut du paiement est inconnu.':`Demandé ${eur(p.req)}, débité ${eur(p.got-p.back)} : les deux doivent être égaux.`;
+  if(t.type==='payout')return !o.back?'Le montant n’est ni versé, ni rendu.':t.kind==='iban'&&!o.paid?'Bruno n’a pas encore reçu son argent.':'';
+  if(t.kind==='forgot')return t.adj<t.due?(t.calc?`Il manque ${eur(t.due-t.adj)} par rapport au recalcul.`:'Le partage n’est pas encore recalculé.'):'';
+  if(t.kind==='share')return t.sent?'':'Alice attend une explication.';
+  if(t.kind==='kyc')return t.kyc==='verified'?'':'L’identité n’est pas vérifiée.';
+  return t.off?'':'Le compte est toujours actif.';
+}
 /* ajoute un pourboire retrouvé : dans la journée si elle est ouverte, sinon en ajustement */
-function addFound(cents,table,t){
+function addFound(cents,table,t,d=0){
+  if(d<0){ /* le jour est déjà clôturé : ajustement pour l'équipe de ce soir-là */
+    const h=HIST[d],q=compute([{c:cents,to:'all',st:'ok'}],crew(h.team,'soir'),h.rule,d+60);
+    S.closings.unshift({id:'c'+(++S.seq),day:d,sv:'soir',adj:true,total:cents,n:1,rule:h.rule.mode,shares:q.out});for(const id in q.out)S.ledger.push({id:'l'+(++S.seq),emp:id,kind:'adj',c:q.out[id],day:d,sv:'soir'});
+    note('closing.adjusted',`${eur(cents)} · soir, équipe d’origine`,1);return 'Il est ajouté en ajustement pour l’équipe de ce soir-là.';
+  }
   const x={id:'t'+(++S.seq),c:cents,to:'all',table,t,sv:'soir',st:'ok',src:'reconciliation',msg:''};
   if(S.day===0&&!S.closed){S.tips.push(x);S.tips.sort((a,b)=>b.t-a.t);return 'Il est dans le partage de ce soir.'}
   const p=S.past.find(p=>p.d===0);if(p){Object.assign(x,{day:0,team:p.team,rule:p.rule});S.late.push(x);settle(x)}
-  return 'La journée était clôturée : c’est un ajustement.';
+  return 'La journée était clôturée : il est ajouté en ajustement.';
 }
-const SUP={
-  live:{a:()=>[['ok','Accepter le montant débité',1],['back','Tout rembourser']],ok:c=>decide(c.tip,true),back:c=>decide(c.tip,false)},
-  amount:{a:c=>c.step?[['diff','Rembourser 45,00 €',1],['all','Rembourser 50,00 €']]:[['ask','Demander au PSP',1]],
-    ask:c=>{lg(c,'Support','Demande le vrai montant au PSP');waitFor(c,1100,()=>{c.step=1;lg(c,'PSP','50,00 € débités sur la carte')})},
-    diff:c=>refund(c,4500,()=>closeCase(c,'Le client a payé 5,00 €, comme prévu. '+addFound(500,4,1296))),
-    all:c=>refund(c,5000,()=>closeCase(c,'Le client a tout récupéré. Rien n’est partagé.'))},
-  double:{a:()=>[['one','Rembourser le deuxième',1],['two','Ce sont deux vrais pourboires']],
-    one:c=>refund(c,1000,()=>{S.reserve-=1000;lg(c,'Système','Réserve du restaurant : 10,00 € en moins');closeCase(c,'Le client est remboursé. Les parts déjà données ne changent pas.')}),
-    two:c=>{lg(c,'Client','Confirme : un pour lui, un pour son ami');closeCase(c,'Rien à rembourser.')}},
-  pending:{a:()=>[['ask','Demander au PSP',1]],
-    ask:c=>{lg(c,'Support','Demande le statut au PSP');waitFor(c,1200,()=>{lg(c,'PSP','succeeded, 8,00 €');closeCase(c,'Le paiement est confirmé, le client ne repaie pas. '+addFound(800,2,1291))})}},
-  dispute:{a:()=>[['proof','Envoyer les preuves',1],['lose','Accepter la perte']],
-    proof:c=>{lg(c,'Support','Envoie le reçu, l’heure, la table et la clé de paiement');waitFor(c,1700,()=>{lg(c,'Banque','Preuves acceptées');closeCase(c,'Contestation gagnée. L’argent reste au restaurant.')})},
-    lose:c=>{S.reserve-=2000;lg(c,'Système','Réserve du restaurant : 20,00 € en moins');closeCase(c,'La réserve paie. L’employé garde sa part.')}},
-  forgot:{a:c=>[['fix',`Le restaurant complète ${eur(c.due)}`,1],['no',`${c.first} n’était pas là`]],
-    fix:c=>{S.reserve-=c.due;const id='c'+(++S.seq);S.closings.unshift({id,day:c.day,sv:'soir',adj:true,total:c.due,n:0,rule:c.rl,shares:{[c.emp]:c.due}});S.ledger.push({id:'l'+(++S.seq),emp:c.emp,kind:'adj',c:c.due,day:c.day,sv:'soir'});lg(c,'Gérant','D’accord, le restaurant paie');lg(c,'Système',`Ligne d’ajustement : ${eur(c.due)} pour ${c.first}`);note('closing.adjusted',`${eur(c.due)} · soir, ${c.first}`,1);closeCase(c,`${c.first} a sa part. Les autres ne perdent rien.`)},
-    no:c=>{lg(c,'Gérant','S’est trompé de jour');closeCase(c,'Aucun changement.')}},
-  gap:{a:c=>c.step?[['link','Rattacher et confirmer',1]]:[['find','Chercher le paiement',1]],
-    find:c=>{lg(c,'Support','Compare les paiements du PSP avec la base');waitFor(c,1200,()=>{c.step=1;lg(c,'Système','Trouvé : pay_7f21, webhook reçu avant que le pourboire existe');c.facts=[...c.facts,['Paiement trouvé','pay_7f21, 10,00 €']]})},
-    link:c=>{lg(c,'Support','Rattache pay_7f21 au bon pourboire');closeCase(c,'Les deux totaux sont égaux. '+addFound(1000,6,1284))}},
-  access:{a:c=>c.step?[['cut','Couper l’accès',1]]:[['who','Vérifier qui demande',1]],
-    who:c=>{lg(c,'Support','Rappelle le numéro déjà enregistré du propriétaire');waitFor(c,1100,()=>{c.step=1;lg(c,'Propriétaire','Confirme : Marc est parti')})},
-    cut:c=>{lg(c,'Système','Compte de Marc désactivé, sessions fermées');note('manager.access_revoked','marc',1);closeCase(c,'Marc ne peut plus entrer. Tout ce qu’il a fait reste dans l’historique.')}},
-  iban:{a:c=>c.step?[['again','Relancer le virement',1]]:[['ask','Demander un nouvel IBAN',1]],
-    ask:c=>{lg(c,'Support','Envoie un lien dans l’application de Bruno');waitFor(c,1500,()=>{c.step=1;person('bruno').iban='7712';lg(c,'Bruno','Change son IBAN dans son application');lg(c,'Système','Nouveau compte •••• 7712')})},
-    again:c=>{const b=balance('bruno');if(b<=0){closeCase(c,'Le solde de Bruno est déjà versé.');return}payout('bruno');lg(c,'Support',`Relance ${eur(b)} avec une nouvelle clé`);waitFor(c,2700,()=>{lg(c,'PSP','Webhook : virement arrivé');closeCase(c,`${eur(b)} sur le nouveau compte de Bruno.`)})}},
-  kyc:{a:()=>[['ask','Demander une nouvelle photo',1]],
-    ask:c=>{lg(c,'Support','Explique : la photo était floue');waitFor(c,1900,()=>{lg(c,'Sami','Envoie une nouvelle photo au PSP');lg(c,'PSP','Identité vérifiée');person('sami').kyc=true;note('identity.verified','Sami',1);closeCase(c,`Sami peut recevoir ses ${eur(balance('sami'))}.`)})}},
-  lost:{a:c=>c.step?[['back','Rendre le montant',1]]:[['ask','Demander au PSP',1]],
-    ask:c=>{lg(c,'Support','Demande le statut du virement');waitFor(c,1200,()=>{c.step=1;lg(c,'PSP','Rejeté par la banque hier, webhook perdu')})},
-    back:c=>{const p=S.ledger.find(l=>l.id===c.row);if(p&&p.st==='sent'){p.st='failed';S.ledger.push({id:'l'+(++S.seq),emp:'chloe',kind:'back',c:-p.c,day:S.day});note('payout.failed',`${eur(-p.c)} · rendu à Chloé`,1)}lg(c,'Système','Le montant est revenu sur son solde');closeCase(c,'Chloé peut le redemander. Il n’a pas été payé deux fois.')}},
-  share:{a:c=>c.step?[['boss','Envoyer au gérant',1]]:[['show','Montrer le calcul',1]],
-    show:c=>{c.step=1;lg(c,'Support',c.calc);lg(c,'Alice','Je suis restée jusqu’à 1 h')},
-    boss:c=>{lg(c,'Support','Envoie la question au gérant');waitFor(c,1600,()=>{lg(c,'Gérant','Confirme : partie à 0 h 30');closeCase(c,'Le calcul est juste. Alice a la réponse et le détail.')})}}
+/* le net débité doit être égal au pourboire : c'est la seule règle */
+function settlePay(t,src){
+  const p=t.pays[0],net=p.got-p.back;
+  if(p.final||!p.tip||p.db!=='pending'||(net!==p.req&&net!==0))return;
+  p.final=true;p.db=net?'succeeded':'refunded';
+  ev(t,'api',net?'tip.succeeded':'tip.refunded',{tipId:p.tip,amountCents:net||p.got,source:src});note(net?'tip.succeeded':'tip.refunded',`${eur(net||p.got)} · source: ${src}`,!net);
+  if(t.live){const x=tipBy(t.live);if(x&&x.st==='held'){if(net)x.recv=net;decide(t.live,!!net)}}
+  else if(net)t.share=addFound(net,p.table,p.min);
+}
+const HDO={
+  psp:t=>hdWait(t,'Le PSP répond…',900,()=>{
+    if(t.type==='pay')for(const p of t.pays){if(p.psp==='?'){p.psp='succeeded';p.got=p.req;p.sent='6 essais, tous en échec';for(const m of t.mv)if(m.st==='pending')m.st='succeeded'}ev(t,'psp',`GET /payments/${p.pid}`,{id:p.pid,status:p.psp,amountCents:p.got,currency:'EUR',reference:p.ref||p.tip,refundedCents:p.back,failureReason:null});settlePay(t,'reconciliation')}
+    if(t.type==='payout'){const o=t.po;if(o.psp==='?'){o.psp='failed';o.code='bank_rejected';o.sent='6 essais, tous en échec';const m=t.mv.find(m=>m.st==='pending');if(m)m.st='failed'}ev(t,'psp',`GET /payouts/${o.id}`,{id:o.id,status:o.paid?'paid':o.psp,amountCents:o.c,failureCode:o.paid?null:o.code})}
+    if(t.kind==='kyc'){if(t.kyc==='?')t.kyc='rejected';ev(t,'psp','GET /users/usr_sami/identity',{status:t.kyc,document:'identity_card',reason:t.kyc==='rejected'?'document_unreadable':null})}
+  }),
+  refund:t=>{const i=t.pays.findIndex(p=>p.got>p.back);S.hs.form={k:'refund',p:i,amt:((t.pays[i].got-t.pays[i].back)/100).toFixed(2).replace('.',','),why:'requested_by_customer'}},
+  accept:t=>{const p=t.pays[0];p.req=p.got;ev(t,'api','tip.amount_accepted',{tipId:p.tip,amountCents:p.got});settlePay(t,'support')},
+  create:t=>{const p=t.pays[0];p.tip=p.ref;p.req=p.got;p.db='succeeded';p.final=true;ev(t,'api','tip.restored',{tipId:p.tip,paymentId:p.pid,amountCents:p.got,source:'psp'});note('tip.restored',`${eur(p.got)} · depuis les données du PSP`,1);t.share=addFound(p.got-p.back,p.table,p.min,t.day)},
+  dispute:t=>{S.hs.form={k:'dispute'}},
+  iban:t=>hdWait(t,'On attend Bruno…',1500,()=>{t.po.iban2='7712';person('bruno').iban='7712';ev(t,'api','bank_account.updated',{memberId:'bruno',last4:'7712',by:'bruno'});note('bank_account.updated','bruno · •••• 7712',1)}),
+  back:t=>{const o=t.po,p=S.ledger.find(l=>l.id===t.row);o.back=true;if(p&&p.st==='sent'){p.st='failed';S.ledger.push({id:'l'+(++S.seq),emp:t.emp,kind:'back',c:-p.c,day:S.day})}t.mv.push({at:nowS(),n:'Montant rendu',f:1,t:0,c:o.c,st:'succeeded'});ev(t,'api','payout.failed',{payoutId:o.id,reason:o.code,ledgerCredited:o.c});note('payout.failed',`${eur(o.c)} · rendu à ${person(t.emp).name}`,1)},
+  again:t=>{
+    const c=balance(t.emp);payout(t.emp);const row=S.ledger.at(-1),a={at:nowS(),n:'Nouveau virement',f:0,t:1,c,st:'succeeded'},b={at:nowS(),n:'Envoi à la banque',f:1,t:2,c,st:'pending'};t.mv.push(a,b);ev(t,'api','payout.created',{payoutId:row.id,amountCents:c,idempotencyKey:row.id});
+    hdWait(t,'La banque répond…',2700,()=>{const ok=row.st==='paid';b.st=ok?'succeeded':'failed';if(ok)t.po.paid=c;else t.mv.push({at:nowS(),n:'Montant rendu',f:1,t:0,c,st:'succeeded'});ev(t,'psp',ok?'payout.paid':'payout.failed',{payoutId:row.id,amountCents:c})})},
+  recalc:t=>{t.calc=true;ev(t,'api','closing.simulated',{closingId:t.cid,rule:'equal',present:Object.keys(t.sim),sharesCents:t.sim,saved:false})},
+  adjust:t=>{S.hs.form={k:'adjust',amt:''}},
+  send:t=>{t.sent=true;ev(t,'api','support.reply_sent',{to:t.emp,rule:'equal',shareCents:t.sim[t.emp]})},
+  doc:t=>hdWait(t,'On attend Sami…',1700,()=>{t.kyc='verified';person('sami').kyc=true;ev(t,'psp','identity.verified',{userId:'usr_sami',document:'identity_card'});note('identity.verified','Sami',1)}),
+  verify:t=>hdWait(t,'Appel en cours…',1200,()=>{t.checked=true;ev(t,'support','call.confirmed',{number:'•• •• •• •• 18',source:'contrat',answer:'claire confirme, marc est parti lundi'})}),
+  off:t=>{t.off=true;ev(t,'api','manager.disabled',{managerId:'marc',sessionsRevoked:2});note('manager.disabled','marc · 2 sessions fermées',1)},
+  cancel:()=>{S.hs.form=null},
+  dorefund:t=>{
+    const F=S.hs.form,p=t.pays[F.p],c=cents(F.amt),left=p.got-p.back,f=t.closed?2:1;
+    if(!c)return say('Écrivez un montant, par exemple 12,50.');
+    if(c>left)return say(`Maximum ${eur(left)} : jamais plus que le débit.`);
+    if(f===2&&c>S.reserve)return say('La réserve du restaurant ne suffit pas.');
+    t.rn=(t.rn||0)+1;const key=`refund-${p.pid}-${t.rn}`,id='re_'+hex(S.seq+t.rn*31).slice(0,6),m={at:nowS(),n:'Remboursement',f,t:0,c,st:'pending'};
+    t.mv.push(m);ev(t,'api','refund.created',{refundId:id,paymentId:p.pid,amountCents:c,reason:F.why,from:f===2?'restaurant_reserve':'tips_account',to:'original_card',idempotencyKey:key,status:'pending'});note('refund.created',`${eur(c)} · Idempotency-Key ${key}`,1);S.hs.form=null;
+    hdWait(t,'Le PSP renvoie l’argent vers la carte…',2600,()=>{m.st='succeeded';p.back+=c;if(f===2)S.reserve-=c;ev(t,'psp','refund.succeeded',{id:'evt_'+hex(S.seq+t.rn*57).slice(0,6),type:'refund.succeeded',data:{refundId:id,paymentId:p.pid,amountCents:c,currency:'EUR'}});note('refund.succeeded',`${eur(c)} · source: webhook`,1);settlePay(t,'support')});
+  },
+  doadjust:t=>{
+    const c=cents(S.hs.form.amt),left=t.due-t.adj;
+    if(!c)return say('Écrivez un montant, par exemple 12,50.');
+    if(c>left)return say(`Maximum ${eur(left)} : c’est la part du recalcul.`);
+    if(c>S.reserve)return say('La réserve du restaurant ne suffit pas.');
+    S.hs.form=null;t.adj+=c;S.reserve-=c;const id='c'+(++S.seq);
+    S.closings.unshift({id,day:t.day,sv:'soir',adj:true,total:c,n:0,rule:t.rl,shares:{[t.emp]:c}});S.ledger.push({id:'l'+(++S.seq),emp:t.emp,kind:'adj',c,day:t.day,sv:'soir'});
+    t.mv.push({at:nowS(),n:'Ajustement',f:1,t:2,c,st:'succeeded'});ev(t,'api','closing.adjusted',{closingId:t.cid,adjustmentId:id,memberId:t.emp,amountCents:c,from:'restaurant_reserve'});note('closing.adjusted',`${eur(c)} · soir, ${person(t.emp).name}`,1);
+  },
+  proof:t=>{S.hs.form=null;t.disp='under_review';ev(t,'api','dispute.evidence_submitted',{disputeId:t.did,evidence:['receipt','table_and_time','three_d_secure']});hdWait(t,'La banque du client étudie les preuves…',2200,()=>{t.disp='won';S.reserve+=2000;t.mv.push({at:nowS(),n:'Litige gagné',f:0,t:2,c:2000,st:'succeeded'});ev(t,'psp','dispute.closed',{disputeId:t.did,status:'won',amountCents:2000})})},
+  lose:t=>{S.hs.form=null;t.disp='lost';ev(t,'psp','dispute.closed',{disputeId:t.did,status:'lost',amountCents:2000})},
+  end:t=>{
+    const left=hdLeft(t);if(left)return say('Pas encore : '+left);
+    const p=t.pays?.[0];t.st='done';S.hs.form=null;
+    t.end=t.kind==='double'?'Un seul débit reste sur la carte. Les parts des employés n’ont pas changé.':t.disp?(t.disp==='won'?'Litige gagné : l’argent est revenu dans la réserve.':'Litige perdu : la réserve a payé, les employés gardent leurs parts.'):t.type==='pay'?(p.got===p.back?'Tout est remboursé, rien n’est partagé.':`Pourboire de ${eur(p.req)} confirmé. ${t.share||''}`)
+      :t.kind==='iban'?`${eur(t.po.paid)} versés sur le compte •••• 7712.`:t.kind==='lost'?(t.po.paid?`${eur(t.po.paid)} versés par un nouveau virement.`:`${eur(t.po.c)} rendus sur son solde : Chloé peut les redemander.`):t.kind==='forgot'?`${eur(t.adj)} ajoutés au solde de ${person(t.emp).name}. La clôture d’origine n’a pas changé.`:t.kind==='share'?'Alice a reçu le détail du calcul.':t.kind==='kyc'?'Sami peut recevoir son argent.':'Le compte de Marc est désactivé.';
+    ev(t,'support','ticket.closed',{ticket:t.id,result:t.end});note('support.ticket_closed','#'+t.id,1);
+  }
 };
+function hdDo(id,k){const t=caseBy(id);if(!t||t.busy||!HDO[k])return;const no=hdWhy(t,k);if(no)return say(no);HDO[k](t)}
 function seedHd(st){
   const keep=S;S=st;
-  const last=st.closings.find(c=>c.sv==='soir'&&!c.adj),x=HIST[last.day],out=st.team.find(p=>!last.shares[p.id]);
-  const team=x.team.map(p=>p.id===out.id?{...p,sh:{...p.sh,soir:{...p.sh.soir,on:true}}}:p),due=compute(x.tips.filter(t=>t.sv==='soir'),crew(team,'soir'),x.rule,last.day+60).out[out.id];
+  const last=st.closings.find(c=>c.sv==='soir'&&!c.adj),x=HIST[last.day],Y=last.day,out=st.team.find(p=>!last.shares[p.id]);
+  const team=x.team.map(p=>p.id===out.id?{...p,sh:{...p.sh,soir:{...p.sh.soir,on:true}}}:p),eve=x.tips.filter(t=>t.sv==='soir'),sim=compute(eve,crew(team,'soir'),x.rule,Y+60).out,due=sim[out.id],real=compute(eve,crew(x.team,'soir'),x.rule,Y+60);
   const lost=st.ledger.find(l=>l.emp==='chloe'&&l.kind==='payout');if(lost)lost.st='sent';
-  const when=dayName(last.day,{weekday:'long',day:'numeric'}),wallet=sum(st.closings.map(c=>c.total));
-  const C=(id,who,name,title,say,facts,rule,log,more={})=>({id,kind:id,who,name,title,say,facts,rule,log,st:'new',step:0,...more});
-  st.hs={sel:'amount',f:'all',cases:[
-    C('amount','client','Sarah, table 4','On m’a pris 50 € au lieu de 5 €','« Je voulais laisser 5 €. Ma banque montre 50 €. »',[['Demandé','5,00 €'],['Annoncé par le PSP','50,00 €'],['Partage','bloqué']],'Le PSP dit combien la carte a payé. On ne partage rien avant une décision.',[['Système','tip.anomaly amount_mismatch, rien n’est partagé']]),
-    C('double','client','Karim, table 9','J’ai payé deux fois','« La page a rechargé, j’ai payé encore. »',[['Premier','10,00 € à 20:12:04'],['Deuxième','10,00 € à 20:12:51'],['Journée','déjà clôturée']],'Après la clôture, on ne reprend rien aux employés : la réserve du restaurant paie.',[['Système','Deux clés différentes, même carte, même table']]),
-    C('pending','client','Julie, table 2','La page tourne encore','« Est-ce que je dois payer une deuxième fois ? »',[['Montant','8,00 €'],['Statut','en attente'],['Depuis','4 min']],'On ne dit jamais « repayez » avant la réponse du PSP.',[['Système','Webhook pas encore reçu']]),
-    C('dispute','client','Banque du client','Paiement contesté','« Mon client ne reconnaît pas ce paiement. »',[['Montant','20,00 €'],['Date','il y a 6 jours'],['Argent','déjà versé aux employés']],'L’employé ne rembourse jamais. Si on perd, la réserve du restaurant paie.',[['PSP','Contestation ouverte, réponse avant 7 jours']]),
-    C('forgot','restaurant','Gérant du Bistrot',`J’ai oublié ${out.name}, c’est clôturé`,`« ${out.name} travaillait ${when} au soir. »`,[['Service',`${when}, soir`],['Partagé',`${eur(last.total)} à ${Object.keys(last.shares).length}`],[`Part de ${out.name}`,eur(due)]],'Une clôture ne change jamais. On ajoute une ligne d’ajustement.',[['Système','Journée déjà clôturée']],{emp:out.id,first:out.name,due,day:last.day,rl:last.rule}),
-    C('gap','restaurant','Contrôle de la nuit','Il y a 10 € de trop chez le PSP','Dossier ouvert par le contrôle automatique.',[['Chez le PSP',eur(wallet+1000)],['Dans notre registre',eur(wallet)],['Écart','10,00 €']],'Chaque nuit, le PSP et le registre doivent avoir le même total.',[['Système','webhook.orphan : paiement sans pourboire']]),
-    C('access','restaurant','Propriétaire','Un ancien gérant a encore accès','« Marc est parti lundi, coupez son accès. »',[['Compte','marc'],['Dernière connexion','hier, 23:10'],['Droits','clôture et réglages']],'On vérifie qui demande avant de toucher à un accès.',[['Système','Demande reçue par e-mail']]),
-    C('iban','employe','Bruno','Mon virement est refusé','« J’ai changé de banque. »',[['Raison','compte fermé'],['Son argent','rendu sur son solde'],['Compte','•••• 0937']],'Le support ne voit et ne tape jamais un IBAN. L’employé le change lui-même.',[['PSP','payout.failed account_closed']]),
-    C('kyc','employe','Sami','Je ne peux pas recevoir mon argent','« Mon solde est bloqué. »',[['Identité','photo refusée'],['Réservé',eur(balance('sami'))],['Virement','impossible']],'Le PSP vérifie l’identité, pas nous. La part reste réservée.',[['PSP','Document illisible']]),
-    C('lost','employe','Chloé','Virement envoyé, mais pas reçu','« L’application dit en route depuis deux jours. »',[['Montant',lost?eur(-lost.c):'—'],['Statut chez nous','en route'],['Webhook','rien reçu']],'On ne renvoie jamais avant de savoir, sinon on paie deux fois.',[['Système','payout.created, puis plus rien']],{row:lost?.id}),
-    C('share','employe','Alice','Ma part est trop basse','« Hier j’ai travaillé plus que ça. »',[['Service',`${when}, soir`],['Sa part',eur(last.shares.alice||0)],['Règle',RULES[last.rule]]],'Le support explique le calcul. Seul le gérant change les heures.',[['Système','Aucune anomalie sur ce service']],{calc:`${eur(last.total)} partagés à ${Object.keys(last.shares).length}, plus les pourboires donnés à une personne`})
+  const lc=lost?-lost.c:4000,bb=balance('bruno'),wallet=sum(st.closings.filter(c=>c.day===Y).map(c=>c.total)),day=dayName(Y,{weekday:'long'});
+  if(bb>0)st.ledger.push({id:'lb1',emp:'bruno',kind:'payout',c:-bb,day:Y,st:'failed'},{id:'lb2',emp:'bruno',kind:'back',c:bb,day:Y});
+  const uid=n=>hex(n*7+11),E=(d,m,s,src,name,data)=>({at:ts(d,m,s),src,name,data}),epoch=(d,m,s)=>Math.floor(at(d).getTime()/1000)+m*60+s;
+  const hook=(e,d,m,s,pid,ref,c)=>({id:e,type:'payment.succeeded',created:epoch(d,m,s),data:{paymentId:pid,reference:ref,amountCents:c,currency:'EUR'}});
+  const shift=p=>p.sh.soir.on?`${hm(p.sh.soir.in)} → ${hm(p.sh.soir.out)}`:'pas prévu';
+  const T=(id,kind,type,who,from,age,sub,msg,more)=>({id,kind,type,who,from,age,sub,msg,st:'open',busy:'',ev:[],mv:[],...more});
+  const a=uid(41),b1=uid(52),b2=uid(53),c1=uid(64),d1=uid(75),g=uid(86);
+  st.hs={v:2,n:1042,tick:0,sel:null,f:'open',w:'all',q:'',form:null,ev:null,diff:false,cases:[
+    T('1042','amount','pay','client','Sarah M.','4 min','Montant sur mon relevé','Bonsoir,\nj’ai laissé un pourboire à la table 4 ce soir. Le montant sur mon application bancaire n’est pas le bon. Vous pouvez regarder ?',{cols:PAYACC,
+      pays:[{tip:a,pid:'pay_7c21e9',req:500,db:'pending',psp:'succeeded',got:5000,back:0,card:'Visa •••• 4242',at:ts(0,1296,4),key:'0f9b2c51',wh:'evt_b81d20, signature valide',sent:'200 au 1er essai',table:4,min:1296}],
+      mv:[{at:ts(0,1296,6),n:'Paiement',f:0,t:1,c:5000,st:'succeeded'}],
+      ev:[E(0,1296,4,'api','tip.created',{tipId:a,amountCents:500,currency:'EUR',table:4,requestId:'5d1e07ac'}),E(0,1296,4,'api','POST /payments',{reference:a,amountCents:5000,currency:'EUR',idempotencyKey:'0f9b2c51',requestId:'5d1e07ac'}),E(0,1296,6,'psp','payment.succeeded',hook('evt_b81d20',0,1296,6,'pay_7c21e9',a,5000)),E(0,1296,6,'api','tip.anomaly',{level:'error',tipId:a,reason:'amount_mismatch',eventId:'evt_b81d20',expected:{amountCents:500,currency:'EUR'},received:{amountCents:5000,currency:'EUR'}})]}),
+    T('1041','double','pay','client','Karim B.','1 h','Deux lignes sur mon compte','Bonjour, la page a rechargé pendant que je payais hier soir. Maintenant j’ai deux lignes « Le Bistrot » sur mon compte. Karim',{cols:PAYACC,closed:true,
+      pays:[{tip:b1,pid:'pay_3ae104',req:1000,db:'succeeded',psp:'succeeded',got:1000,back:0,card:'Visa •••• 1881',at:ts(Y,1212,4),key:'a91f03bd',wh:'evt_40c7aa',table:9,final:true},{tip:b2,pid:'pay_3ae19f',req:1000,db:'succeeded',psp:'succeeded',got:1000,back:0,card:'Visa •••• 1881',at:ts(Y,1212,51),key:'c07e88f1',wh:'evt_40c8d3',table:9,final:true}],
+      mv:[{at:ts(Y,1212,6),n:'Paiement 1',f:0,t:1,c:1000,st:'succeeded'},{at:ts(Y,1212,53),n:'Paiement 2',f:0,t:1,c:1000,st:'succeeded'},{at:ts(Y+1,300),n:'Clôture, parts versées',f:1,t:3,c:2000,st:'succeeded'}],
+      ev:[E(Y,1212,4,'api','tip.created',{tipId:b1,amountCents:1000,table:9,idempotencyKey:'a91f03bd'}),E(Y,1212,6,'psp','payment.succeeded',hook('evt_40c7aa',Y,1212,6,'pay_3ae104',b1,1000)),E(Y,1212,51,'api','tip.created',{tipId:b2,amountCents:1000,table:9,idempotencyKey:'c07e88f1'}),E(Y,1212,53,'psp','payment.succeeded',hook('evt_40c8d3',Y,1212,53,'pay_3ae19f',b2,1000)),E(Y+1,300,0,'api','day.closed',{closingId:last.id,totalCents:last.total})]}),
+    T('1040','pending','pay','client','Julie T.','2 min','Toujours « en cours »','La page affiche « paiement en cours » depuis plusieurs minutes. Est-ce que je dois recommencer ?',{cols:PAYACC,
+      pays:[{tip:c1,pid:'pay_90bd72',req:800,db:'pending',psp:'?',got:0,back:0,card:'Mastercard •••• 5100',at:ts(0,1295,30),key:'77d0e4a6',wh:'aucun reçu',sent:'?',table:2,min:1295}],
+      mv:[{at:ts(0,1295,30),n:'Paiement',f:0,t:1,c:800,st:'pending'}],
+      ev:[E(0,1295,30,'api','tip.created',{tipId:c1,amountCents:800,currency:'EUR',table:2}),E(0,1295,30,'api','provider.payment_created',{tipId:c1,paymentId:'pay_90bd72',status:'pending'}),E(0,1295,33,'api','server.restarted',{version:'1.8.2',downtimeSeconds:41})]}),
+    T('1037','dispute','pay','client','PSP, message automatique','6 h','Dispute dp_51c0 opened','A cardholder disputed a payment.\nReason: fraudulent\nAmount: 20.00 EUR\nEvidence due by: '+dm(7),{cols:PAYACC,closed:true,disp:'needs_response',did:'dp_51c0',
+      pays:[{tip:d1,pid:'pay_1f66b8',req:2000,db:'succeeded',psp:'succeeded',got:2000,back:0,card:'Visa •••• 9010, 3-D Secure',at:ts(-6,1273,19),key:'e2b7710c',wh:'evt_1a03f9, signature valide',sent:'200 au 1er essai',table:7,final:true}],
+      mv:[{at:ts(-6,1273,21),n:'Paiement',f:0,t:1,c:2000,st:'succeeded'},{at:ts(-5,300),n:'Clôture, parts versées',f:1,t:3,c:2000,st:'succeeded'},{at:ts(0,940,12),n:'Litige ouvert',f:2,t:0,c:2000,st:'succeeded'}],
+      ev:[E(-6,1273,19,'api','tip.created',{tipId:d1,amountCents:2000,table:7}),E(-6,1273,21,'psp','payment.succeeded',hook('evt_1a03f9',-6,1273,21,'pay_1f66b8',d1,2000)),E(0,940,12,'psp','dispute.created',{id:'evt_c55e01',type:'dispute.created',data:{disputeId:'dp_51c0',paymentId:'pay_1f66b8',amountCents:2000,reason:'fraudulent',status:'needs_response'}})]}),
+    T('1036','forgot','day','restaurant','Nadia, gérante','3 h',`Service de ${day} soir`,`${out.name} me dit qu’il n’a rien reçu pour ${day} soir. Il était bien là, il a fini avec nous.`,{cols:['Pot du service','Réserve du restaurant','Soldes des employés'],emp:out.id,due,adj:0,day:Y,rl:last.rule,cid:last.id,sim,total:last.total,
+      rows:team.map(p=>[p.name,shift(p),last.shares[p.id]?eur(last.shares[p.id]):'absent, 0,00 €',last.shares[p.id]?1:0]),
+      mv:[{at:ts(Y+1,300),n:'Clôture, parts versées',f:0,t:2,c:last.total,st:'succeeded'}],
+      ev:[E(Y,1085,40,'api','presence.updated',{memberId:out.id,service:'soir',present:true,by:'planning'}),E(Y,1391,8,'api','presence.updated',{memberId:out.id,service:'soir',present:false,by:'nadia'}),E(Y+1,300,0,'api','day.closed',{closingId:last.id,service:'soir',totalCents:last.total,sharesCents:last.shares})]}),
+    T('1035','gap','pay','restaurant','Contrôle de la nuit','16 h',`Rapprochement du ${dm(Y)}`,`Total encaissé, PSP : ${eur(wallet+1000)}\nTotal pourboires, notre base : ${eur(wallet)}\nUne ligne du PSP est sans correspondance.`,{cols:PAYACC,day:Y,
+      pays:[{tip:'',ref:g,pid:'pay_e08d3c',req:0,db:'aucune ligne',psp:'succeeded',got:1000,back:0,card:'Visa •••• 7735',at:ts(Y,1118,47),key:'',wh:'evt_9d2207, signature valide',sent:'200 au 1er essai',table:6,min:1118}],
+      mv:[{at:ts(Y,1118,49),n:'Paiement',f:0,t:1,c:1000,st:'succeeded'}],
+      ev:[E(Y,1118,49,'psp','payment.succeeded',hook('evt_9d2207',Y,1118,49,'pay_e08d3c',g,1000)),E(Y,1131,0,'db','db.restored',{backupTakenAt:ts(Y,1110,0),reason:'disk_failure'}),E(Y+1,310,0,'job','reconcile.difference',{pspCents:wallet+1000,databaseCents:wallet,orphans:['pay_e08d3c']})]}),
+    T('1033','access','user','restaurant','claire.d@mail.example','5 h','Accès d’un ancien responsable','Bonjour, Marc ne travaille plus chez nous depuis lundi. Merci de couper son accès aujourd’hui.\nClaire, propriétaire',{
+      ev:[E(-1,1390,2,'api','manager.login',{managerId:'marc',ip:'203.0.113.24',device:'iPhone'}),E(0,1002,30,'support','ticket.created',{from:'claire.d@mail.example',knownAddress:false})]}),
+    T('1031','iban','payout','employe','Bruno','1 j','Mon virement','Salut, je n’ai rien reçu sur mon compte et mon solde est revenu comme avant. C’est normal ?',{cols:['Solde de Bruno','Virement en cours','Banque de Bruno'],emp:'bruno',
+      po:{id:'po_5b1e77',c:bb,db:'failed',psp:'failed',code:'account_closed',iban:'0937',back:true,at:ts(Y,1010,3),wh:'evt_77fe10, signature valide',sent:'200 au 1er essai',key:'lb1'},
+      mv:[{at:ts(Y,1010,3),n:'Virement demandé',f:0,t:1,c:bb,st:'succeeded'},{at:ts(Y,1010,4),n:'Envoi à la banque',f:1,t:2,c:bb,st:'failed'},{at:ts(Y,1012,40),n:'Montant rendu',f:1,t:0,c:bb,st:'succeeded'}],
+      ev:[E(Y,1010,3,'api','payout.created',{payoutId:'po_5b1e77',memberId:'bruno',amountCents:bb,idempotencyKey:'lb1'}),E(Y,1012,40,'psp','payout.failed',{id:'evt_77fe10',type:'payout.failed',data:{payoutId:'po_5b1e77',amountCents:bb,failureCode:'account_closed'}})]}),
+    T('1030','kyc','user','employe','Sami','1 j','Pas de bouton « Recevoir »','Je vois mon argent dans l’application, mais je n’ai pas le bouton pour le recevoir.',{kyc:'?',cols:['Pot des services','Solde de Sami','Banque de Sami'],
+      mv:[{at:ts(Y+1,300),n:'Parts de la semaine',f:0,t:1,c:balance('sami'),st:'succeeded'}],
+      ev:[E(-4,612,9,'api','identity.submitted',{memberId:'sami',document:'identity_card'}),E(-4,612,10,'api','identity.status',{memberId:'sami',status:'pending'})]}),
+    T('1029','lost','payout','employe','Chloé','2 j','Virement en route','Mon virement est « en route » depuis deux jours. Vous pouvez me le renvoyer ?',{cols:['Solde de Chloé','Virement en cours','Banque de Chloé'],emp:'chloe',row:lost?.id,
+      po:{id:'po_2c90d4',c:lc,db:'sent',psp:'?',code:'',iban:'5510',back:false,at:ts(-2,602,15),wh:'aucun reçu',sent:'?',key:lost?.id||'l0'},
+      mv:[{at:ts(-2,602,15),n:'Virement demandé',f:0,t:1,c:lc,st:'succeeded'},{at:ts(-2,602,16),n:'Envoi à la banque',f:1,t:2,c:lc,st:'pending'}],
+      ev:[E(-2,602,15,'api','payout.created',{payoutId:'po_2c90d4',memberId:'chloe',amountCents:lc,idempotencyKey:lost?.id})]}),
+    T('1027','share','day','employe','Alice','3 h',`Ma part de ${day} soir`,'Bonjour, Chloé est partie une heure avant moi, mais ça ne change rien à sa part. Il y a une erreur ?',{cols:['Pot du service','Réserve du restaurant','Soldes des employés'],emp:'alice',due:0,adj:0,day:Y,rl:last.rule,cid:last.id,sim:last.shares,total:last.total,
+      rows:x.team.filter(p=>last.shares[p.id]).map(p=>[p.name,`${shift(p)}, ${dur(p.sh.soir.out-p.sh.soir.in)}`,eur(last.shares[p.id])+(real.own[p.id]?`, dont ${eur(real.own[p.id])} donnés à ${p.name}`:''),1]),
+      mv:[{at:ts(Y+1,300),n:'Clôture, parts versées',f:0,t:2,c:last.total,st:'succeeded'}],
+      ev:[E(Y+1,300,0,'api','day.closed',{closingId:last.id,service:'soir',rule:'equal',totalCents:last.total,sharesCents:last.shares})]})
   ]};
   S=keep;return st;
 }
+/* les mêmes vérifications pour chaque type de dossier ; le 4e élément = ne pas comparer */
+function hdRows(t){
+  if(t.type==='pay'){
+    const q=v=>v==='?'?'non interrogé':v,cl=t.closed?'journée clôturée':t.kind==='gap'?'journée clôturée':S.closed||S.day?'journée clôturée':'journée ouverte';
+    if(t.pays.length>1){const [a,b]=t.pays,R=(l,f)=>[l,f(a),f(b)];return [['Vérification',a.pid,b.pid],[R('Statut',p=>p.back>=p.got?'refunded':p.back?'partially_refunded':p.psp),R('Montant',p=>eur(p.got)),R('Déjà remboursé',p=>eur(p.back)),R('Carte',p=>p.card),R('Table',p=>String(p.table)),R('Créé à',p=>p.at),R('tipId',p=>p.tip),R('Clé d’idem\u00adpotence',p=>p.key),R('Webhook',p=>p.wh),R('Partage',()=>cl)]]}
+    const p=t.pays[0],un=p.psp==='?';
+    return [['Vérification','Notre base','PSP'],[['Statut',t.disp?`${p.db}, litige ${t.disp}`:p.db,un?q('?'):t.disp?`disputed, ${t.disp}`:p.back>=p.got?'refunded':p.back?'partially_refunded':p.psp],['Montant',p.req?eur(p.req):'—',un?'—':eur(p.got)],['Déjà remboursé',p.tip?eur(p.back):'—',un?'—':eur(p.back)],['Devise',p.tip?'EUR':'—',un?'—':'EUR'],['Carte','jamais stockée',p.card,1],['Créé à',p.tip?p.at:'—',p.at],['Référence',p.tip?'tipId '+p.tip:'—',p.pid,1],['Clé d’idem\u00adpotence',p.key||'—',p.key||'—'],['Webhook',p.wh,un?'—':p.sent,1],['Partage',p.tip?(p.db==='succeeded'?cl:'bloqué, '+cl):cl,'—',1]]];
+  }
+  if(t.type==='payout'){const o=t.po,un=o.psp==='?';return [['Vérification','Notre base','PSP'],[['Statut',o.paid?'paid':o.back?'failed':o.db,un?'non interrogé':o.paid?'paid':o.psp],['Montant',eur(o.paid||o.c),un?'—':eur(o.paid||o.c)],['Code de refus',o.back&&!o.paid?o.code:'—',un?'—':o.paid?'—':o.code],['IBAN','•••• '+(o.iban2||o.iban),'•••• '+(o.paid&&o.iban2||o.iban)],['Créé à',o.at,o.at],['Référence','payoutId '+o.key,o.id,1],['Webhook',o.wh,un?'—':o.sent,1],['Rendu sur le solde',o.back?'oui':'non','—',1],['Solde actuel',eur(balance(t.emp)),'—',1]]]}
+  if(t.type==='day')return [['Vérification',t.kind==='share'?'Horaires pointés':'Planning','Clôture'],[...t.rows,['Règle','parts égales',RULES[t.rl].toLowerCase()],['Total du service','—',eur(t.total),1],['Ajustement déjà fait','—',eur(t.adj),1],['Clôturé à','—',ts(t.day+1,300),1]]];
+  if(t.kind==='kyc')return [['Vérification','Notre base','PSP'],[['Statut identité',t.kyc==='verified'?'verified':'pending',t.kyc==='?'?'non interrogé':t.kyc],['Document','identity_card',t.kyc==='?'?'—':'identity_card'],['Raison du refus','—',t.kyc==='rejected'?'document_unreadable':'—'],['Envoyé le',dm(-4),dm(-4)],['Virements',t.kyc==='verified'?'autorisés':'bloqués',t.kyc==='?'?'—':t.kyc==='verified'?'autorisés':'bloqués'],['Solde de Sami',eur(balance('sami')),'—',1]]];
+  return [['Vérification','Compte marc','Compte claire'],[['Rôle','manager','owner',1],['État',t.off?'désactivé':'actif','actif',1],['Sessions ouvertes',t.off?'0':'2','1',1],['Dernière connexion',ts(-1,1390,2),ts(-3,611,0),1],['E-mail enregistré','marc@lebistrot.example','claire@lebistrot.example',1],['Demande reçue de','—','claire.d@mail.example',t.checked?1:0],['Demandeur vérifié','—',t.checked?'oui, par téléphone':'non',1]]];
+}
+function hdMoney(t){
+  if(!t.cols)return '';
+  const n=t.cols.length,x=i=>(i+.5)/n*100,net=t.cols.map((_,i)=>sum(t.mv.filter(m=>m.st==='succeeded').map(m=>m.t===i?m.c:m.f===i?-m.c:0))),lab={succeeded:'réussi',pending:'en cours',failed:'échoué'};
+  return `<section class="o4"><h3>Trajet de l’argent</h3><div style="--n:${n}"><div class="mh">${t.cols.map(c=>`<span>${c}</span>`).join('')}</div>
+    <div class="mb">${t.cols.map((_,i)=>`<u style="left:${x(i)}%"></u>`).join('')}${t.mv.map(m=>{const l=Math.min(x(m.f),x(m.t)),w=Math.abs(x(m.t)-x(m.f));return `<div class="mm ${m.st==='pending'?'pd':m.st==='failed'?'ko':''}"><p><span><b>${m.n}</b> ${eur(m.c)}</span><span class="grey">${m.at}, ${lab[m.st]}</span></p><div class="ar"><i class="${m.t>m.f?'rt':'lt'}" style="left:${l}%;width:${w}%"></i>${m.st==='pending'?`<b style="--a:calc(${x(m.f)}% - 7px);--b:calc(${x(m.t)}% - 7px)"></b>`:''}</div></div>`}).join('')}</div>
+    <div class="mh bl">${net.map(v=>`<span class="num">${v>0?'+':v<0?'−':''}${eur(Math.abs(v))}</span>`).join('')}</div></div>
+    <p class="grey" style="font-size:14px;margin-top:6px">En bas : ce que chaque compte a gagné ou perdu dans ce dossier.${t.type==='pay'?' Un remboursement revient toujours sur la carte d’origine. Le client le voit en général 5 à 10 jours ouvrés plus tard.':''}</p></section>`;
+}
+function hdForm(t){
+  const F=S.hs.form;if(!F)return '';
+  const b=(k,l,go)=>`<button class="${go?'go':''}" data-a="hdo:${t.id}:${k}" ${k==='dorefund'||k==='doadjust'?'id="hgo"':''}>${l}</button>`;
+  if(F.k==='refund'){const p=t.pays[F.p];return `<div class="fo">${t.pays.length>1?`<label>Paiement<select id="hpay" data-h="p">${t.pays.map((p,i)=>`<option value="${i}" ${i===F.p?'selected':''}>${p.pid}, reste ${eur(p.got-p.back)}</option>`).join('')}</select></label>`:''}
+    <div class="two"><label>Montant en euros<input id="hamt" data-h="amt" inputmode="decimal" autocomplete="off" value="${esc(F.amt)}"></label><label>Motif<select id="hwhy" data-h="why">${Object.entries(REASON).map(([k,l])=>`<option value="${k}" ${k===F.why?'selected':''}>${l}</option>`).join('')}</select></label></div>
+    <p><b>Depuis :</b> ${t.closed?`réserve du restaurant, ${eur(S.reserve)} disponibles`:'compte pourboires du restaurant, chez le PSP'}<br><b>Vers :</b> ${p.card}, la carte d’origine</p><div class="wrap">${b('dorefund','Rembourser',1)}${b('cancel','Annuler')}</div></div>`}
+  if(F.k==='adjust')return `<div class="fo"><label>Montant en euros<input id="hamt" data-h="amt" inputmode="decimal" autocomplete="off" value="${esc(F.amt)}" placeholder="0,00"></label><p><b>Depuis :</b> réserve du restaurant, ${eur(S.reserve)} disponibles<br><b>Vers :</b> solde de ${person(t.emp).name}</p><div class="wrap">${b('doadjust','Ajouter',1)}${b('cancel','Annuler')}</div></div>`;
+  return `<div class="fo"><p>Preuves prêtes : reçu, table et heure, 3-D Secure. En vrai, la banque du client répond en deux à trois mois.</p><div class="wrap">${b('proof','Envoyer les preuves',1)}${b('lose','Accepter le litige')}${b('cancel','Annuler')}</div></div>`;
+}
 function hdView(){
-  const h=S.hs,all=allCases(),list=all.filter(c=>h.f==='all'||c.who===h.f),n=k=>all.filter(c=>c.st===k).length;
-  const wide=!matchMedia('(max-width:1099px)').matches,c=all.find(x=>x.id===h.sel)||(wide?list[0]:null),tag=c=>`<span class="tag ${{new:'bad',wait:'wait',done:'ok'}[c.st]}">${{new:'à traiter',wait:'on attend',done:'réglé'}[c.st]}</span>`;
-  return `<div class="oh"><div><h2 data-new>Support</h2><p style="font-size:15px">Les problèmes d’argent et de compte, au même endroit.</p></div><p style="font-size:14px">Dossiers simulés. Chaque action est notée et reliée aux trois écrans.</p></div>
-  <div class="${c&&(wide||h.sel)?'pick ':''}hb2" style="display:block"><div class="hk"><div><span class="grey">À traiter</span><b class="num" data-k="h-new">${n('new')}</b></div><div><span class="grey">On attend</span><b class="num">${n('wait')}</b></div><div><span class="grey">Réglés</span><b class="num" data-k="h-done">${n('done')}</b></div><div><span class="grey">Réserve du restaurant</span><b class="num" data-k="h-res">${eur(S.reserve)}</b></div></div>
-  <div class="wrap hfil" style="margin-bottom:12px" role="group" aria-label="Qui">${[['all','Tous'],...Object.entries(WHO)].map(([k,l])=>`<button data-a="hfil:${k}" aria-pressed="${h.f===k}">${l} <span class="grey">${all.filter(c=>(k==='all'||c.who===k)&&c.st!=='done').length}</span></button>`).join('')}</div></div>
-  <div class="hb2 ${h.sel?'pick':''}"><div class="hl">${list.map(x=>`<button data-a="hsel:${x.id}" aria-pressed="${c===x}"><span class="row"><span class="grey">${WHO[x.who]} · ${x.name}</span>${tag(x)}</span><b>${x.title}</b></button>`).join('')||'<p>Aucun dossier ici.</p>'}</div>
-  ${c?`<article class="hc"><button class="hback" data-a="hsel:">← Tous les dossiers</button><div><p class="row"><span class="grey">${WHO[c.who]} · ${c.name}</span>${tag(c)}</p><h2 style="margin-top:4px">${c.title}</h2></div><blockquote>${c.say}</blockquote>
-    <div><h3 style="margin-bottom:8px">Ce qu’on sait</h3><div class="hf">${c.facts.map(([l,v])=>`<div><span class="grey">${l}</span><br><b>${v}</b></div>`).join('')}</div></div><p class="hr"><b>La règle :</b> ${c.rule}</p>
-    ${c.st==='done'?`<div class="box" style="background:var(--okbg);border-color:var(--okbg)"><b>Réglé</b><p>${c.end}</p></div>`:c.st==='wait'?'<div class="row" style="justify-content:flex-start"><div class="ring" style="margin:0;width:28px;height:28px;border-width:4px"></div><span>On attend la réponse…</span></div>':`<div class="wrap">${SUP[c.kind].a(c).map(([k,l,p])=>`<button class="${p?'go':''}" data-a="hdo:${c.id}:${k}">${l}</button>`).join('')}</div>`}
-    <div><h3 style="margin-bottom:4px">Historique</h3><ol class="hh">${c.log.map(([w,t])=>`<li><span>${w}</span><span>${t}</span></li>`).join('')}</ol></div></article>`:''}</div>`;
+  const h=S.hs,all=h.cases,q=h.q.trim().toLowerCase(),hit=t=>!q||[t.id,t.sub,t.from,t.msg,...(t.pays||[]).flatMap(p=>[p.tip,p.ref,p.pid,p.card,p.key]),t.po?.id].join(' ').toLowerCase().includes(q);
+  const list=all.filter(t=>(q||h.f==='all'||(h.f==='done')===(t.st==='done'))&&(h.w==='all'||t.who===h.w)&&hit(t)),wide=!matchMedia('(max-width:1099px)').matches,c=caseBy(h.sel)||(wide?list[0]:null),n=k=>all.filter(t=>(t.st==='done')===(k==='done')).length;
+  const mark=t=>t.st==='done'?'résolu':t.busy?'en attente':t.age;
+  let d='';
+  if(c){
+    const [head,rows]=hdRows(c),done=c.st==='done';
+    d=`<article class="hc"><button class="hback" data-a="hsel:">← Dossiers</button><p class="row"><span class="grey"><span class="mo">#${c.id}</span> · ${WHO[c.who]} · ${esc(c.from)}</span><span class="grey">${done?'résolu':c.busy?'en attente':'ouvert, '+c.age}</span></p><h2 style="margin:2px 0 14px">${esc(c.sub)}</h2><div class="hg"><div>
+      <section class="o1"><p class="hm">${esc(c.msg)}</p></section>
+      <section class="o2"><div class="row"><h3>Vérifications</h3><button data-a="hdiff" aria-pressed="${h.diff}" style="min-height:36px;padding:2px 12px;font-size:14px">Montrer les écarts</button></div><table class="ck"><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,a,b,skip])=>`<tr class="${h.diff&&!skip&&a!==b?'df':''}"><td>${l}</td><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>${h.diff&&!rows.some(([,a,b,k])=>!k&&a!==b)?'<p class="grey" style="margin-top:6px">Aucun écart entre les deux colonnes.</p>':''}</section>
+      <section class="o5"><h3>Événements</h3><div class="ev">${c.ev.map((e,i)=>`<button data-a="hev:${i}" aria-expanded="${h.ev===i}"><span class="grey">${e.at}</span><span class="grey">${e.src==='support'?'nous':e.src}</span><span>${esc(e.name)}</span><span aria-hidden="true">${h.ev===i?'▴':'▾'}</span></button>${h.ev===i?`<pre>${esc(JSON.stringify(e.data,null,2))}</pre>`:''}`).join('')}</div></section></div><div>
+      <section class="o3"><h3>Actions</h3>${done?`<div class="box" style="background:var(--okbg);border-color:var(--okbg)"><p>${c.end}</p></div>`:c.busy?`<div class="row" style="justify-content:flex-start"><div class="ring" style="margin:0;width:26px;height:26px;border-width:4px"></div><span>${c.busy}</span></div>`:`<div class="ha">${HACT[c.type].map(k=>`<button class="${hdWhy(c,k)?'no':''}" data-a="hdo:${c.id}:${k}">${HLAB[k]}</button>`).join('')}<button class="${hdLeft(c)?'no':'go'}" data-a="hdo:${c.id}:end">Fermer le dossier</button></div>${hdForm(c)}`}</section>
+      ${hdMoney(c)}</div></div></article>`;
+  }
+  return `<div class="oh"><div><h2 data-new>Support</h2><p style="font-size:15px">Comparez les données, trouvez l’écart, puis décidez.</p></div><p style="font-size:14px">Données simulées. Réserve du restaurant : <b class="num" data-k="h-res">${eur(S.reserve)}</b></p></div>
+  <div class="${h.sel?'pick':''}"><div class="hbar"><input id="hq" value="${esc(h.q)}" placeholder="Numéro, tipId, pay_, 4 chiffres de carte" aria-label="Chercher un dossier" autocomplete="off" autocapitalize="off" spellcheck="false">${[['open','Ouverts'],['done','Résolus'],['all','Tous']].map(([k,l])=>`<button data-a="hfil:${k}" aria-pressed="${h.f===k}">${l}${k==='all'?'':` <span class="grey num" data-k="h-${k}">${n(k)}</span>`}</button>`).join('')}<select id="hwho" data-h="w" aria-label="Qui demande"><option value="all">Tout le monde</option>${Object.entries(WHO).map(([k,l])=>`<option value="${k}" ${h.w===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+  <div class="hb2 ${h.sel?'pick':''}"><div class="hl">${list.map(t=>`<button data-a="hsel:${t.id}" aria-pressed="${c===t}"><b>${esc(t.sub)}</b><span class="grey">${mark(t)}</span><span class="grey"><span class="mo">#${t.id}</span> · ${WHO[t.who]} · ${esc(t.from)}</span></button>`).join('')||'<p style="padding:14px">Aucun dossier ici.</p>'}</div>${d}</div>`;
 }
 
 /* ---------- écran du client ---------- */
@@ -841,7 +1008,7 @@ function draw(){
 const newForm=()=>{Object.assign(S.cl,{step:'form',c:S.cfg.presets[1],other:'',to:'all',who:null,tip:null,msg:'',sent:false,receipt:false})};
 const ACT={
   tab:k=>{S.obs=k==='obs';S.hd=k==='hd';if(S.hd)S.hs.sel=null;if(S.obs||S.hd){S.tab=k;scrollTo(0,0)}else go(k)},obs:()=>{S.obs=!S.obs;S.hd=false;S.tab=S.obs?'obs':'gerant';scrollTo(0,0)},
-  hd:()=>{S.hd=!S.hd;S.obs=false;S.tab=S.hd?'hd':'gerant';scrollTo(0,0)},hsel:id=>{S.hs.sel=id||null;if(matchMedia('(max-width:1099px)').matches)scrollTo(0,0)},hfil:k=>{S.hs.f=k},hdo:(id,k)=>{const c=caseBy(id);if(c&&c.st==='new')SUP[c.kind][k](c)},trace:id=>{S.tr=id;S.ot='t'},noop:()=>{},q:v=>{S.q=v||'';if(v)scrollTo({top:0})},only:id=>{S.lq=id;S.lv='all'},ot:k=>{S.ot=k;const B=S.traces.find(t=>t.why);if(B){S.tr=B.id;if(k==='l'&&!S.lq)S.lq=B.id}},retry:()=>{S.cl.step='form';pay()},
+  hd:()=>{S.hd=!S.hd;S.obs=false;S.tab=S.hd?'hd':'gerant';scrollTo(0,0)},hsel:id=>{Object.assign(S.hs,{sel:id||null,form:null,ev:null});if(matchMedia('(max-width:1099px)').matches)scrollTo(0,0)},hfil:k=>{S.hs.f=k},hdo:(id,k)=>{S.hs.sel=id;hdDo(id,k)},hev:i=>{S.hs.ev=S.hs.ev===+i?null:+i},hdiff:()=>{S.hs.diff=!S.hs.diff},trace:id=>{S.tr=id;S.ot='t'},noop:()=>{},q:v=>{S.q=v||'';if(v)scrollTo({top:0})},only:id=>{S.lq=id;S.lv='all'},ot:k=>{S.ot=k;const B=S.traces.find(t=>t.why);if(B){S.tr=B.id;if(k==='l'&&!S.lq)S.lq=B.id}},retry:()=>{S.cl.step='form';pay()},
   prob:k=>{if(['wait','slow'].includes(S.cl.step))return say('Un paiement est déjà en cours : attendez quelques secondes.');S.ot='m';S.q='';S.lq='';S.lv='all';if(k==='bank'){const p=[person(S.emp),...S.team].find(p=>p.kyc&&!p.off&&balance(p.id)>0);if(!p)return say('Aucun solde à verser. Cliquez sur Recommencer.');S.inc='bank';return payout(p.id)}newForm();S.cl.c=1000;S.inc=k;pay()},lv:k=>{S.lv=k},clearlog:()=>{S.lq=''},mtab:k=>{S.mtab=k},etab:k=>{S.etab=k},lang:k=>{S.lang=k},shownew:()=>{S.showNew=!S.showNew},
   reset:()=>{const run=S.run+1,o=S.obs,h=S.hd;S=seedHd(seedObs(fresh()));S.run=run;if(o){S.obs=true;S.tab='obs'}if(h){S.hd=true;S.tab='hd'}seen={}},
   inc:k=>{S.inc=S.inc===k?null:k;if(S.inc)say(k==='bank'?'Le prochain virement sera refusé. Allez chez l’employé.':'Le prochain paiement aura ce problème. Payez côté client.')},
@@ -886,6 +1053,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=$('q');if(f){C
 document.addEventListener('change',e=>{if(e.target.id==='emp'){S.emp=e.target.value;S.fix=null;return draw()}const c=e.target.dataset?.c;if(!c)return;const [k,...a]=c.split(':');S.toast='';CHG[k](e.target.value,e.target,...a);draw()});
 document.addEventListener('input',e=>{if(e.target.dataset?.i==='msg')S.cl.msg=e.target.value;if(e.target.id==='other'){CHG.other(e.target.value);const b=document.querySelector('#client [data-a=pay]');if(b)b.textContent=b.textContent.split(' · ')[0]+' · '+eur(S.cl.c||0)}});
 const tip=e=>{const t=e.target.closest?.('[data-tip]'),el=$('tip');el.textContent=t?t.dataset.tip:'';if(!t)return;const b=t.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientX?e.clientY:b.top;el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x-el.offsetWidth/2))+'px';el.style.top=Math.max(8,y-el.offsetHeight-14)+'px'};
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='hq'){S.hs.q=t.value;S.hs.sel=null;draw()}else if(t.dataset?.h==='amt'&&S.hs.form)S.hs.form.amt=t.value});
+document.addEventListener('change',e=>{const k=e.target.dataset?.h,h=S.hs;if(!k||k==='amt')return;if(k==='w'){h.w=e.target.value;h.sel=null}else if(h.form){if(k==='p'){h.form.p=+e.target.value;const p=caseBy(h.sel)?.pays[h.form.p];if(p)h.form.amt=((p.got-p.back)/100).toFixed(2).replace('.',',')}else h.form[k]=e.target.value}draw()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hamt'){e.preventDefault();$('hgo')?.click()}});
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')tip(e)});document.addEventListener('focusin',tip);document.addEventListener('focusout',()=>{$('tip').textContent=''});
 S=seedHd(seedObs(fresh()));
 draw();
