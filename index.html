@@ -133,6 +133,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-c
 .ot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}#obs .ot button{background:#fff;color:var(--ink);border-color:#cdbfd5;font-size:17px;font-weight:600;min-height:50px}#obs .ot button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
 .tip2{font-size:15px;color:var(--tx);background:#2c1740;border-radius:10px;padding:10px 12px}.miss{border:2px dashed #ff7a70;color:#ffb4ab;border-radius:10px;padding:10px 12px;font-size:14px}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.key i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:4px;margin-right:6px}
+#obs .find{display:flex;gap:8px;margin:12px 0}#obs .find input{background:#fff;color:var(--ink);border-color:#cdbfd5;flex:1;min-height:48px}#obs .find .go{background:var(--purple);border-color:var(--purple);font-size:16px;min-height:48px}
+.msg{background:#fff;color:var(--ink);border-radius:12px;padding:14px;margin-top:12px;display:grid;gap:8px;border:2px solid #cdbfd5}.msg.bad{border-color:#d43a2f}.msg h3{font-size:18px}.msg .f{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;align-items:center}
+#obs .id{font:600 14px ui-monospace,Menlo,Consolas,monospace;background:var(--soft);color:var(--purple);border-color:#cdbfd5;min-height:36px;padding:4px 10px}
+.res code{font-size:13px!important;color:var(--mu)!important}.res{background:var(--card);color:var(--tx);border-radius:12px;padding:14px;display:grid;gap:8px;margin-bottom:12px}.res .id{background:#2c1740!important;color:#f0d9f8!important;border-color:#6d5a7d!important}.res li{padding:3px 0}.res ol{margin:0;padding-left:20px;font-size:15px}
 @media(min-width:900px){.enq{grid-template-columns:repeat(4,1fr)}.enq~.ot{display:none}}
 .hot{background:#6d1420}.hot .m,.hot code{color:#ffd9d6}
 .ch{position:relative;height:130px;margin-top:8px;margin-left:44px;border-bottom:1px solid var(--ln)}.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -275,7 +279,7 @@ function fresh(){
   ledger.sort((a,b)=>a.day-b.day);
   const T=[[1000,1289,8,'Merci pour le conseil du vin !'],[500,1271,3],[800,1262,11],[2000,1249,6,'Très belle soirée, service parfait.'],[300,1236,2],[1000,1221,9],[500,1206,4]],M=[[500,858,5,'Le plat du jour était parfait.'],[200,846,3],[1000,829,7],[500,812,10],[800,793,2],[300,771,4]];
   return {run:1,tab:'client',mtab:'service',etab:'home',emp:'alice',lang:'fr',showNew:false,day:0,clock:1300,closed:false,seq:100,
-    rule,draft:structuredClone(RULE),nextRule:null,roles:structuredClone(ROLES),edit:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,hours:{midi:{from:690,to:900},soir:{from:1110,to:1470}},open:openDays()},team,past:[],late:[],obs:false,ot:'m',traces:[],olog:[],tr:null,lq:'',lv:'all',fired:{},view:'soir',svf:'all',days:7,pick:null,wide:false,
+    rule,draft:structuredClone(RULE),nextRule:null,roles:structuredClone(ROLES),edit:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,hours:{midi:{from:690,to:900},soir:{from:1110,to:1470}},open:openDays()},team,past:[],late:[],obs:false,ot:'m',q:'',traces:[],olog:[],tr:null,lq:'',lv:'all',fired:{},view:'soir',svf:'all',days:7,pick:null,wide:false,
     tips:[...T.map(x=>[...x.slice(0,3),x[3]||'','soir']),...M.map(x=>[...x.slice(0,3),x[3]||'','midi'])].map(([c,t,table,msg,sv],i)=>({id:'t'+(90-i),c,to:'all',table,t,sv,st:'ok',msg})),
     closings,ledger,requests:[],inc:null,fix:null,
     cl:{step:'form',c:500,other:'',to:'all',who:null,pay:'phone',tip:null,msg:'',sent:false,receipt:false},
@@ -317,7 +321,7 @@ function tick(){
   for(const k in M)M[k].shift();
   M.req.push(Math.round(11+Math.random()*9)+p*6);M.delay.push(1.3+Math.random()*1.5);M.pend.push(p);M.p50.push(36+Math.random()*8);M.p95.push(95+Math.random()*45);M.p99.push(160+Math.random()*80);M.err.push(0);
   for(const t of S.tips)if(t.st==='pending')t.age=(t.age||0)+1;
-  if(S.obs){const a=document.activeElement?.id;if(a!=='lq')draw()}
+  if(S.obs){const a=document.activeElement?.id;if(a!=='q')draw()}
 }
 setInterval(tick,4000);
 function alerts(){
@@ -337,9 +341,28 @@ const PROB={
   slow:['API lente','p99 monte à 2,4 s, mais p50 reste à 40 ms.','INSERT tips prend presque tout le temps.','db.slow_query : la requête attend un verrou.','Une autre transaction bloque la table, par exemple une migration.','Raccourcir cette transaction et fixer un lock_timeout.'],
   e500:['Erreur 500','Les erreurs 5xx passent à 5 %.','INSERT tips est rouge, et rien ne suit.','db.unavailable, puis unexpected_error.','La base ne répond pas.','Relancer la base. Le client réessaie avec la même clé : il ne paie pas deux fois.'],
   bank:['Virement refusé','Un virement est refusé.','UPDATE payouts passe à « failed ».','payout.failed, raison : invalid_iban.','L’IBAN de l’employé n’est plus valable.','Le montant est déjà rendu. L’employé corrige son IBAN.']};
+const ALERT={webhook:['Paiement en attente depuis plus d’une minute','attente 64 s, seuil 60 s'],amount:['Montant différent à vérifier','1 paiement, seuil 0'],slow:['API lente','p99 2,4 s, seuil 1 s'],e500:['Trop d’erreurs 5xx','5 %, seuil 1 %'],bank:['Virement refusé par la banque','1 virement, seuil 0']};
+const idName=t=>t.kind==='payout'?'payoutId':'tipId';
+/* tipId : toute la vie du paiement. requestId : une seule requête. */
+function lookup(q){
+  q=q.toLowerCase();const t=S.traces.find(t=>t.id.toLowerCase()===q||t.g.some(g=>g.rid&&g.rid.toLowerCase()===q));if(!t)return null;
+  const one=t.g.find(g=>g.rid&&g.rid.toLowerCase()===q),rows=S.olog.filter(l=>l.id===t.id&&(!one||l.x.includes(one.rid))).sort((a,b)=>a.t-b.t);
+  return {t,one,rows};
+}
+function found(){
+  if(!S.q)return '';
+  const f=lookup(S.q),chip=(v,l)=>`<button class="id" data-a="q:${v}">${l||v}</button>`;
+  if(!f){const T=S.traces[0];return `<div class="res"><b>Aucun résultat pour « ${esc(S.q)} »</b><div class="wrap"><span class="m">Essayez :</span>${chip(T.id)}${chip(T.g[0].rid)}</div></div>`}
+  const {t,one,rows}=f,state={ok:'confirmé',pending:'en attente',held:'à vérifier',failed:'refusé',error:'erreur 500'}[t.st];
+  return `<div class="res"><div class="row" style="flex-wrap:wrap"><b style="font-size:17px">${one?`Une requête : ${one.h.toLowerCase()}`:`Toute la vie du ${t.kind==='payout'?'virement':'paiement'} ${t.id}`}</b><button data-a="q:">Fermer</button></div>
+    <p style="font-size:15px">${eur(t.c)}, ${state}${t.end&&t.st==='ok'?` en ${ms(t.end)}`:''}.${one&&!t.id.includes(one.rid)?` Cette requête fait partie de ${idName(t)} ${chip(t.id)}`:''}</p>
+    ${one?'':`<ol>${t.g.map(g=>g.gap?`<li class="m">${g.gap}</li>`:`<li>${g.h}, ${ms(g.total)} ${g.rid.startsWith('job')?`<code>${g.rid}</code>`:chip(g.rid,'requestId '+g.rid)}</li>`).join('')}${t.st==='pending'&&t.lost?'<li style="color:#ffb4ab">✗ Le webhook n’est jamais arrivé</li>':''}</ol>`}
+    <div class="lg">${rows.map(l=>`<button data-a="trace:${t.id}"><span class="t">${stamp(l.t)}</span><span class="${l.lv}">${l.lv}</span><span class="s">${l.svc}</span><span>${esc(l.ev)} <span class="t">${esc(l.x)}</span></span></button>`).join('')}</div>
+    <code>docker compose logs api payment-provider | grep ${esc(S.q)}</code></div>`;
+}
 function obsView(){
   const A=alerts(),p=S.tips.filter(t=>t.st==='pending').length,at=k=>M[k].at(-1);
-  const T=S.traces.find(t=>t.id===S.tr)||S.traces[0],B=S.traces.find(t=>t.why),P=B&&PROB[B.why],open=B&&{webhook:[0,1],amount:[2],bank:[3],e500:[4],slow:[5]}[B.why].some(i=>A[i].s!=='g'),ot=S.ot;
+  const T=S.traces.find(t=>t.id===S.tr)||S.traces[0],B=S.traces.find(t=>t.why),P=B&&PROB[B.why],open=B&&{webhook:[0,1],amount:[2],bank:[3],e500:[4],slow:[5]}[B.why].some(i=>A[i].s!=='g')&&!(B.why==='webhook'&&B.st==='ok'),ot=S.ot,rid=B&&(B.g.filter(g=>g.rid).at(B.why==='amount'||B.why==='bank'?-1:0).rid);
   const ago=i=>i===29?'maintenant':`il y a ${29-i} min`,dms=v=>v<1000?Math.round(v)+' ms':(v/1000).toFixed(1).replace('.',',')+' s';
   const frame=(max,f,body,tip)=>`<div class="ch"><div class="g" style="top:0"></div><div class="g" style="top:50%"></div><span class="y" style="top:0">${f(max)}</span><span class="y" style="top:50%">${f(max/2)}</span><span class="y" style="top:100%">0</span>${body}<div class="hit">${M.req.map((_,i)=>`<i data-tip="${ago(i)} : ${tip(i)}"></i>`).join('')}</div></div>`;
   const lines=(max,l)=>`<svg viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true">${l.map(([k,c,w])=>`<polyline points="${M[k].map((v,i)=>i*10+','+(100-v/max*100)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
@@ -357,12 +380,15 @@ function obsView(){
     ${T?T.g.map(g=>g.gap?`<p class="gp">${g.gap}</p>`:`<div><p class="row" style="font-size:15px"><b>${g.h}</b><code>${g.rid.startsWith('job')?g.rid:'requestId '+g.rid} · ${ms(g.total)}</code></p>${g.sp.map(([v,n,a,d,e])=>`<div class="sp ${e?'e':''}"><code>${v}</code><span>${e?'✗ ':''}${n}</span><div class="bx"><i style="left:${Math.min(98,a/g.total*100)}%;width:${d/g.total*100}%"></i></div><span class="num">${ms(d)}</span></div>`).join('')}</div>`).join(''):''}
     ${T&&T.st==='pending'&&T.lost?'<p class="miss">✗ Recevoir le webhook : cette étape manque</p>':''}</div></div>`;
   const q=S.lq.toLowerCase(),logs=S.olog.filter(l=>(S.lv==='all'||l.lv===S.lv)&&(!q||(l.ev+' '+l.x+' '+l.svc+' tipid '+l.id).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t).slice(0,16);
-  const log=()=>`<div class="og"><div class="op"><p class="tip2">Filtrez d’abord par <b>error</b>. Puis cherchez l’id du paiement pour lire toute son histoire.</p><div class="wrap"><input id="lq" data-c="lq" value="${esc(S.lq)}" placeholder="tipId, requestId, événement…" aria-label="Filtrer les logs" style="flex:1 1 220px;width:auto">${['all','info','warn','error'].map(k=>`<button data-a="lv:${k}" aria-pressed="${S.lv===k}">${k==='all'?'tout':k}</button>`).join('')}${T?`<button data-a="only:${T.id}">Seulement ${T.id}</button>`:''}${S.lq?'<button data-a="clearlog">Effacer</button>':''}</div>
+  const log=()=>`<div class="og"><div class="op"><p class="tip2">Filtrez d’abord par <b>error</b>. Puis cherchez le tipId en haut de la page pour lire toute l’histoire.</p><div class="wrap">${['all','info','warn','error'].map(k=>`<button data-a="lv:${k}" aria-pressed="${S.lv===k}">${k==='all'?'tout':k}</button>`).join('')}${T?`<button data-a="only:${T.id}">Seulement ${T.id}</button>`:''}${S.lq?`<button data-a="clearlog">Filtré : ${esc(S.lq)} ×</button>`:''}</div>
     <div class="lg">${logs.map(l=>`<button data-a="trace:${l.id}"><span class="t">${stamp(l.t)}</span><span class="${l.lv}">${l.lv}</span><span class="s">${l.svc}</span><span>${esc(l.ev)} <span class="t">${esc(l.x)}</span></span></button>`).join('')||'<p class="m">Aucune ligne pour ce filtre.</p>'}</div><code>docker compose logs api payment-provider | grep ${esc(S.lq||T?.id||'')}</code></div></div>`;
   const step=(n,k,t,x)=>`<button data-a="ot:${k}" aria-pressed="${ot===k}"><b>${n}. ${t}</b>${x}</button>`;
   return `<div class="oh"><div><h2 data-new>Observabilité</h2><p style="font-size:15px">La métrique dit quoi, la trace dit où, les logs disent pourquoi.</p></div><p style="font-size:14px;max-width:460px">Données simulées. En vrai : Prometheus, Tempo, Loki et Grafana.</p></div>
+  <form class="find" id="findf"><input id="q" data-c="q" value="${esc(S.q)}" placeholder="Chercher un tipId ou un requestId" aria-label="Chercher un tipId ou un requestId" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" data-a="noop">Chercher</button></form>
+  ${found()}
   <div class="wrap"><b>Provoquer un problème :</b>${Object.entries(PROB).map(([k,v])=>`<button class="prob" data-a="prob:${k}">${v[0]}</button>`).join('')}</div>
-  ${P?`<div class="enq ${open?'bad':''}">${step(1,'m','Métrique : quoi ?',P[1])}${step(2,'t','Trace : où ?',P[2])}${step(3,'l','Logs : pourquoi ?',P[3])}<div class="fin"><span class="st ${open?'r':'g'}" style="justify-self:start">${open?'en cours':'terminé'}</span><span><b>Cause :</b> ${P[4]}</span><span><b>Action :</b> ${P[5]}</span></div></div>`:'<p style="margin:10px 0 12px">Tout va bien. Provoquez un problème : l’enquête s’affiche ici, étape par étape.</p>'}
+  ${P?`<div class="msg ${open?'bad':''}"><div class="row" style="flex-wrap:wrap"><span class="wrap"><span class="st ${open?'r':'g'}">${open?'Alerte':'Alerte résolue'}</span><span class="grey">${stamp(B.at+(B.why==='webhook'?64000:3000)).slice(0,8)}, envoyée à l’astreinte</span></span></div><h3>${ALERT[B.why][0]}</h3><div class="f"><span><b>Mesure :</b> ${ALERT[B.why][1]}</span><span><b>Montant :</b> ${eur(B.c)}</span></div><div class="f">${B.why==='e500'?'<span><b>tipId :</b> aucun, rien n’est enregistré</span>':`<span><b>${idName(B)} :</b> <button class="id" data-a="q:${B.id}">${B.id}</button></span>`}<span><b>requestId :</b> <button class="id" data-a="q:${rid}">${rid}</button></span></div></div>
+  <div class="enq ${open?'bad':''}">${step(1,'m','Métrique : quoi ?',P[1])}${step(2,'t','Trace : où ?',P[2])}${step(3,'l','Logs : pourquoi ?',P[3])}<div class="fin"><span class="st ${open?'r':'g'}" style="justify-self:start">${open?'en cours':'terminé'}</span><span><b>Cause :</b> ${P[4]}</span><span><b>Action :</b> ${P[5]}</span></div></div>`:'<p style="margin:10px 0 12px">Tout va bien. Provoquez un problème : l’alerte et l’enquête s’affichent ici.</p>'}
   <div class="ot" role="group" aria-label="Vue">${[['m','Métriques'],['t','Trace'],['l','Logs']].map(([k,l])=>`<button data-a="ot:${k}" aria-pressed="${ot===k}">${l}</button>`).join('')}</div>${{m:metrics,t:trace,l:log}[ot]()}`;
 }
 /* trois paiements déjà passés, dont un retrouvé par la réconciliation */
@@ -371,7 +397,7 @@ function seedObs(st){
   for(const [i,how] of [[2,'webhook'],[1,'reconciliation'],[0,'webhook']]){
     const t=st.tips[i],T=traceTip(st,t),w=how==='webhook'?1400+i*370:129600;
     olog(T,5,'info','api','tip.created',`tipId ${t.id} amountCents ${t.c} requestId ${T.g[0].rid}`);olog(T,35,'info','api','provider.payment_created',`tipId ${t.id} requestId ${T.g[0].rid}`);
-    if(how==='webhook')traceWait(T,`${ms(w)} : la banque décide`);else{traceWait(T,'6 essais de webhook en 34 s, tous perdus. Puis le job redemande, à 2 min 10 s');olog(T,34000,'warn','psp','webhook.abandoned',`tipId ${t.id} attempts 6`)}
+    if(how==='webhook')traceWait(T,`${ms(w)} : la banque décide`);else{T.why='webhook';traceWait(T,'6 essais de webhook en 34 s, tous perdus. Puis le job redemande, à 2 min 10 s');olog(T,34000,'warn','psp','webhook.abandoned',`tipId ${t.id} attempts 6`)}
     traceEnd(T,how,w);olog(T,w,'info','api','tip.succeeded',`tipId ${t.id} source ${how} requestId ${T.g.at(-1).rid}`);
   }
   M.delay[17]=129.6;M.pend[15]=1;M.pend[16]=1;M.pend[17]=1;S=keep;return st;
@@ -697,7 +723,7 @@ function draw(){
   $('play').innerHTML='<div class="steps">'+[['s1','1. Le client laisse 10 €'],['s2',`2. Il est ${S.cfg.dayEnd} h, on clôture`],['s3','3. L’employé reçoit']].map(([a,l])=>`<button class="go" data-a="${a}">${l}</button>`).join('')
     +'</div><div class="more" id="more">'+(S.obs?'':'<span>Incidents</span>')+(S.obs?[]:[['webhook','Webhook perdu'],['amount','Montant différent'],['bank','Virement refusé']]).map(([k,l])=>`<button data-a="inc:${k}" aria-pressed="${S.inc===k}">${l}</button>`).join('')
     +`<button data-a="obs" aria-pressed="${S.obs}">${S.obs?'Revenir aux trois écrans':'Observabilité'}</button><label class="at"><span>Il est</span><select id="clock" data-c="clock" aria-label="Heure de la démo">${S.closed?`<option value="" selected>${hm(S.clock)}, journée clôturée</option>`:''}${times().map(([t,l])=>`<option value="${t}" ${!S.closed&&l===nowT[1]?'selected':''}>${l}</option>`).join('')}</select></label><button data-a="shownew" aria-pressed="${S.showNew}">Nouveautés</button><button data-a="reset">Recommencer</button></div>`;$('more').scrollLeft=mx;
-  $('who').innerHTML=[['client','Client'],['gerant','Gérant'],['employe','Employé'],['obs','Technique']].map(([k,l])=>`<button style="padding-inline:4px;font-size:15px" data-a="tab:${k}" aria-current="${S.tab===k}">${l}</button>`).join('');
+  $('who').innerHTML=[['client','Client'],['gerant','Gérant'],['employe','Employé'],['obs','Observabilité']].map(([k,l])=>`<button style="padding-inline:4px;font-size:14px" data-a="tab:${k}" aria-current="${S.tab===k}">${l}</button>`).join('');
   document.body.classList.toggle('obs',S.obs);if(S.obs)$('obs').innerHTML=nb(obsView());
   document.querySelectorAll('.dev').forEach(d=>d.classList.toggle('on',d.dataset.dev===S.tab));
   $('stage').classList.toggle('wide',S.wide);$('wide').textContent=S.wide?'Voir les trois écrans':'Agrandir';
@@ -711,8 +737,8 @@ function draw(){
 }
 const newForm=()=>{Object.assign(S.cl,{step:'form',c:S.cfg.presets[1],other:'',to:'all',who:null,tip:null,msg:'',sent:false,receipt:false})};
 const ACT={
-  tab:k=>{S.obs=k==='obs';if(S.obs){S.tab=k;scrollTo(0,0)}else go(k)},obs:()=>{S.obs=!S.obs;S.tab=S.obs?'obs':'gerant';scrollTo(0,0)},trace:id=>{S.tr=id;S.ot='t'},only:id=>{S.lq=id;S.lv='all'},ot:k=>{S.ot=k;const B=S.traces.find(t=>t.why);if(B){S.tr=B.id;if(k==='l'&&!S.lq)S.lq=B.id}},retry:()=>{S.cl.step='form';pay()},
-  prob:k=>{if(['wait','slow'].includes(S.cl.step))return say('Un paiement est déjà en cours : attendez quelques secondes.');S.ot='m';S.lq='';S.lv='all';if(k==='bank'){const p=[person(S.emp),...S.team].find(p=>p.kyc&&!p.off&&balance(p.id)>0);if(!p)return say('Aucun solde à verser. Cliquez sur Recommencer.');S.inc='bank';return payout(p.id)}newForm();S.cl.c=1000;S.inc=k;pay()},lv:k=>{S.lv=k},clearlog:()=>{S.lq=''},mtab:k=>{S.mtab=k},etab:k=>{S.etab=k},lang:k=>{S.lang=k},shownew:()=>{S.showNew=!S.showNew},
+  tab:k=>{S.obs=k==='obs';if(S.obs){S.tab=k;scrollTo(0,0)}else go(k)},obs:()=>{S.obs=!S.obs;S.tab=S.obs?'obs':'gerant';scrollTo(0,0)},trace:id=>{S.tr=id;S.ot='t'},noop:()=>{},q:v=>{S.q=v||'';if(v)scrollTo({top:0})},only:id=>{S.lq=id;S.lv='all'},ot:k=>{S.ot=k;const B=S.traces.find(t=>t.why);if(B){S.tr=B.id;if(k==='l'&&!S.lq)S.lq=B.id}},retry:()=>{S.cl.step='form';pay()},
+  prob:k=>{if(['wait','slow'].includes(S.cl.step))return say('Un paiement est déjà en cours : attendez quelques secondes.');S.ot='m';S.q='';S.lq='';S.lv='all';if(k==='bank'){const p=[person(S.emp),...S.team].find(p=>p.kyc&&!p.off&&balance(p.id)>0);if(!p)return say('Aucun solde à verser. Cliquez sur Recommencer.');S.inc='bank';return payout(p.id)}newForm();S.cl.c=1000;S.inc=k;pay()},lv:k=>{S.lv=k},clearlog:()=>{S.lq=''},mtab:k=>{S.mtab=k},etab:k=>{S.etab=k},lang:k=>{S.lang=k},shownew:()=>{S.showNew=!S.showNew},
   reset:()=>{const run=S.run+1,o=S.obs;S=seedObs(fresh());S.run=run;if(o){S.obs=true;S.tab='obs'}seen={}},
   inc:k=>{S.inc=S.inc===k?null:k;if(S.inc)say(k==='bank'?'Le prochain virement sera refusé. Allez chez l’employé.':'Le prochain paiement aura ce problème. Payez côté client.')},
   s1:()=>{S.wide=false;if(['wait','slow'].includes(S.cl.step))return;newForm();S.cl.c=1000;S.mtab='service';go('client');pay()},
@@ -740,7 +766,7 @@ const ACT={
   fix:sv=>{S.fix=S.emp+sv},sendfix:()=>{const a=$('fin').value,b=$('fout').value;if(!a||!b||toMin(b)<=toMin(a))return say('Vérifie les deux heures.');S.requests.push({id:'r'+(++S.seq),emp:S.emp,sv:S.fix.slice(S.emp.length),in:toMin(a),out:toMin(b),st:'open'});S.view=S.fix.slice(S.emp.length);S.fix=null;S.mtab='team';note('presence.correction_requested',person(S.emp).name,1)}
 };
 const CHG={
-  lq:v=>{S.lq=v.trim()},
+  q:v=>{S.q=v.trim().replace(/^(tipid|requestid|payoutid)[\s:=]+/i,'')},
   other:v=>{S.cl.other=v.trim();const c=Math.round(parseFloat(v.replace(',','.'))*100);S.cl.c=v.trim()?(c>0?c:0):S.cfg.presets[1]},
   here:(v,e,id)=>{person(id).sh[S.view].on=e.checked},open:(v,e,d,sv)=>{S.cfg.open[d][sv]=e.checked},clock:v=>{if(v)setClock(+v)},
   hours:(v,e,sv,k)=>{if(!v)return;const h=structuredClone(S.cfg.hours);h[sv][k]=toMin(v);if(h.midi.from<h.midi.to&&h.midi.to<=h.soir.from&&h.soir.from<h.soir.to)S.cfg.hours=h;else say('Les deux services ne peuvent pas se chevaucher.')},noop:()=>{},direct:v=>{S.draft.direct=+v},
@@ -752,6 +778,7 @@ const CHG={
   dayend:v=>{S.cfg.dayEnd=+v},auto:(v,e)=>{person(S.emp).auto=e.checked}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const [k,...a]=b.dataset.a.split(':');S.toast='';ACT[k](...a);draw()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=$('q');if(f){CHG.q(f.value);draw()}});
 document.addEventListener('change',e=>{if(e.target.id==='emp'){S.emp=e.target.value;S.fix=null;return draw()}const c=e.target.dataset?.c;if(!c)return;const [k,...a]=c.split(':');S.toast='';CHG[k](e.target.value,e.target,...a);draw()});
 document.addEventListener('input',e=>{if(e.target.dataset?.i==='msg')S.cl.msg=e.target.value;if(e.target.id==='other'){CHG.other(e.target.value);const b=document.querySelector('#client [data-a=pay]');if(b)b.textContent=b.textContent.split(' · ')[0]+' · '+eur(S.cl.c||0)}});
 const tip=e=>{const t=e.target.closest?.('[data-tip]'),el=$('tip');el.textContent=t?t.dataset.tip:'';if(!t)return;const b=t.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientX?e.clientY:b.top;el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x-el.offsetWidth/2))+'px';el.style.top=Math.max(8,y-el.offsetHeight-14)+'px'};
