@@ -33,10 +33,11 @@ input[type=range]{padding:0;border:0;accent-color:var(--purple)}
 .top>div{max-width:1500px;margin:auto;display:grid;gap:12px}.top>div>div:first-child{display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline}
 .top h1{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.01em}
 .top p{color:#cbbfd6;font-size:14px;margin-top:4px}
-.play,.steps,.more{display:flex;gap:8px;align-items:center}.play{flex-wrap:wrap}.more span{font-size:14px;color:#cbbfd6;margin-left:8px;flex:none}.play button{flex:none}
+.play,.steps,.more{display:flex;gap:8px;align-items:center}.play{flex-wrap:wrap}.more span{font-size:14px;color:#cbbfd6;margin-left:8px;flex:none}.play button,.at{flex:none}.at{display:flex;align-items:center;gap:6px}.at select{width:auto;min-height:44px;padding:6px 8px;background:transparent;color:#fff;border-color:#6d5a7d;font-size:15px}.at option{color:var(--ink);background:#fff}
 .play button{background:transparent;border-color:#6d5a7d;color:#fff;font-size:15px}
 .play button.go{background:#fff;color:var(--night);border-color:#fff}
 .play button[aria-pressed=true]{background:#fff;color:var(--purple);border-color:#fff}
+@media(min-width:1100px){.top>div{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}.top>div>div:first-child{display:block}.top h1{font-size:28px}.top p{margin-top:2px}.play{display:contents}.more{flex:0 0 100%}.more span:first-child{margin-left:0}}
 .who{display:none}
 </style>
 <header class="top"><div>
@@ -47,7 +48,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--purple)}
 
 <style>
 .stage{max-width:1540px;margin:auto;padding:10px 20px 8px;scroll-margin-top:66px;display:grid;grid-template-columns:330px minmax(0,1fr) 330px;gap:20px}
-.dev{display:flex;flex-direction:column;height:clamp(560px,calc(100vh - 160px),800px)}
+.dev{display:flex;flex-direction:column;height:clamp(560px,calc(100vh - 182px),800px)}
 .dev>h2{font-size:15px;padding:0 4px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
 .dev>h2 select{width:auto;min-height:36px;padding:4px 8px;font-size:15px}
 .screen{flex:1;background:#fff;display:flex;flex-direction:column;overflow:hidden;border:9px solid var(--night);border-radius:36px}
@@ -85,9 +86,9 @@ input[type=range]{padding:0;border:0;accent-color:var(--purple)}
 .avg{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none;z-index:1}.avg span{position:absolute;right:0;bottom:3px;padding:0 6px;background:#fff;border-radius:6px;font-size:13px;font-weight:600}
 .xs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;font-size:13px;color:var(--grey);text-align:center}.xs span{white-space:nowrap;display:flex;justify-content:center}
 .hb{display:grid;grid-template-columns:minmax(74px,auto) minmax(0,1fr) auto;gap:10px;align-items:center;min-height:28px;font-size:15px}.hb>span{width:104px}.hb .meter{background:none;border-radius:0 4px 4px 0;height:14px}.hb .meter i{border-radius:0 4px 4px 0}
-.heat{display:grid;gap:2px}.heat>div{display:grid;grid-template-columns:40px repeat(7,1fr);gap:2px}.heat span{font-size:13px;color:var(--grey);text-align:center;align-self:center}.heat span[role=rowheader]{text-align:left}.heat b{min-height:34px;display:grid;place-items:center;border-radius:4px;font-size:14px;font-weight:600}
-@container(min-width:560px){.kpi{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:1fr 1fr}.wide2,.wide3{grid-column:span 2}.pays{grid-template-columns:1fr 1fr}}
-@container(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.wide3{grid-column:span 3}.pays{grid-template-columns:repeat(4,1fr)}}
+.heat{display:grid;gap:2px}.heat>div{display:grid;grid-template-columns:32px repeat(var(--c),1fr);gap:2px}.heat span{font-size:13px;color:var(--grey);text-align:center;align-self:center}.heat span[role=rowheader]{text-align:left}.heat b{min-height:34px;display:grid;place-items:center;border-radius:4px;font-size:14px;font-weight:600}
+@container(min-width:560px){.kpi{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:1fr 1fr}.wide2{grid-column:span 2}}
+@container(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.wide3{grid-column:span 2}.pays{grid-template-columns:1fr 1fr}}
 #tip{position:fixed;z-index:10;pointer-events:none;background:var(--night);color:#fff;font-size:14px;padding:6px 10px;border-radius:8px;max-width:260px}#tip:empty{display:none}
 .wide{grid-template-columns:minmax(0,1fr)}.wide .dev:not(.desk){display:none}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--grey);font-weight:500}
@@ -134,7 +135,7 @@ const at=d=>new Date(today.getFullYear(),today.getMonth(),today.getDate()+d);
 const dayName=(d,o={weekday:'long',day:'numeric',month:'long'})=>at(d).toLocaleDateString('fr-FR',o);
 const DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const EN={all:'the whole team',salle:'the service team',bar:'the bar'};
-const RULES={equal:'Parts égales',hours:'Aux heures travaillées',role:'Par rôle, avec des points'};
+const RULES={equal:'Parts égales',hours:'Aux heures travaillées',role:'En points, par rôle',pct:'En pourcentage, par rôle'};
 const TO={all:'toute l’équipe',salle:'la salle',bar:'le bar'};
 const toTxt=(to,en)=>to.startsWith('p:')?person(to.slice(2)).name:(en?EN:TO)[to];
 
@@ -156,61 +157,102 @@ function compute(tips,team,rule,shift){
     if(mine)own[id]=(own[id]||0)+mine;pool.all+=t.c-mine;
   }
   for(const id in own){out[id]=own[id];parts[id]=[{pool:'direct',total:own[id],c:own[id]}]}
-  if(rule.barOn){const k=Math.round(pool.all*rule.bar/100);pool.bar+=k;pool.salle+=pool.all-k;pool.all=0}
-  const weight=p=>rule.mode==='hours'?p.out-p.in:rule.mode==='role'?p.w:1;
+  const weight=p=>rule.mode==='hours'?p.out-p.in:rule.mode==='role'?rule.pts[p.rid]??1:1;
+  const add=(id,part)=>{out[id]=(out[id]||0)+part.c;(parts[id]??=[]).push(part)};
   for(const k in pool){
     if(!pool[k])continue;
     let who=k==='all'?here:here.filter(p=>p.group===k);if(!who.length)who=here;
-    for(const x of split(pool[k],who,weight,shift)){out[x.id]=(out[x.id]||0)+x.c;(parts[x.id]??=[]).push({pool:k,total:pool[k],...x})}
+    const ids=[...new Set(who.map(p=>p.rid))].filter(id=>rule.mode==='pct'&&rule.pct[id]>0);
+    if(ids.length){ /* un rôle absent : sa part va aux rôles présents, dans les mêmes proportions */
+      for(const g of split(pool[k],ids.map(id=>({id})),x=>rule.pct[x.id],0)){
+        const l=who.filter(p=>p.rid===g.id);
+        for(const x of split(g.c,l,()=>1,shift))add(x.id,{pool:k,total:g.c,c:x.c,w:1,W:l.length,role:l[0].role,pct:Math.round(g.w/g.W*1000)/10});
+      }
+    }else if(who.some(p=>weight(p)>0))for(const x of split(pool[k],who.filter(p=>weight(p)>0),weight,shift))add(x.id,{pool:k,total:pool[k],...x});
+    else for(const x of split(pool[k],who,()=>1,shift))add(x.id,{pool:k,total:pool[k],...x});
   }
   return {out,parts,own,total:sum(Object.values(pool))+sum(Object.values(own)),given:sum(Object.values(out))};
 }
 
+/* ---------- deux services par jour, une équipe et un partage pour chacun ---------- */
+const SV=['midi','soir'],SVN={midi:'Midi',soir:'Soir'},CE={midi:'Ce midi',soir:'Ce soir'};
+/* une clôture garde le rôle de ce jour-là ; pour aujourd'hui, on lit le rôle actuel */
+const named=(p,roles)=>{const x=roles.find(y=>y.id===p.rid)||roles[0];return {...p,role:x.name,group:x.group}};
+const crew=(team,sv)=>team.map(p=>({...(p.role?p:named(p,S.roles)),here:p.sh[sv].on,in:p.sh[sv].in,out:p.sh[sv].out}));
+function dayCalc(tips,team,rule,shift){
+  const by={},out={},own={},time={};
+  for(const sv of SV){
+    const t=crew(team,sv),q=by[sv]=compute(tips.filter(x=>x.sv===sv),t,rule,shift);
+    for(const id in q.out)out[id]=(out[id]||0)+q.out[id];
+    for(const id in q.own)own[id]=(own[id]||0)+q.own[id];
+    for(const p of t)if(p.here)time[p.id]=(time[p.id]||0)+p.out-p.in;
+  }
+  return {by,out,own,time,total:by.midi.total+by.soir.total};
+}
+const servicesOf=wd=>SV.filter(sv=>S.cfg.open[wd][sv]).map(sv=>({sv,...S.cfg.hours[sv]}));
+/* un pourboire va au service ouvert ; après la fermeture, au dernier service ; avant l'ouverture, au gérant de choisir */
+function serviceAt(t){
+  const l=servicesOf(at(S.day).getDay()),on=l.find(x=>t>=x.from&&t<=x.to);
+  if(on)return {sv:on.sv};
+  const last=l.filter(x=>x.to<t).at(-1);
+  return last?{sv:last.sv,after:true}:{sv:null};
+}
+
 /* ---------- état de départ ---------- */
-const TEAM=()=>[
- {id:'alice',name:'Alice',role:'Serveuse',group:'salle',w:3,in:1080,out:1470,here:true,kyc:true,iban:'4821',auto:false},
- {id:'bruno',name:'Bruno',role:'Commis de salle',group:'salle',w:2,in:1140,out:1440,here:true,kyc:true,iban:'0937',auto:false},
- {id:'chloe',name:'Chloé',role:'Barmaid',group:'bar',w:3,in:1050,out:1410,here:true,kyc:true,iban:'5510',auto:false},
- {id:'sami',name:'Sami',role:'Serveur',group:'salle',w:3,in:1080,out:1470,here:false,kyc:false,iban:'2264',auto:false}];
-const OFF=today.getDay()===1?2:1;
+const ROLES=[{id:'serv',name:'Serveur·se',group:'salle'},{id:'commis',name:'Commis',group:'salle'},{id:'bar',name:'Bar',group:'bar'}];
+const RULE={mode:'equal',direct:100,pts:{serv:3,commis:2,bar:3},pct:{serv:55,commis:20,bar:25}};
+const sh=(m,s)=>({midi:{on:!!m,in:m?.[0]||690,out:m?.[1]||930},soir:{on:!!s,in:s?.[0]||1080,out:s?.[1]||1470}});
+/* even : Sami fait le midi et Bruno le soir ; sinon, l'inverse. Chloé fait les deux services. */
+const TEAM=(even=true)=>[
+ {id:'alice',name:'Alice',rid:'serv',sh:sh(null,[1080,1470]),kyc:true,iban:'4821',auto:false},
+ {id:'bruno',name:'Bruno',rid:'commis',sh:even?sh(null,[1140,1440]):sh([690,930]),kyc:true,iban:'0937',auto:false},
+ {id:'chloe',name:'Chloé',rid:'bar',sh:sh([660,900],[1050,1410]),kyc:true,iban:'5510',auto:false},
+ {id:'sami',name:'Sami',rid:'serv',sh:even?sh([690,930]):sh(null,[1080,1470]),kyc:false,iban:'2264',auto:false}];
+const OFF=today.getDay()===1?2:1,OFF2=[2,3].find(d=>d!==today.getDay()&&d!==OFF);
+const openDays=()=>Object.fromEntries([0,1,2,3,4,5,6].map(d=>[d,{midi:d!==OFF&&d!==OFF2,soir:d!==OFF}]));
 const HIST=(()=>{
   let a=20261226;const rnd=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const pick=o=>{let x=rnd()*sum(o.map(v=>v[1]));for(const [v,w] of o)if((x-=w)<0)return v;return o[0][0]};
   const size={0:15,1:11,2:11,3:13,4:14,5:19,6:21},out={};
   for(let d=-60;d<0;d++){
     const wd=at(d).getDay();if(wd===OFF)continue;
-    const late=wd>4?2:1,crew=TEAM().map(p=>({...p,here:d%2?p.id!=='bruno':p.id!=='sami'})),n=size[wd]+Math.floor(rnd()*5)-2+(d>-31?1:0),tips=[];
-    for(let i=0;i<n;i++){
-      const table=1+Math.floor(rnd()*14),out14=table>8;
-      const c=pick([[200,out14?20:10],[500,36],[1000,out14?15:24],[300,5],[800,4],[1500,3],[2000,out14?8:19]]);
+    const late=wd>4?2:1,team=TEAM(d%2===0).map(p=>named(p,ROLES)),n=size[wd]+Math.floor(rnd()*5)-2+(d>-31?1:0),tips=[];
+    const noon=wd===OFF2?0:Math.round(n*.55);
+    for(let i=0;i<n+noon;i++){
+      const sv=i<n?'soir':'midi',who=crew(team,sv).filter(p=>p.here),table=1+Math.floor(rnd()*14),out14=table>8,lo=out14||sv==='midi';
+      const c=pick([[200,lo?20:10],[500,36],[1000,lo?15:24],[300,5],[800,4],[1500,3],[2000,lo?8:21]]);
       const to=pick([['all',74],['salle',7],['bar',6],['one',13]]),st=pick([['ok',97.5],['failed',2.5]]);
-      tips.push({c,table,h:pick([[18,6],[19,20],[20,27],[21,24*late],[22,13*late],[23,5*late],[24,2]]),to:to==='one'?'p:'+pick(crew.filter(p=>p.here).map(p=>[p.id,1])):to,st,src:rnd()<.022?'reconciliation':'webhook'});
+      tips.push({c,table,sv,h:sv==='midi'?pick([[12,38],[13,44],[14,18]]):pick([[18,6],[19,20],[20,27],[21,24*late],[22,13*late],[23,5*late],[24,2]]),to:to==='one'?'p:'+pick(who.map(p=>[p.id,1])):to,st,src:rnd()<.022?'reconciliation':'webhook'});
     }
-    out[d]={d,tips,crew,rule:{mode:'equal',barOn:false,bar:30,direct:100}};
+    out[d]={d,tips,team,rule:RULE};
   }
   return out;
 })();
 function fresh(){
-  const off=OFF,team=TEAM(),rule={mode:'equal',barOn:false,bar:30,direct:100};
+  const team=TEAM(),rule=structuredClone(RULE);
   const closings=[],ledger=[];let n=0;
   for(let d=-6;d<0;d++){
-    const x=HIST[d];if(!x)continue;const r=compute(x.tips,x.crew,x.rule,d+60);
-    closings.unshift({day:d,total:r.total,n:x.tips.filter(t=>t.st==='ok').length,rule:'equal',shares:r.out});
-    for(const id in r.out)ledger.push({id:'l'+n++,emp:id,kind:'share',c:r.out[id],day:d});
+    const x=HIST[d];if(!x)continue;const r=dayCalc(x.tips,x.team,x.rule,d+60);
+    for(const sv of SV){
+      const q=r.by[sv];if(!q.total)continue;
+      closings.unshift({id:'c'+n,day:d,sv,total:q.total,n:x.tips.filter(t=>t.st==='ok'&&t.sv===sv).length,rule:'equal',shares:q.out});
+      for(const id in q.out)ledger.push({id:'l'+n++,emp:id,kind:'share',c:q.out[id],day:d,sv});
+    }
   }
   for(const p of team)if(p.kyc){const c=sum(ledger.filter(l=>l.emp===p.id&&l.day<=-3).map(l=>l.c));if(c)ledger.push({id:'l'+n++,emp:p.id,kind:'payout',c:-c,day:-2,st:'paid'})}
   ledger.sort((a,b)=>a.day-b.day);
-  const T=[[1000,1289,8,'Merci pour le conseil du vin !'],[500,1271,3],[800,1262,11],[2000,1249,6,'Très belle soirée, service parfait.'],[300,1236,2],[1000,1221,9],[500,1206,4]];
+  const T=[[1000,1289,8,'Merci pour le conseil du vin !'],[500,1271,3],[800,1262,11],[2000,1249,6,'Très belle soirée, service parfait.'],[300,1236,2],[1000,1221,9],[500,1206,4]],M=[[500,858,5,'Le plat du jour était parfait.'],[200,846,3],[1000,829,7],[500,812,10],[800,793,2],[300,771,4]];
   return {run:1,tab:'client',mtab:'service',etab:'home',emp:'alice',lang:'fr',showNew:false,day:0,clock:1300,closed:false,seq:100,
-    rule,draft:{...rule},nextRule:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,off:[off]},team,past:[],days:7,pick:null,wide:false,
-    tips:T.map(([c,t,table,msg],i)=>({id:'t'+(90-i),c,to:'all',table,t,st:'ok',msg:msg||''})),
+    rule,draft:structuredClone(RULE),nextRule:null,roles:structuredClone(ROLES),edit:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,hours:{midi:{from:690,to:900},soir:{from:1110,to:1470}},open:openDays()},team,past:[],late:[],view:'soir',svf:'all',days:7,pick:null,wide:false,
+    tips:[...T.map(x=>[...x.slice(0,3),x[3]||'','soir']),...M.map(x=>[...x.slice(0,3),x[3]||'','midi'])].map(([c,t,table,msg,sv],i)=>({id:'t'+(90-i),c,to:'all',table,t,sv,st:'ok',msg})),
     closings,ledger,requests:[],inc:null,fix:null,
     cl:{step:'form',c:500,other:'',to:'all',who:null,pay:'phone',n:1,i:0,tip:null,msg:'',sent:false,receipt:false},
     log:[{t:1289,e:'tip.succeeded',d:'10,00 € · table 8 · source: webhook'}],toast:''};
 }
 let S=fresh();
 const person=id=>S.team.find(p=>p.id===id);
-const now=()=>compute(S.tips,S.team,S.rule,S.day);
+const now=()=>dayCalc(S.tips,S.team,S.rule,S.day);
+const tipBy=id=>S.tips.find(t=>t.id===id)||S.late.find(t=>t.id===id);
 const balance=id=>sum(S.ledger.filter(l=>l.emp===id).map(l=>l.c));
 const note=(e,d,isNew)=>{S.log.unshift({t:S.clock,e,d,isNew:!!isNew});S.log.length=Math.min(S.log.length,40)};
 let toastTimer;
@@ -223,51 +265,75 @@ const parts=()=>split(S.cl.c,Array.from({length:S.cl.n},(_,i)=>({id:i})),()=>1,0
 function pay(){
   const k=S.cl;if(k.step!=='form')return;
   if(!(k.c>=100&&k.c<=50000)){say('Choisissez un montant entre 1 € et 500 €.');return}
-  if(k.to==='one'&&!(k.who&&person(k.who).here)){say(S.lang==='fr'?'Choisissez une personne.':'Please choose a person.');return}
   if(S.closed)nextDay();
+  const sv=serviceAt(S.clock+3),team=sv.sv?crew(S.team,sv.sv):[];
+  if(k.to==='one'&&!team.some(p=>p.id===k.who&&p.here)){say(S.lang==='fr'?'Choisissez une personne.':'Please choose a person.');return}
   S.clock+=3;
   const c=parts()[k.i],id='t'+(++S.seq),inc=S.inc==='bank'?null:S.inc;
   if(inc)S.inc=null;
-  S.tips.unshift({id,c,to:k.to==='one'?'p:'+k.who:k.to,table:12,t:S.clock,st:'pending',msg:''});
+  S.tips.unshift({id,c,to:k.to==='one'?'p:'+k.who:sv.sv?k.to:'all',table:12,t:S.clock,sv:sv.sv,after:!!sv.after,st:'pending',msg:''});if(sv.sv)S.view=sv.sv;
   k.tip=id;k.step='wait';k.msg='';k.sent=false;k.receipt=false;
-  note('tip.created',`${eur(c)} · table 12${k.to==='one'?' · pour '+person(k.who).name:''} · pending`);note('provider.payment_created',`tipId ${id}`);
+  note('tip.created',`${eur(c)} · table 12${k.to==='one'?' · pour '+person(k.who).name:''} · pending`);note('tip.service_assigned',sv.sv?`${sv.sv} · équipe de ${team.filter(p=>p.here).length}${sv.after?' · après la fermeture':''}`:'hors des horaires, le gérant choisit',1);note('provider.payment_created',`tipId ${id}`);
   if(inc==='webhook'){
     later(2200,()=>{if(k.tip===id&&k.step==='wait')k.step='slow';note('webhook.abandoned','le prestataire abandonne, le pourboire reste pending')});
     later(9000,()=>confirmTip(id,'reconciliation'));
   }else if(inc==='amount')later(1500,()=>{
-    const t=S.tips.find(t=>t.id===id);t.st='held';t.recv=Math.max(100,c-200);if(t.recv===c)t.recv=c+200;k.step='held';
+    const t=tipBy(id);t.st='held';t.recv=Math.max(100,c-200);if(t.recv===c)t.recv=c+200;k.step='held';
     note('tip.anomaly',`amount_mismatch · attendu ${eur(c)}, reçu ${eur(t.recv)}`);note('tip.held','un humain doit décider',1);say('Montant différent : le gérant doit vérifier.');
   });
   else later(1500,()=>confirmTip(id,'webhook'));
 }
 function confirmTip(id,source){
-  const t=S.tips.find(t=>t.id===id);if(!t||t.st!=='pending')return;
+  const t=tipBy(id);if(!t||t.st!=='pending')return;
   t.st='ok';t.src=source;note('tip.succeeded',`${eur(t.c)} · source: ${source}`);
   if(S.cl.tip===id)S.cl.step='done';
 }
 function decide(id,accept){
-  const t=S.tips.find(t=>t.id===id);if(!t||t.st!=='held')return;
+  const t=tipBy(id);if(!t||t.st!=='held')return;
   if(accept){t.c=t.recv;t.st='ok'}else t.st='refunded';
   note('tip.held_resolved',accept?`accepté à ${eur(t.c)} par le gérant`:'remboursé au client',1);
   if(S.cl.tip===id)S.cl.step=accept?'done':'refunded';
+  settle(t);
+}
+function assign(id,sv){
+  const t=tipBy(id);if(!t)return;t.sv=sv;t.after=false;S.view=sv;
+  note('tip.service_assigned',`${sv} · choisi par le gérant`,1);settle(t);
+}
+/* décidé après la clôture : on ne modifie pas le passé, on ajoute une ligne d'ajustement pour l'équipe d'origine */
+function settle(t){
+  if(!S.late.includes(t))return;
+  if(t.st==='ok'&&!t.sv)return;
+  S.late=S.late.filter(x=>x!==t);if(t.st!=='ok')return;
+  const q=compute([t],crew(t.team,t.sv),t.rule,t.day),x=S.past.find(p=>p.d===t.day);
+  S.closings.unshift({id:'c'+(++S.seq),day:t.day,sv:t.sv,adj:true,total:q.total,n:1,rule:t.rule.mode,shares:q.out});
+  for(const id in q.out)S.ledger.push({id:'l'+(++S.seq),emp:id,kind:'adj',c:q.out[id],day:t.day,sv:t.sv});
+  x?.tips.push({c:t.c,table:t.table,h:Math.floor(t.t/60),sv:t.sv,to:t.to,st:'ok',src:t.src||'webhook'});
+  note('closing.adjusted',`${eur(q.total)} · ${t.sv}, équipe d’origine`,1);say('Ajouté en ajustement : la clôture d’origine ne change pas.');
 }
 function closeDay(){
   if(S.closed)return;
   const wait=S.tips.filter(t=>t.st==='pending').length;
   if(wait){note('day.close_postponed',`${wait} paiement en attente, nouvel essai dans 10 min`,1);say('La clôture attend : un paiement n’a pas encore de réponse.');return}
-  const r=now();
-  if(r.total&&!r.given){say('Personne n’est présent : cochez l’équipe avant de clôturer.');S.mtab='team';return}
+  const r=now(),alone=SV.find(sv=>r.by[sv].total&&!r.by[sv].given);
+  if(alone){say(`Personne n’est présent le ${alone} : cochez l’équipe avant de clôturer.`);S.view=alone;S.mtab='team';return}
+  const team=S.team.map(p=>({...named(p,S.roles),sh:structuredClone(p.sh)})),open=t=>t.st==='held'||(t.st==='ok'&&!t.sv);
   S.clock=S.cfg.dayEnd*60;S.closed=true;
-  S.past.push({d:S.day,rule:{...S.rule},crew:S.team.map(p=>({...p})),tips:S.tips.filter(t=>t.st!=='pending').map(t=>({c:t.c,table:t.table,h:Math.floor(t.t/60),to:t.to,st:t.st,src:t.src||'webhook'}))});
-  S.closings.unshift({day:S.day,total:r.total,n:S.tips.filter(t=>t.st==='ok').length,rule:S.rule.mode,shares:r.out});
-  for(const id in r.out)S.ledger.push({id:'l'+(++S.seq),emp:id,kind:'share',c:r.out[id],day:S.day});
-  note('day.closed',`${eur(r.total)} · ${Object.keys(r.out).length} parts figées`);note('ledger.credited','chaque part est ajoutée au solde',1);
-  say('Journée clôturée. Les parts sont sur les soldes.');
+  S.past.push({d:S.day,rule:structuredClone(S.rule),team,tips:S.tips.filter(t=>!open(t)).map(t=>({c:t.c,table:t.table,h:Math.floor(t.t/60),sv:t.sv,to:t.to,st:t.st,src:t.src||'webhook'}))});
+  for(const sv of SV){
+    const q=r.by[sv];if(!q.total)continue;
+    S.closings.unshift({id:'c'+(++S.seq),day:S.day,sv,total:q.total,n:S.tips.filter(t=>t.st==='ok'&&t.sv===sv).length,rule:S.rule.mode,shares:q.out});
+    for(const id in q.out)S.ledger.push({id:'l'+(++S.seq),emp:id,kind:'share',c:q.out[id],day:S.day,sv});
+  }
+  const todo=S.tips.filter(open);for(const t of todo)Object.assign(t,{day:S.day,team,rule:structuredClone(S.rule)});
+  S.late.push(...todo);S.tips=S.tips.filter(t=>!open(t));
+  note('day.closed',`${eur(r.total)} · midi ${Object.keys(r.by.midi.out).length} parts, soir ${Object.keys(r.by.soir.out).length} parts`);note('ledger.credited','chaque part est ajoutée au solde',1);
+  say(todo.length?'Journée clôturée. Un pourboire reste à vérifier, il sera ajouté après.':'Journée clôturée. Chaque équipe a sa part.');
   for(const p of S.team)if(p.auto&&p.kyc&&balance(p.id)>=1000)payout(p.id);
 }
 function nextDay(){
-  do S.day++;while(S.cfg.off.includes(at(S.day).getDay())&&S.cfg.off.length<7);
-  S.tips=[];S.closed=false;S.clock=1150;S.requests=[];
+  let g=0;do S.day++;while(!servicesOf(at(S.day).getDay()).length&&++g<8);
+  const first=servicesOf(at(S.day).getDay())[0]||{sv:'soir',from:1110};
+  S.tips=[];S.closed=false;S.clock=first.from+40;S.view=first.sv;S.requests=[];
   if(S.nextRule){S.rule=S.nextRule;S.nextRule=null;if(!S.rule.direct&&S.cl.to==='one')S.cl.to='all';note('policy.applied',RULES[S.rule.mode],1)}
 }
 function payout(id){
@@ -279,11 +345,11 @@ function payout(id){
     else{row.st='paid';note('payout.paid',`${eur(c)} · source: webhook`,1)}
   });
 }
-const toMin=v=>{const [h,m]=v.split(':').map(Number);return (h<12?h+24:h)*60+m};
+const toMin=v=>{const [h,m]=v.split(':').map(Number);return (h<6?h+24:h)*60+m};
 
 /* ---------- écran du client ---------- */
-const TXT={fr:{table:'Table 12',bill:'Votre addition',tonight:'Ce soir',round:'Arrondir à 50 €',other:'Autre montant (€)',who:'Pour qui ?',all:'Toute l’équipe',salle:'La salle',bar:'Le bar',one:'Une personne',pick:'Qui voulez-vous remercier ?',full:'reçoit tout.',half:'reçoit la moitié, l’équipe partage le reste.',split:'Partager à plusieurs',pers:'pers.',how:'Payer avec',phone:'Mon téléphone',phone2:'Apple Pay, Google Pay',card:'Ma carte',pay:'Payer',part:'Payer ma part',wait:'Paiement en cours…',slow:'Nous vérifions avec votre banque',slow2:'Ne payez pas une deuxième fois. Cette page se met à jour toute seule.',held:'Paiement reçu, montant à vérifier',held2:'Le restaurant regarde et vous répond.',ref:'Vous êtes remboursé',ref2:'Le restaurant a annulé ce paiement.',thanks:'Merci !',goes:'vont à',word:'Un mot pour ',team:'l’équipe',send:'Envoyer',sent:'Message envoyé à ',receipt:'Voir mon reçu',next:'Part suivante',paid:'parts payées',again:'Nouveau pourboire',title:'Un pourboire pour l’équipe ?'},
-en:{table:'Table 12',bill:'Your bill',tonight:'Tonight',round:'Round up to €50',other:'Other amount (€)',who:'Who is it for?',all:'Whole team',salle:'Service',bar:'Bar',one:'One person',pick:'Who would you like to thank?',full:'receives all of it.',half:'receives half, the team shares the rest.',split:'Split between',pers:'people',how:'Pay with',phone:'My phone',phone2:'Apple Pay, Google Pay',card:'My card',pay:'Pay',part:'Pay my share',wait:'Payment in progress…',slow:'We are checking with your bank',slow2:'Please do not pay twice. This page updates by itself.',held:'Payment received, amount to check',held2:'The restaurant is looking into it.',ref:'You have been refunded',ref2:'The restaurant cancelled this payment.',thanks:'Thank you!',goes:'for',word:'A word for ',team:'the team',send:'Send',sent:'Message sent to ',receipt:'See my receipt',next:'Next share',paid:'shares paid',again:'New tip',title:'A tip for the team?'}};
+const TXT={fr:{table:'Table 12',bill:'Votre addition',midi:'Ce midi',soir:'Ce soir',shut:'Le restaurant est fermé pour l’instant. Votre pourboire est gardé, et l’équipe le recevra.',round:'Arrondir à 50 €',other:'Autre montant (€)',who:'Pour qui ?',all:'Toute l’équipe',salle:'La salle',bar:'Le bar',one:'Une personne',pick:'Qui voulez-vous remercier ?',full:'reçoit tout.',half:'reçoit # %, l’équipe partage le reste.',split:'Partager à plusieurs',pers:'pers.',how:'Payer avec',phone:'Mon téléphone',phone2:'Apple Pay, Google Pay',card:'Ma carte',pay:'Payer',part:'Payer ma part',wait:'Paiement en cours…',slow:'Nous vérifions avec votre banque',slow2:'Ne payez pas une deuxième fois. Cette page se met à jour toute seule.',held:'Paiement reçu, montant à vérifier',held2:'Le restaurant regarde et vous répond.',ref:'Vous êtes remboursé',ref2:'Le restaurant a annulé ce paiement.',thanks:'Merci !',goes:'vont à',word:'Un mot pour ',team:'l’équipe',send:'Envoyer',sent:'Message envoyé à ',receipt:'Voir mon reçu',next:'Part suivante',paid:'parts payées',again:'Nouveau pourboire',title:'Un pourboire pour l’équipe ?'},
+en:{table:'Table 12',bill:'Your bill',midi:'At lunch today',soir:'Tonight',shut:'The restaurant is closed right now. Your tip is kept, and the team will receive it.',round:'Round up to €50',other:'Other amount (€)',who:'Who is it for?',all:'Whole team',salle:'Service',bar:'Bar',one:'One person',pick:'Who would you like to thank?',full:'receives all of it.',half:'receives #%, the team shares the rest.',split:'Split between',pers:'people',how:'Pay with',phone:'My phone',phone2:'Apple Pay, Google Pay',card:'My card',pay:'Pay',part:'Pay my share',wait:'Payment in progress…',slow:'We are checking with your bank',slow2:'Please do not pay twice. This page updates by itself.',held:'Payment received, amount to check',held2:'The restaurant is looking into it.',ref:'You have been refunded',ref2:'The restaurant cancelled this payment.',thanks:'Thank you!',goes:'for',word:'A word for ',team:'the team',send:'Send',sent:'Message sent to ',receipt:'See my receipt',next:'Next share',paid:'shares paid',again:'New tip',title:'A tip for the team?'}};
 
 function client(){
   const k=S.cl,x=TXT[S.lang],t=S.tips.find(t=>t.id===k.tip),btn=(a,on,label)=>`<button data-a="${a}" aria-pressed="${on}">${label}</button>`;
@@ -300,14 +366,14 @@ function client(){
     ${k.sent?`<p class="tag ok" style="align-self:center">${x.sent}${dest}</p>`:`<div class="box"><h3 data-new>${x.word}${dest}</h3><textarea id="msg" rows="2" maxlength="120" data-i="msg" aria-label="${x.word}${dest}">${esc(k.msg)}</textarea><button data-a="sendmsg">${x.send}</button></div>`}
     ${k.receipt?`<div class="box list" style="gap:0"><p class="row"><span>Le Bistrot</span><span>${x.table}</span></p><p class="row"><span>${esc(dayName(S.day,{day:'2-digit',month:'2-digit',year:'numeric'}))} · ${hm(t.t)}</span><b class="num">${eur(t.c)}</b></p><p class="grey">Réf. ${t.id}</p></div>`:`<button data-a="receipt">${x.receipt}</button>`}
     <button data-a="again">${x.again}</button></div>`;
-  const crew=S.team.filter(p=>p.here).map(p=>p.name),preset=S.cfg.presets,groups=['all',...(S.cfg.choose?['salle','bar']:[]),...(S.cfg.one&&S.rule.direct?['one']:[])];
+  const sv=serviceAt(S.clock+3).sv,here=sv?crew(S.team,sv).filter(p=>p.here):[],preset=S.cfg.presets,groups=['all',...(S.cfg.choose&&sv?['salle','bar']:[]),...(S.cfg.one&&sv&&S.rule.direct?['one']:[])];
   return `${head}<div class="body">
-    <div><p class="grey">Le Bistrot · ${x.table}</p><h2 style="font-size:24px;margin-top:2px">${x.title}</h2><p class="grey" style="margin-top:4px">${x.tonight} : ${esc(crew.join(', ')||'…')}</p></div>
+    <div><p class="grey">Le Bistrot · ${x.table}</p><h2 style="font-size:24px;margin-top:2px">${x.title}</h2><p class="grey" style="margin-top:4px">${sv?`${x[sv]} : ${here.map(p=>p.name).join(', ')||'…'}`:x.shut}</p></div>
     <div class="grid3">${preset.map(c=>btn('amount:'+c,k.c===c&&!k.other,`<b style="font-size:19px">${eur(c).replace(',00','')}</b>`)).join('')}</div>
     <button data-a="amount:150" aria-pressed="${k.c===150&&!k.other}" class="row"><span style="text-align:left"><span data-new>${x.round}</span><br><span class="grey">${x.bill} : 48,50 €</span></span><span class="num">+ 1,50 €</span></button>
     <label class="grey">${x.other}<input id="other" inputmode="decimal" data-c="other" value="${esc(k.other)}" placeholder="7,50"></label>
     ${groups.length>1?`<div style="display:grid;gap:8px"><h3 data-new>${x.who}</h3><div class="grid2">${groups.map(g=>btn('to:'+g,k.to===g,`<span style="font-size:15px">${x[g]}</span>`)).join('')}</div>
-      ${k.to==='one'?`<p class="grey">${x.pick}</p><div class="wrap">${S.team.filter(p=>p.here).map(p=>btn('who:'+p.id,k.who===p.id,p.name)).join('')}</div>${k.who?`<p class="tag p" style="white-space:normal;border-radius:10px;padding:6px 10px">${person(k.who).name} ${S.rule.direct===100?x.full:x.half}</p>`:''}`:''}</div>`:''}
+      ${k.to==='one'?`<p class="grey">${x.pick}</p><div class="wrap">${here.map(p=>btn('who:'+p.id,k.who===p.id,p.name)).join('')}</div>${here.some(p=>p.id===k.who)?`<p class="tag p" style="white-space:normal;border-radius:10px;padding:6px 10px">${person(k.who).name} ${S.rule.direct===100?x.full:x.half.replace('#',S.rule.direct)}</p>`:''}`:''}</div>`:''}
     <div class="row"><h3 data-new>${x.split}</h3><span class="wrap" style="flex:none;flex-wrap:nowrap"><button data-a="n:-1" aria-label="Moins">−</button><b class="num">${k.n} ${x.pers}</b><button data-a="n:1" aria-label="Plus">+</button></span></div>
     <div><h3 data-new style="margin-bottom:8px">${x.how}</h3><div class="grid2">${btn('how:phone',k.pay==='phone',`${x.phone}<br><span style="font-size:13px;font-weight:400">${x.phone2}</span>`)}${btn('how:card',k.pay==='card',x.card)}</div></div>
     </div><div class="foot"><button class="go" data-a="pay">${k.n>1?x.part:x.pay} · ${eur(parts()[k.i]||0)}</button></div>`;
@@ -315,57 +381,73 @@ function client(){
 
 /* ---------- écran du gérant ---------- */
 function gerant(){
-  const held=S.tips.filter(t=>t.st==='held'),wait=S.tips.filter(t=>t.st==='pending'),todo=held.length+wait.length,req=S.requests.filter(r=>r.st==='open');
+  const every=[...S.tips,...S.late],held=every.filter(t=>t.st==='held'),wait=S.tips.filter(t=>t.st==='pending'),lost=every.filter(t=>t.st==='ok'&&!t.sv),todo=held.length+wait.length+lost.length,req=S.requests.filter(r=>r.st==='open');
   const tabs=[['service','Service'],['team','Équipe',req.length],['rules','Partage'],['check','À vérifier',todo],['closings','Clôtures'],['stats','Statistiques'],['config','Réglages']];
   const page={service:gService,team:gTeam,rules:gRules,check:gCheck,closings:gClosings,stats:gStats,config:gConfig}[S.mtab];
-  return `<div class="bar" style="padding:12px 18px 6px;font-size:15px;color:var(--ink)"><span>Le Bistrot</span><span class="grey">Service du ${esc(dayName(S.day,{weekday:'long',day:'numeric'}))} · ${hm(S.clock)}</span></div>
+  return `<div class="bar" style="padding:12px 18px 6px;font-size:15px;color:var(--ink)"><span>Le Bistrot</span><span class="grey">Journée du ${esc(dayName(S.day,{weekday:'long',day:'numeric'}))} · ${hm(S.clock)}</span></div>
     <nav class="tabs" aria-label="Pages du gérant">${tabs.map(([id,l,n])=>`<button data-a="mtab:${id}" aria-current="${S.mtab===id}">${l}${n?` <span class="dot">${n}</span>`:''}</button>`).join('')}</nav>
-    <div class="body" style="padding-top:16px" data-page="${S.mtab}">${page({held,wait,req})}</div>`;
+    <div class="body" style="padding-top:16px" data-page="${S.mtab}">${page({held,wait,lost,req})}</div>`;
 }
-function gService({held,wait}){
-  const r=now(),ok=S.tips.filter(t=>t.st==='ok'),max=Math.max(1,...Object.values(r.out));
-  return `<div class="cols"><div class="box fill"><p class="grey">Pourboires confirmés ce soir</p><p class="big num" data-k="total">${eur(r.total)}</p><p class="grey">${ok.length} pourboires · moyenne ${eur(ok.length?Math.round(r.total/ok.length):0)}</p></div>
+const span=sv=>`${hm(S.cfg.hours[sv].from)}–${hm(S.cfg.hours[sv].to)}`;
+const svTabs=r=>`<div class="grid2" role="group" aria-label="Service">${SV.map(sv=>`<button data-a="view:${sv}" aria-pressed="${S.view===sv}" class="row" style="min-height:54px;flex-wrap:wrap;gap:0 10px"><span style="text-align:left">${SVN[sv]}<br><span class="grey" style="font-weight:400">${span(sv)}</span></span><b class="num" data-k="v-${sv}">${eur(r.by[sv].total)}</b></button>`).join('')}</div>`;
+function gService({held,wait,lost}){
+  const day=now(),r=day.by[S.view],team=crew(S.team,S.view),both=S.team.filter(p=>p.sh.midi.on&&p.sh.soir.on),list=S.tips.filter(t=>t.sv===S.view).sort((a,b)=>b.t-a.t),ok=list.filter(t=>t.st==='ok'),max=Math.max(1,...Object.values(r.out));
+  return `<div style="display:grid;gap:8px"><h3 data-new>Deux équipes, deux partages</h3>${svTabs(day)}${both.length?`<p class="grey">${both.map(p=>p.name).join(' et ')} ${both.length>1?'travaillent':'travaille'} midi et soir : une part dans chaque service.</p>`:''}</div>
+    <div class="cols"><div class="box fill"><p class="grey">Pourboires confirmés ${S.view==='midi'?'ce midi':'ce soir'}</p><p class="big num" data-k="total">${eur(r.total)}</p><p class="grey">${ok.length} pourboires · moyenne ${eur(ok.length?Math.round(r.total/ok.length):0)}</p></div>
     <div class="box"><h3 data-new>Clôture automatique</h3>${S.closed?`<p><span class="tag ok">Clôturée à ${S.cfg.dayEnd} h</span></p><p class="grey">Les parts sont figées et ajoutées aux soldes.</p><button data-a="nextday">Ouvrir le service suivant</button>`
-      :`<p class="grey">Cette nuit à ${S.cfg.dayEnd} h, sans rien faire.${wait.length?' Un paiement attend encore sa réponse.':''}</p><button class="go" data-a="close">Avancer à ${S.cfg.dayEnd} h</button>`}</div></div>
+      :`<p class="grey">Cette nuit à ${S.cfg.dayEnd} h, midi et soir séparément.${wait.length?' Un paiement attend encore sa réponse.':''}</p><button class="go" data-a="close">Avancer à ${S.cfg.dayEnd} h</button>`}</div></div>
     ${held.length?`<div class="box" style="background:var(--badbg);border-color:var(--badbg)"><p class="row"><b>Un montant ne correspond pas</b><button data-a="mtab:check">Vérifier</button></p></div>`:''}
-    <div class="cols"><div><h3>Part de chacun</h3><p class="grey">${RULES[S.rule.mode]}${S.rule.barOn?` · bar ${S.rule.bar} %`:''}</p>
-      <div class="list" style="margin-top:6px">${S.team.filter(p=>p.here).map(p=>`<div><p class="row"><span>${p.name} <span class="grey">${p.role}</span></span><b class="num" data-k="s-${p.id}">${eur(r.out[p.id]||0)}</b></p>${r.own[p.id]?`<p class="grey">dont ${eur(r.own[p.id])} donnés à ${p.name} par un client</p>`:''}<div class="meter" style="margin-top:6px"><i style="width:${(r.out[p.id]||0)/max*100}%"></i></div></div>`).join('')||'<p class="grey">Personne n’est coché dans Équipe.</p>'}</div></div>
-    <div><h3>En direct</h3><div class="list" style="margin-top:6px">${S.tips.slice(0,8).map(t=>`<div><p class="row"><span><span class="num grey">${hm(t.t)}</span> Table ${t.table}</span>${st(t)}</p>${t.to!=='all'?`<p><span class="tag p">Pour ${toTxt(t.to)}</span></p>`:''}${t.msg?`<p class="grey">« ${esc(t.msg)} »</p>`:''}</div>`).join('')||'<p class="grey">Pas encore de pourboire ce soir.</p>'}</div></div></div>`;
+    ${lost.length?`<div class="box" style="background:var(--waitbg);border-color:var(--waitbg)"><p class="row"><b>Un pourboire est arrivé hors des horaires</b><button data-a="mtab:check">Choisir l’équipe</button></p></div>`:''}
+    <div class="cols"><div><h3>Part de chacun</h3><p class="grey">${RULES[S.rule.mode]}</p>
+      <div class="list" style="margin-top:6px">${team.filter(p=>p.here).map(p=>`<div><p class="row"><span>${p.name} <span class="grey">${p.role}</span></span><b class="num" data-k="s-${p.id}">${eur(r.out[p.id]||0)}</b></p>${r.own[p.id]?`<p class="grey">dont ${eur(r.own[p.id])} donnés à ${p.name} par un client</p>`:''}<div class="meter" style="margin-top:6px"><i style="width:${(r.out[p.id]||0)/max*100}%"></i></div></div>`).join('')||'<p class="grey">Personne n’est coché dans Équipe.</p>'}</div></div>
+    <div><h3>En direct</h3><div class="list" style="margin-top:6px">${list.slice(0,8).map(t=>`<div><p class="row"><span><span class="num grey">${hm(t.t)}</span> Table ${t.table}</span>${st(t)}</p>${t.to!=='all'?`<p><span class="tag p">Pour ${toTxt(t.to)}</span></p>`:''}${t.after?`<p class="wrap"><span class="tag wait">après la fermeture</span>${S.closed||servicesOf(at(S.day).getDay()).length<2?'':`<button data-a="move:${t.id}" style="min-height:34px;padding:3px 10px;font-size:14px">Mettre au ${t.sv==='midi'?'soir':'midi'}</button>`}</p>`:''}${t.msg?`<p class="grey">« ${esc(t.msg)} »</p>`:''}</div>`).join('')||'<p class="grey">Pas encore de pourboire pour ce service.</p>'}</div></div></div>`;
 }
 const st=t=>t.st==='ok'?`<b class="num">${eur(t.c)}</b>`:`<span class="wrap"><span class="tag ${t.st==='held'?'bad':t.st==='pending'?'wait':'p'}">${{held:'à vérifier',pending:'en attente',refunded:'remboursé'}[t.st]}</span><span class="num">${eur(t.c)}</span></span>`;
+const clean=v=>v.replace(/[<>&"`;=]/g,'').trim().slice(0,24);
+const roleSel=(id,rid,c)=>`<select id="${id}" data-c="${c}">${S.roles.map(x=>`<option value="${x.id}" ${x.id===rid?'selected':''}>${x.name}</option>`).join('')}</select>`;
 function gTeam({req}){
-  return `${req.map(r=>`<div class="box fill"><h3 data-new>${person(r.emp).name} demande une correction</h3><p>${hm(person(r.emp).in)}–${hm(person(r.emp).out)} devient <b>${hm(r.in)}–${hm(r.out)}</b></p><div class="wrap"><button class="go" data-a="req:${r.id}:1">Accepter</button><button data-a="req:${r.id}:0">Refuser</button></div></div>`).join('')}
-    <div><h2>Qui travaille ce soir ?</h2><p class="grey" style="margin-top:4px">${S.closed?'La journée est clôturée : les présences ne changent plus.':'Décochez une personne : les parts se recalculent tout de suite.'}</p></div>
-    <div class="list">${S.team.map(p=>`<div class="row"><label class="sw"><input type="checkbox" id="here-${p.id}" data-c="here:${p.id}" ${p.here?'checked':''} ${S.closed?'disabled':''}><span><b>${p.name}</b><br><span class="grey">${p.role} · ${p.w} points</span></span></label><span style="text-align:right">${p.here?`<span class="num">${hm(p.in)}–${hm(p.out)}</span><br><span class="grey">${dur(p.out-p.in)}</span>`:'<span class="grey">absent</span>'}${p.kyc?'':'<br><span class="tag wait">identité à vérifier</span>'}</span></div>`).join('')}</div>`;
+  const team=crew(S.team,S.view),on=team.filter(p=>!p.off),gone=S.team.filter(p=>p.off),when=S.view==='midi'?'ce midi':'ce soir',lock=S.closed?'disabled':'';
+  const row=p=>{
+    const w=p.sh[S.view];
+    if(S.edit!==p.id)return `<div class="row"><label class="sw"><input type="checkbox" id="here-${p.id}" data-c="here:${p.id}" ${p.here?'checked':''} ${lock}><span><b>${p.name}</b><br><span class="grey">${p.role}</span>${p.sh.midi.on&&p.sh.soir.on?'<br><span class="tag p">midi et soir</span>':''}${p.kyc?'':'<br><span class="tag wait">identité à vérifier</span>'}</span></label><span class="row" style="gap:10px;flex:none"><span style="text-align:right">${p.here?`<span class="num">${hm(p.in)}–${hm(p.out)}</span><br><span class="grey">${dur(p.out-p.in)}</span>`:'<span class="grey">absent</span>'}</span><button data-a="edit:${p.id}" aria-label="Modifier ${p.name}">Modifier</button></span></div>`;
+    return `<div class="box fill" style="padding:14px"><div class="grid2"><label class="grey">Prénom<input id="pn" data-c="pname:${p.id}" value="${p.name}" maxlength="24"></label><label class="grey">Rôle${roleSel('pr',p.rid,'prole:'+p.id)}</label><label class="grey">Arrive ${when}<input type="time" id="pin" data-c="ptime:${p.id}:in" value="${hm(w.in)}" ${lock}></label><label class="grey">Part ${when}<input type="time" id="pout" data-c="ptime:${p.id}:out" value="${hm(w.out)}" ${lock}></label></div><div class="wrap"><button class="go" data-a="edit:">Terminé</button><button data-a="leave:${p.id}" ${lock}>Retirer de l’équipe</button></div></div>`;
+  };
+  return `${req.map(r=>`<div class="box fill"><h3 data-new>${person(r.emp).name} demande une correction, ${r.sv}</h3><p>${hm(person(r.emp).sh[r.sv].in)}–${hm(person(r.emp).sh[r.sv].out)} devient <b>${hm(r.in)}–${hm(r.out)}</b></p><div class="wrap"><button class="go" data-a="req:${r.id}:1">Accepter</button><button data-a="req:${r.id}:0">Refuser</button></div></div>`).join('')}
+    ${svTabs(now())}
+    <div class="row" style="flex-wrap:wrap"><div style="flex:1 1 240px"><h2>${on.filter(p=>p.here).length} présent${on.filter(p=>p.here).length>1?'s':''} ${when}</h2><p class="grey" style="margin-top:4px">${S.closed?'La journée est clôturée : les présences ne changent plus.':'Cochez les présents : les parts se recalculent tout de suite.'}</p></div>${S.closed?'':'<button data-a="sameteam">Même équipe qu’hier</button>'}</div>
+    <div class="list">${on.map(row).join('')}</div>
+    <div class="cols"><div class="box"><h3>Ajouter une personne</h3><label class="grey">Prénom<input id="newname" maxlength="24" placeholder="Nora"></label><label class="grey">Rôle${roleSel('newrole','serv','noop')}</label><button data-a="hire">Ajouter à l’équipe</button>${gone.length?`<p class="grey">Anciens, ils gardent leur solde :</p><div class="wrap">${gone.map(p=>`<button data-a="back:${p.id}">Reprendre ${p.name}</button>`).join('')}</div>`:''}</div>
+    <div class="box"><h3 data-new>Rôles</h3>${S.roles.map(x=>{const n=S.team.filter(p=>p.rid===x.id&&!p.off).length;return `<div style="display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:6px;align-items:center"><input id="rn-${x.id}" data-c="rname:${x.id}" value="${x.name}" maxlength="24" aria-label="Nom du rôle"><select id="rg-${x.id}" data-c="rgroup:${x.id}" aria-label="Équipe de ${x.name}"><option value="salle" ${x.group==='salle'?'selected':''}>Salle</option><option value="bar" ${x.group==='bar'?'selected':''}>Bar</option></select>${n?`<span class="tag p">${n}</span>`:`<button data-a="delrole:${x.id}" aria-label="Supprimer ${x.name}">×</button>`}</div>`}).join('')}<button data-a="newrole">Ajouter un rôle</button><p class="grey">Les points et les pourcentages de chaque rôle se règlent dans Partage.</p></div></div>`;
 }
 function gRules(){
-  const live=S.tips.some(t=>t.st==='ok'),tips=live?S.tips:[{c:S.closings[0].total,to:'all',st:'ok'}],a=compute(tips,S.team,S.rule,S.day).out,b=compute(tips,S.team,S.draft,S.day).out,same=JSON.stringify(S.draft)===JSON.stringify(S.nextRule||S.rule);
+  const team=crew(S.team,S.view),mine=S.tips.filter(t=>t.sv===S.view),live=mine.some(t=>t.st==='ok'),tips=live?mine:[{c:S.closings.find(c=>c.sv===S.view&&!c.adj)?.total||6100,to:'all',st:'ok'}],a=compute(tips,team,S.rule,S.day).out,b=compute(tips,team,S.draft,S.day).out,same=JSON.stringify(S.draft)===JSON.stringify(S.nextRule||S.rule),full=sum(S.roles.map(x=>S.draft.pct[x.id]||0)),bad=S.draft.mode==='pct'&&full!==100,none=team.filter(p=>p.here&&!b[p.id]);
   return `<div><h2 data-new>Comment partager ?</h2><p class="grey" style="margin-top:4px">Chaque restaurant choisit sa règle et voit l’effet avant de confirmer.</p></div>
     <div class="cols"><div style="display:grid;gap:8px">${Object.entries(RULES).map(([k,l])=>`<button data-a="mode:${k}" aria-pressed="${S.draft.mode===k}" style="text-align:left">${l}</button>`).join('')}
-      <label class="sw"><input type="checkbox" id="kon" data-c="kon" ${S.draft.barOn?'checked':''}> Réserver une part au bar</label>
-      ${S.draft.barOn?`<label class="grey">Bar : <b class="num">${S.draft.bar} %</b><input type="range" id="kpc" min="10" max="60" step="5" value="${S.draft.bar}" data-c="kpc"></label>`:''}
-      <h3 style="margin-top:6px">Si le client choisit une personne</h3>${[[100,'Elle garde tout'],[50,'La moitié pour elle, le reste à l’équipe'],[0,'Tout va à l’équipe']].map(([v,l])=>`<button data-a="direct:${v}" aria-pressed="${S.draft.direct===v}" style="text-align:left">${l}</button>`).join('')}${S.draft.direct?'':'<p class="grey">Le client ne verra plus ce choix : on ne lui promet pas ce qu’on ne fait pas.</p>'}</div>
-    <div class="box"><h3>Effet sur ${live?'ce soir':'le dernier service'}</h3><table><thead><tr><th>Personne</th><th>Avant</th><th>Après</th><th>Écart</th></tr></thead><tbody>${S.team.filter(p=>p.here).map(p=>{const x=a[p.id]||0,y=b[p.id]||0,d=y-x;return `<tr><td>${p.name}</td><td class="num">${eur(x)}</td><td class="num"><b>${eur(y)}</b></td><td class="num ${d>0?'up':d<0?'down':''}">${d>0?'+ ':d<0?'− ':''}${d?eur(Math.abs(d)):'0'}</td></tr>`}).join('')}</tbody></table></div></div>
-    ${S.nextRule&&same?`<p><span class="tag ok">Prévu au prochain service</span> <span class="grey">Ce soir garde l’ancienne règle. L’équipe est prévenue.</span></p>`:`<button class="go" data-a="apply" ${same?'disabled':''}>Appliquer au prochain service</button>`}
+      ${['role','pct'].includes(S.draft.mode)?`<div class="box" style="gap:8px">${S.roles.map(x=>{const pc=S.draft.mode==='pct',v=pc?S.draft.pct[x.id]||0:S.draft.pts[x.id]??1,k=pc?'pct':'pts',d=pc?5:1;return `<div class="row"><span>${x.name}<br><span class="grey">présents : ${team.filter(p=>p.here&&p.rid===x.id).length}</span></span><span class="wrap" style="flex:none;flex-wrap:nowrap"><button data-a="lvl:${k}:${x.id}:${-d}" aria-label="Moins pour ${x.name}">−</button><b class="num" style="min-width:58px;text-align:center" data-k="lv-${k}-${x.id}">${v}${pc?' %':v>1?' points':' point'}</b><button data-a="lvl:${k}:${x.id}:${d}" aria-label="Plus pour ${x.name}">+</button></span></div>`}).join('')}
+        ${S.draft.mode==='pct'?`<p class="row"><span class="tag ${bad?'bad':'ok'}">Total ${full} %</span>${bad?`<button data-a="fill">Ramener à 100 %</button>`:''}</p><p class="grey">Si un rôle est absent, sa part va aux rôles présents.</p>`:''}</div>`:''}
+      <label class="grey" style="margin-top:6px"><b style="color:var(--ink);font-size:16px">Si le client choisit une personne</b><br>${S.draft.direct===100?'Elle garde tout':S.draft.direct?`Elle garde ${S.draft.direct} %, l’équipe partage le reste`:'Tout va à l’équipe. Le client ne verra plus ce choix.'}<input type="range" id="direct" min="0" max="100" step="10" value="${S.draft.direct}" data-c="direct" style="width:100%"></label></div>
+    <div class="box"><h3>Effet sur ${live?(S.view==='midi'?'ce midi':'ce soir'):'le dernier service'}</h3><table><thead><tr><th>Personne</th><th>Avant</th><th>Après</th><th>Écart</th></tr></thead><tbody>${team.filter(p=>p.here).map(p=>{const x=a[p.id]||0,y=b[p.id]||0,d=y-x;return `<tr><td>${p.name}</td><td class="num">${eur(x)}</td><td class="num"><b>${eur(y)}</b></td><td class="num ${d>0?'up':d<0?'down':''}">${d>0?'+ ':d<0?'− ':''}${d?eur(Math.abs(d)):'0'}</td></tr>`}).join('')}</tbody></table>${none.length&&tips.length?`<p class="tag bad" style="white-space:normal;border-radius:10px;padding:6px 10px">${none.map(p=>p.name).join(', ')} ne recevrait rien.</p>`:''}</div></div>
+    ${S.nextRule&&same?`<p><span class="tag ok">Prévu dès demain</span> <span class="grey">Aujourd’hui garde l’ancienne règle. L’équipe est prévenue.</span></p>`:`<button class="go" data-a="apply" ${same||bad?'disabled':''}>Appliquer dès demain</button>`}
     <p class="grey">À valider avec un juriste : la cuisine n’est pas proposée, car le Code du travail (L3244-1) parle du personnel en contact avec la clientèle. Le pourboire réservé à une seule personne est aussi à vérifier.</p>`;
 }
-function gCheck({held,wait}){
+function gCheck({held,wait,lost}){
   return `<div><h2 data-new>Paiements à vérifier</h2><p class="grey" style="margin-top:4px">Ces montants ne sont pas partagés tant que la réponse n’est pas sûre.</p></div>
     ${held.map(t=>`<div class="box"><p class="row"><b>Table ${t.table} · ${hm(t.t)}</b><span class="tag bad">montant différent</span></p><div class="grid2"><div><p class="grey">Demandé au client</p><p class="num" style="font-size:24px;font-weight:700">${eur(t.c)}</p></div><div><p class="grey">Confirmé par le prestataire</p><p class="num" style="font-size:24px;font-weight:700">${eur(t.recv)}</p></div></div><div class="wrap"><button class="go" data-a="decide:${t.id}:1">Accepter ${eur(t.recv)}</button><button data-a="decide:${t.id}:0">Rembourser le client</button></div></div>`).join('')}
+    ${lost.map(t=>`<div class="box"><p class="row"><b>Table ${t.table} · ${hm(t.t)}</b><span class="tag wait">hors des horaires</span></p><p><b class="num">${eur(t.c)}</b> reçus quand le restaurant était fermé. Quelle équipe les partage ?</p><div class="grid2">${SV.map(sv=>`<button data-a="assign:${t.id}:${sv}">Équipe du ${sv}<br><span class="grey">${crew(t.team||S.team,sv).filter(p=>p.here).map(p=>p.name).join(', ')}</span></button>`).join('')}</div></div>`).join('')}
     ${wait.map(t=>`<div class="box"><p class="row"><b>Table ${t.table} · ${hm(t.t)}</b><span class="tag wait">sans réponse</span></p><p>${eur(t.c)}. Le système redemande tout seul. Vous pouvez aussi demander maintenant.</p><button data-a="ask:${t.id}">Demander au prestataire</button></div>`).join('')}
-    ${held.length+wait.length?'':'<div class="mid"><h3>Rien à vérifier</h3><p class="grey">Essayez « Montant différent » ou « Webhook perdu » en haut de la page, puis payez côté client.</p></div>'}`;
+    ${held.length+wait.length+lost.length?'':'<div class="mid"><h3>Rien à vérifier</h3><p class="grey">Essayez « Montant différent » ou « Webhook perdu » en haut de la page, puis payez côté client.</p></div>'}`;
 }
-function payroll(){return S.team.map(p=>{const m=S.closings.filter(c=>c.shares[p.id]);return {p,n:m.length,c:sum(m.map(c=>c.shares[p.id]))}})}
+function payroll(){return S.team.map(p=>{const m=S.closings.filter(c=>c.shares[p.id]);return {p,n:m.filter(c=>!c.adj).length,c:sum(m.map(c=>c.shares[p.id]))}})}
 function gClosings(){
-  return `<div class="cols"><div><h2>Services clôturés</h2><div class="list" style="margin-top:6px">${S.closings.map((c,i)=>`<details id="cl${c.day}" ${i===0?'open':''}><summary><span>${esc(dayName(c.day,{weekday:'long',day:'numeric'}))}<br><span class="grey">${c.n} pourboires · ${RULES[c.rule].toLowerCase()}</span></span><b class="num">${eur(c.total)}</b></summary>${Object.entries(c.shares).map(([id,v])=>`<p class="row grey" style="padding:3px 0"><span>${person(id).name}</span><span class="num">${eur(v)}</span></p>`).join('')}</details>`).join('')}</div></div>
+  return `<div class="cols"><div><h2>Services clôturés</h2><div class="list" style="margin-top:6px">${S.closings.map((c,i)=>`<details id="${c.id}" ${i===0?'open':''}><summary><span>${esc(dayName(c.day,{weekday:'long',day:'numeric'}))}, ${c.sv}${c.adj?' <span class="tag p">ajustement</span>':''}<br><span class="grey">${c.n} pourboire${c.n>1?'s':''} · ${RULES[c.rule].toLowerCase()}</span></span><b class="num">${eur(c.total)}</b></summary>${Object.entries(c.shares).map(([id,v])=>`<p class="row grey" style="padding:3px 0"><span>${person(id).name}</span><span class="num">${eur(v)}</span></p>`).join('')}</details>`).join('')}</div></div>
     <div class="box"><h3 data-new>Export pour la paie</h3><table><thead><tr><th>Personne</th><th>Services</th><th>Total</th></tr></thead><tbody>${payroll().map(x=>`<tr><td>${x.p.name}</td><td>${x.n}</td><td class="num"><b>${eur(x.c)}</b></td></tr>`).join('')}</tbody></table><button data-a="copy">Copier pour la paie</button><p class="grey">Le même total que les clôtures, au centime.</p></div></div>`;
 }
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 function period(n,back){
   const end=(S.closed?S.day:S.day-1)-n*back,days=[],all=Object.fromEntries(S.past.map(x=>[x.d,x]));
-  for(let d=end-n+1;d<=end;d++){const x=all[d]||HIST[d],ok=x?x.tips.filter(t=>t.st==='ok'):[];days.push({d,x,ok,c:sum(ok.map(t=>t.c))})}
+  for(let d=end-n+1;d<=end;d++){const x=all[d]||HIST[d],tips=x?x.tips.filter(t=>S.svf==='all'||t.sv===S.svf):[],ok=tips.filter(t=>t.st==='ok');days.push({d,x:x&&(S.svf==='all'||x.tips.some(t=>t.sv===S.svf))?x:null,tips,ok,c:sum(ok.map(t=>t.c))})}
   const ok=days.flatMap(x=>x.ok),open=days.filter(x=>x.x);
-  return {days,open,ok,all:open.flatMap(x=>x.x.tips),total:sum(ok.map(t=>t.c)),avg:ok.length?sum(ok.map(t=>t.c))/ok.length:0};
+  return {days,open,ok,all:open.flatMap(x=>x.tips),total:sum(ok.map(t=>t.c)),avg:ok.length?sum(ok.map(t=>t.c))/ok.length:0};
 }
 const hbar=(l,v,max,right,tip='')=>`<div class="hb" ${tip?`data-tip="${esc(tip)}"`:''}><span>${l}</span><div class="meter"><i style="width:${v/max*100}%"></i></div><b class="num">${right}</b></div>`;
 function delta(a,b,unit){
@@ -375,11 +457,11 @@ function delta(a,b,unit){
 function gStats(){
   const n=S.days,P=period(n,0),Q=period(n,1),per=P.open.length||1,mean=P.total/per,top=Math.max(1,...P.days.map(x=>x.c));
   /* jour de la semaine et heure */
-  const wds=[2,3,4,5,6,0,1].filter(w=>P.open.some(x=>at(x.d).getDay()===w)),hours=[18,19,20,21,22,23,24],cell={},cnt={};
+  const wds=[2,3,4,5,6,0,1].filter(w=>P.open.some(x=>at(x.d).getDay()===w)),hours=[...(S.svf==='soir'?[]:[12,13,14]),...(S.svf==='midi'?[]:[18,19,20,21,22,23,24])],cell={},cnt={};
   for(const x of P.open){const w=at(x.d).getDay();cnt[w]=(cnt[w]||0)+1;for(const t of x.ok)cell[w+'-'+t.h]=(cell[w+'-'+t.h]||0)+t.c}
   const val=(w,h)=>(cell[w+'-'+h]||0)/cnt[w],hot=Math.max(1,...wds.flatMap(w=>hours.map(h=>val(w,h))));
   const byDay=wds.map(w=>({w,c:sum(hours.map(h=>val(w,h)))})).sort((a,b)=>b.c-a.c),best=byDay[0]||{w:6,c:0},low=byDay.at(-1)||best;
-  const peak=hours.reduce((a,h)=>val(best.w,h)>val(best.w,a)?h:a,18);
+  const peak=hours.reduce((a,h)=>val(best.w,h)>val(best.w,a)?h:a,hours[0]);
   /* jour choisi */
   const sel=P.days.find(x=>x.d===S.pick&&x.x);
   /* zones et tables */
@@ -391,28 +473,32 @@ function gStats(){
   /* pour qui */
   const who=[['Toute l’équipe',t=>t.to==='all'],['La salle',t=>t.to==='salle'],['Le bar',t=>t.to==='bar'],['Une personne',t=>t.to.startsWith('p:')]].map(([l,f])=>({l,c:sum(P.ok.filter(f).map(t=>t.c))}));
   /* équité à l'heure, ordre alphabétique */
-  const pay={},time={};for(const x of P.open){const r=compute(x.x.tips,x.x.crew,x.x.rule,x.d+60);for(const p of x.x.crew)if(p.here){pay[p.id]=(pay[p.id]||0)+(r.out[p.id]||0)-(r.own[p.id]||0);time[p.id]=(time[p.id]||0)+p.out-p.in}}
+  const pay={},time={};for(const x of P.open){const r=dayCalc(x.tips,x.x.team,x.x.rule,x.d+60);for(const sv of SV)if(S.svf==='all'||S.svf===sv)for(const p of crew(x.x.team,sv))if(p.here){const q=r.by[sv];pay[p.id]=(pay[p.id]||0)+(q.out[p.id]||0)-(q.own[p.id]||0);time[p.id]=(time[p.id]||0)+p.out-p.in}}
   const fair=S.team.filter(p=>time[p.id]).map(p=>({p,v:pay[p.id]/(time[p.id]/60)})),fs=[...fair].sort((a,b)=>b.v-a.v),gap=fs.length>1?Math.round((fs[0].v/fs.at(-1).v-1)*100):0;
-  const pay2={};for(const x of P.open){const r=compute(x.x.tips,x.x.crew,{...x.x.rule,mode:'hours'},x.d+60);for(const id in r.out)pay2[id]=(pay2[id]||0)+r.out[id]-(r.own[id]||0)}
+  const pay2={};for(const x of P.open){const r=dayCalc(x.tips,x.x.team,{...x.x.rule,mode:'hours'},x.d+60);for(const id in r.out)pay2[id]=(pay2[id]||0)+r.out[id]-(r.own[id]||0)}
   const f2=fair.map(x=>pay2[x.p.id]/time[x.p.id]),gap2=f2.length>1?Math.round((Math.max(...f2)/Math.min(...f2)-1)*100):0;
+  /* midi et soir, toujours les deux */
+  const both=P.days.filter(x=>x.x).flatMap(x=>x.x.tips.filter(t=>t.st==='ok')),tot=sv=>sum(both.filter(t=>t.sv===sv).map(t=>t.c)),avgSv=sv=>{const l=both.filter(t=>t.sv===sv);return l.length?tot(sv)/l.length:0};
   /* santé des paiements */
   const rec=P.ok.filter(t=>t.src==='reconciliation'),bad=P.all.filter(t=>t.st==='failed').length,odd=P.all.filter(t=>t.st==='held'||t.st==='refunded').length;
-  return `<div class="row" style="flex-wrap:wrap;align-items:flex-start"><div style="flex:1 1 280px"><h2 data-new>Le ${DAYS[best.w]} rapporte ${Math.round((best.c/mean-1)*100)} % de plus qu’un service moyen</h2><p class="grey" style="margin-top:4px">Le pic est vers ${peak%24} h. Gardez l’équipe complète jusque-là. Services clôturés, pourboires confirmés.</p></div>
-      <div class="wrap" role="group" aria-label="Période">${[7,30].map(k=>`<button data-a="days:${k}" aria-pressed="${n===k}">${k} jours</button>`).join('')}</div></div>
-    <div class="kpi">${[['Total',eur(P.total),delta(P.total,Q.total)],['Pourboires',P.ok.length,delta(P.ok.length,Q.ok.length)],['Moyenne par client',eur(P.avg),delta(P.avg,Q.avg,'eur')],['Par service',eur(mean),delta(mean,Q.total/(Q.open.length||1))]].map(([l,v,d])=>`<div class="box"><p class="grey">${l}</p><b class="num" style="font-size:21px">${v}</b><p style="font-size:14px">${d} <span class="grey">vs ${n} j avant</span></p></div>`).join('')}</div>
+  return `<div class="row" style="flex-wrap:wrap;align-items:flex-start"><div style="flex:1 1 280px"><h2 data-new>Le ${DAYS[best.w]} rapporte ${Math.round((best.c/mean-1)*100)} % de plus qu’un jour moyen</h2><p class="grey" style="margin-top:4px">Le pic est vers ${peak%24} h. Gardez l’équipe complète jusque-là. Services clôturés, pourboires confirmés.</p></div>
+      <div class="wrap" role="group" aria-label="Période">${[7,30].map(k=>`<button data-a="days:${k}" aria-pressed="${n===k}">${k} jours</button>`).join('')}</div>
+      <div class="wrap" role="group" aria-label="Service">${[['all','Tout'],['midi','Midi'],['soir','Soir']].map(([k,l])=>`<button data-a="svf:${k}" aria-pressed="${S.svf===k}">${l}</button>`).join('')}</div></div>
+    <div class="kpi">${[['Total',eur(P.total),delta(P.total,Q.total)],['Pourboires',P.ok.length,delta(P.ok.length,Q.ok.length)],['Moyenne par client',eur(P.avg),delta(P.avg,Q.avg,'eur')],['Par jour ouvert',eur(mean),delta(mean,Q.total/(Q.open.length||1))]].map(([l,v,d])=>`<div class="box"><p class="grey">${l}</p><b class="num" style="font-size:21px">${v}</b><p style="font-size:14px">${d} <span class="grey">vs ${n} j avant</span></p></div>`).join('')}</div>
     <div class="box"><p class="row"><b>Total par jour</b><span class="grey">Touchez une barre</span></p>
       <div class="plot" style="--n:${n}"><div class="avg" style="bottom:${mean/top*100}%"><span>moyenne ${Math.round(mean/100)} €</span></div>${P.days.map(x=>`<button data-a="pick:${x.d}" aria-pressed="${S.pick===x.d}" ${x.x?'':'disabled'} aria-label="${esc(dayName(x.d))}, ${x.x?eur(x.c):'fermé'}" data-tip="${esc(dayName(x.d,{weekday:'long',day:'numeric',month:'short'}))} : ${x.x?eur(x.c):'fermé'}"><i style="height:${x.c/top*100}%"></i></button>`).join('')}</div>
       <div class="xs" style="--n:${n}">${P.days.map((x,i)=>`<span>${n===7?esc(dayName(x.d,{weekday:'short'}).replace('.','')):(n-1-i)%7===0?esc(dayName(x.d,{day:'numeric',month:'numeric'})):''}</span>`).join('')}</div>
-      ${sel?`<p><b>${esc(dayName(sel.d))}</b> : ${eur(sel.c)}, ${sel.ok.length} pourboires, moyenne ${eur(sel.c/(sel.ok.length||1))}. Équipe : ${sel.x.crew.filter(p=>p.here).map(p=>p.name).join(', ')}.</p>`:''}
+      ${sel?`<p><b>${esc(dayName(sel.d))}</b> : ${eur(sel.c)}, ${sel.ok.length} pourboires, moyenne ${eur(sel.c/(sel.ok.length||1))}. ${SV.filter(sv=>sel.tips.some(t=>t.sv===sv)).map(sv=>`${SVN[sv]} : ${crew(sel.x.team,sv).filter(p=>p.here).map(p=>p.name).join(', ')}`).join('. ')}.</p>`:''}
       <details id="daytable"><summary class="grey">Voir les chiffres</summary><table><thead><tr><th>Jour</th><th>Pourboires</th><th>Total</th></tr></thead><tbody>${[...P.open].reverse().map(x=>`<tr><td>${esc(dayName(x.d,{weekday:'short',day:'numeric',month:'short'}))}</td><td>${x.ok.length}</td><td class="num">${eur(x.c)}</td></tr>`).join('')}</tbody></table></details></div>
     <div class="cards">
       <div class="box wide2"><h3>Le ${DAYS[best.w]} à ${peak%24} h, c’est ${Math.round(val(best.w,peak)/100)} € en une heure</h3><p class="grey">Euros reçus par heure, en moyenne. Pour décider qui travaille quand.</p>
-        <div class="heat" role="table" aria-label="Euros par jour et par heure"><div role="row"><span role="columnheader"></span>${hours.map(h=>`<span role="columnheader">${h%24} h</span>`).join('')}</div>${wds.map(w=>`<div role="row"><span role="rowheader">${DAYS[w].slice(0,3)}</span>${hours.map(h=>{const v=val(w,h),q=v/hot;return `<b role="cell" style="background:color-mix(in srgb,#64197b ${Math.round(q*100)}%,#f6ecfa);color:${q>.6?'#fff':'#1f1a26'}" data-tip="${DAYS[w]}, ${h%24} h : ${eur(v)}">${Math.round(v/100)}</b>`}).join('')}</div>`).join('')}</div></div>
+        <div class="heat" style="--c:${hours.length}" role="table" aria-label="Euros par jour et par heure"><div role="row"><span role="columnheader"></span>${hours.map(h=>`<span role="columnheader">${h%24}h</span>`).join('')}</div>${wds.map(w=>`<div role="row"><span role="rowheader">${DAYS[w].slice(0,3)}</span>${hours.map(h=>{const v=val(w,h),q=v/hot;return `<b role="cell" style="background:color-mix(in srgb,#64197b ${Math.round(q*100)}%,#f6ecfa);color:${q>.6?'#fff':'#1f1a26'}" data-tip="${DAYS[w]}, ${h%24} h : ${eur(v)}">${Math.round(v/100)}</b>`}).join('')}</div>`).join('')}</div></div>
       <div class="box"><h3>${better?`Les clients tapent souvent ${eur(want).replace(',00','')} eux-mêmes`:'Les montants proposés sont bien choisis'}</h3>${pre.map((c,i)=>hbar(eur(c).replace(',00',''),hit[i],Math.max(...hit,free.length),pct(hit[i],P.ok.length)+' %',`${hit[i]} pourboires`)).join('')}${hbar('Autre',free.length,Math.max(...hit,free.length),pct(free.length,P.ok.length)+' %',`${free.length} pourboires`)}
         ${better?`<button data-a="usepreset:${want}">Proposer ${eur(want).replace(',00','')} à la place de ${eur(pre[worst]).replace(',00','')}</button>`:'<p class="grey">Le client voit ces choix sur sa page.</p>'}</div>
       <div class="box"><h3>${gap>9?`À l’heure, ${fs[0].p.name} reçoit ${gap} % de plus que ${fs.at(-1).p.name}`:'À l’heure, le partage est équilibré'}</h3><p class="grey">Part de l’équipe par heure travaillée. Ordre alphabétique, ce n’est pas un classement.</p>${fair.map(x=>hbar(x.p.name,x.v,fs[0].v,eur(x.v),`${dur(time[x.p.id])} travaillées, ${eur(pay[x.p.id])}`)).join('')}${gap>9?`<p class="grey">Aux heures travaillées, l’écart serait de ${gap2} %.</p>`:''}${gap>9?'<button data-a="tryhours">Tester le partage aux heures</button>':''}</div>
       <div class="box"><h3>${pct(who[3].c,P.total)} % de l’argent va à une personne précise</h3>${who.map(x=>hbar(x.l,x.c,Math.max(...who.map(w=>w.c),1),pct(x.c,P.total)+' %',eur(x.c))).join('')}<p class="grey">Si ce chiffre monte, vérifiez que la règle convient à toute l’équipe.</p></div>
       <div class="box"><h3>${out<inn?'La terrasse':'La salle'} donne moins : ${eur(Math.min(inn,out))} contre ${eur(Math.max(inn,out))}</h3><p class="grey">Les cinq tables qui rapportent le plus :</p>${tables.map(t=>hbar('Table '+t.k,t.c,tables[0].c,eur(t.c),`${t.n} pourboires, moyenne ${eur(t.c/t.n)}`)).join('')}</div>
+      <div class="box"><h3>${avgSv('soir')>avgSv('midi')?'Le soir':'Le midi'} donne plus par client : ${eur(Math.max(avgSv('midi'),avgSv('soir')))}</h3>${SV.map(sv=>hbar(SVN[sv],tot(sv),Math.max(tot('midi'),tot('soir'),1),eur(tot(sv)),`moyenne ${eur(avgSv(sv))} par client`)).join('')}<p class="grey">Midi : ${eur(avgSv('midi'))} par client. Chaque équipe garde le total de son service.</p></div>
       <div class="box wide3"><h3>${rec.length?`${rec.length} paiement${rec.length>1?'s':''} retrouvé${rec.length>1?'s':''} : ${eur(sum(rec.map(t=>t.c)))}`:'Aucun paiement perdu'}</h3><p class="grey">Le webhook n’est pas arrivé, la réconciliation a redemandé la réponse.</p><div class="pays"><p class="row"><span>Confirmés par webhook</span><b class="num">${P.ok.length-rec.length}</b></p><p class="row"><span>Confirmés par réconciliation</span><b class="num">${rec.length}</b></p><p class="row"><span>Refusés par la banque</span><b class="num">${bad}</b></p><p class="row"><span>Montant à vérifier ou remboursé</span><b class="num">${odd}</b></p></div></div>
     </div>`;
 }
@@ -420,7 +506,8 @@ function gConfig(){
   const c=S.cfg;
   return `<div><h2 data-new>Réglages du restaurant</h2></div><div class="cols"><div class="box"><h3>Montants proposés au client</h3><div class="grid3">${c.presets.map((v,i)=>`<label class="grey">Choix ${i+1}<input id="pre${i}" inputmode="decimal" data-c="preset:${i}" value="${String(v/100).replace('.',',')}"></label>`).join('')}</div><label class="sw"><input type="checkbox" id="choose" data-c="choose" ${c.choose?'checked':''}> Le client peut choisir la salle ou le bar</label><label class="sw"><input type="checkbox" id="one" data-c="one" ${c.one?'checked':''}> Le client peut choisir une personne</label></div>
     <div class="box"><h3>Fin de la journée</h3><label class="grey">Un pourboire de 0 h 30 compte pour la veille<select id="dayend" data-c="dayend">${[3,4,5,6].map(h=>`<option value="${h}" ${c.dayEnd===h?'selected':''}>${h} h du matin</option>`).join('')}</select></label></div></div>
-    <div class="box"><h3>Jours ouverts</h3><div class="wrap">${[1,2,3,4,5,6,0].map(d=>`<button data-a="open:${d}" aria-pressed="${!c.off.includes(d)}">${DAYS[d].slice(0,3)}</button>`).join('')}</div></div>`;
+    <div class="cols"><div class="box"><h3 data-new>Horaires</h3>${SV.map(sv=>`<div><b>${SVN[sv]}</b><div class="grid2"><label class="grey">Ouvre<input type="time" id="h-${sv}-from" data-c="hours:${sv}:from" value="${hm(c.hours[sv].from)}"></label><label class="grey">Ferme<input type="time" id="h-${sv}-to" data-c="hours:${sv}:to" value="${hm(c.hours[sv].to)}"></label></div></div>`).join('')}<p class="grey">Après la fermeture, le pourboire va au service qui vient de finir. Avant l’ouverture, le gérant choisit l’équipe.</p></div>
+    <div class="box"><h3 data-new>Services ouverts</h3><table><thead><tr><th>Jour</th><th>Midi</th><th>Soir</th></tr></thead><tbody>${[1,2,3,4,5,6,0].map(d=>`<tr><td>${DAYS[d]}</td>${SV.map(sv=>`<td><input type="checkbox" id="o-${d}-${sv}" data-c="open:${d}:${sv}" aria-label="${DAYS[d]} ${sv}" ${c.open[d][sv]?'checked':''} style="width:22px;height:22px;min-height:0;accent-color:var(--purple)"></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 }
 
 /* ---------- écran de l'employé ---------- */
@@ -432,54 +519,59 @@ function employe(){
 }
 function why(p,r){
   const list=r.parts[p.id]||[];
-  return list.map(x=>x.pool==='direct'?`<p class="row"><span>Un client t’a choisi<br><span class="grey">${S.rule.direct} % pour toi</span></span><b class="num">${eur(x.c)}</b></p>`:`<p class="row"><span>${eur(x.total)} pour ${TO[x.pool]}<br><span class="grey">${S.rule.mode==='hours'?`${dur(x.w)} sur ${dur(x.W)} travaillées`:S.rule.mode==='role'?`${x.w} points sur ${x.W}`:`1 part sur ${x.W}`}</span></span><b class="num">${eur(x.c)}</b></p>`).join('');
+  return list.map(x=>x.pool==='direct'?`<p class="row"><span>Un client t’a choisi<br><span class="grey">${S.rule.direct} % pour toi</span></span><b class="num">${eur(x.c)}</b></p>`:`<p class="row"><span>${eur(x.total)} pour ${x.role?`le rôle ${x.role}`:TO[x.pool]}<br><span class="grey">${x.role?`${String(x.pct).replace('.',',')} % du total, partagés à ${x.W}`:S.rule.mode==='hours'?`${dur(x.w)} sur ${dur(x.W)} travaillées`:S.rule.mode==='role'?`${x.w} points sur ${x.W}`:`1 part sur ${x.W}`}</span></span><b class="num">${eur(x.c)}</b></p>`).join('');
 }
 function eHome(p){
-  const b=balance(p.id),r=now(),mine=r.out[p.id]||0,msgs=S.tips.filter(t=>t.msg&&t.st==='ok'&&(!t.to.startsWith('p:')||t.to==='p:'+p.id)).slice(0,3);
+  const b=balance(p.id),r=now(),mySv=SV.filter(sv=>p.sh[sv].on),msgs=S.tips.filter(t=>t.msg&&t.st==='ok'&&(!t.to.startsWith('p:')||t.to==='p:'+p.id)&&(!t.sv||p.sh[t.sv].on)).slice(0,3);
   return `<h2 data-new>Bonjour ${p.name}</h2>
     <div class="box fill"><p class="grey">${p.kyc?'Disponible':'Réservé pour toi'}</p><p class="big num" data-k="b-${p.id}">${eur(b)}</p>${p.kyc?`<button class="go" data-a="payout" ${b<=0?'disabled':''}>Recevoir sur mon compte</button>`:`<p class="grey">Vérifie ton identité pour recevoir cet argent.</p><button class="go" data-a="etab:me">Vérifier mon identité</button>`}</div>
-    ${S.nextRule?`<div class="box"><p><b>Nouvelle règle au prochain service</b></p><p class="grey">${RULES[S.nextRule.mode]}${S.nextRule.barOn?`, bar ${S.nextRule.bar} %`:''}. Ce soir ne change pas.</p></div>`:''}
-    <div class="box"><p class="row"><b>${S.closed?'Service clôturé':'Ce soir, pour l’instant'}</b><b class="num" style="font-size:22px" data-k="m-${p.id}">${eur(mine)}</b></p>${p.here?(mine?`<details id="why"><summary style="color:var(--purple);font-weight:600">Pourquoi ce montant ?</summary>${why(p,r)}</details>`:'<p class="grey">Le montant monte à chaque pourboire.</p>'):'<p class="grey">Tu ne travailles pas ce soir.</p>'}</div>
+    ${S.nextRule?`<div class="box"><p><b>Nouvelle règle dès demain</b></p><p class="grey">${RULES[S.nextRule.mode]}. Aujourd’hui ne change pas.</p></div>`:''}
+    ${mySv.map(sv=>{const q=r.by[sv],v=q.out[p.id]||0;return `<div class="box"><p class="row"><b>${S.closed?`${SVN[sv]}, clôturé`:sv==='midi'?'Ce midi':'Ce soir, pour l’instant'}</b><b class="num" style="font-size:22px" data-k="m-${sv}-${p.id}">${eur(v)}</b></p>${v?`<details id="why-${sv}"><summary style="color:var(--purple);font-weight:600">Pourquoi ce montant ?</summary>${why(p,q)}</details>`:'<p class="grey">Le montant monte à chaque pourboire.</p>'}</div>`}).join('')||'<div class="box"><p class="grey">Tu ne travailles pas aujourd’hui.</p></div>'}
     ${msgs.length?`<div><h3>Les mots des clients</h3><div class="list">${msgs.map(t=>`<p>« ${esc(t.msg)} »<br><span class="grey">Table ${t.table}</span></p>`).join('')}</div></div>`:''}`;
 }
 function eShift(p){
-  const req=S.requests.filter(r=>r.emp===p.id).at(-1),mine=S.closings.filter(c=>c.shares[p.id]);
-  return `<h2 data-new>Mes services</h2><div class="box"><p class="row"><b>Ce soir</b>${p.here?`<span class="num">${hm(p.in)}–${hm(p.out)}</span>`:'<span class="grey">repos</span>'}</p>
-    ${!p.here?'':req&&req.st==='open'?'<p><span class="tag wait">correction envoyée au gérant</span></p>':S.closed?'<p class="grey">Service clôturé : les heures ne changent plus.</p>':S.fix===p.id?`<div class="grid2"><label class="grey">Début<input type="time" id="fin" value="${hm(p.in)}"></label><label class="grey">Fin<input type="time" id="fout" value="${hm(p.out+30)}"></label></div><button class="go" data-a="sendfix">Envoyer au gérant</button>`
-      :`${req?`<p><span class="tag ${req.st==='yes'?'ok':'bad'}">${req.st==='yes'?'correction acceptée':'correction refusée'}</span></p>`:''}<button data-a="fix">Mes heures sont fausses</button>`}</div>
-    <div class="list">${mine.map(c=>`<p class="row"><span>${esc(dayName(c.day,{weekday:'long',day:'numeric'}))}<br><span class="grey">${eur(c.total)} partagés à ${Object.keys(c.shares).length}</span></span><b class="num">${eur(c.shares[p.id])}</b></p>`).join('')}</div>`;
+  const mine=S.closings.filter(c=>c.shares[p.id]),mySv=SV.filter(sv=>p.sh[sv].on);
+  return `<h2 data-new>Mes services</h2>${mySv.map(sv=>{const w=p.sh[sv],req=S.requests.filter(r=>r.emp===p.id&&r.sv===sv).at(-1);return `<div class="box"><p class="row"><b>${CE[sv]}</b><span class="num">${hm(w.in)}–${hm(w.out)}</span></p>
+    ${req&&req.st==='open'?'<p><span class="tag wait">correction envoyée au gérant</span></p>':S.closed?'<p class="grey">Service clôturé : les heures ne changent plus.</p>':S.fix===p.id+sv?`<div class="grid2"><label class="grey">Début<input type="time" id="fin" value="${hm(w.in)}"></label><label class="grey">Fin<input type="time" id="fout" value="${hm(w.out+30)}"></label></div><button class="go" data-a="sendfix">Envoyer au gérant</button>`
+      :`${req?`<p><span class="tag ${req.st==='yes'?'ok':'bad'}">${req.st==='yes'?'correction acceptée':'correction refusée'}</span></p>`:''}<button data-a="fix:${sv}">Mes heures sont fausses</button>`}</div>`}).join('')||'<div class="box"><p class="grey">Repos aujourd’hui.</p></div>'}
+    <div class="list">${mine.slice(0,8).map(c=>`<p class="row"><span>${esc(dayName(c.day,{weekday:'long',day:'numeric'}))}, ${c.sv}${c.adj?' (ajustement)':''}<br><span class="grey">${eur(c.total)} partagés à ${Object.keys(c.shares).length}</span></span><b class="num">${eur(c.shares[p.id])}</b></p>`).join('')}</div>`;
 }
 function eMoney(p){
   const l=S.ledger.filter(l=>l.emp===p.id).slice().reverse();
-  return `<h2 data-new>Mes versements</h2><p class="grey">Chaque ligne explique ton solde de <b class="num">${eur(balance(p.id))}</b>.</p><div class="list">${l.map(x=>`<p class="row"><span>${{share:'Part du service',payout:'Virement',back:'Montant rendu'}[x.kind]}<br><span class="grey">${esc(dayName(x.day,{weekday:'long',day:'numeric'}))}</span></span><span style="text-align:right"><b class="num ${x.c>0?'up':''}">${x.c>0?'+ ':'− '}${eur(Math.abs(x.c))}</b>${x.st?`<br><span class="tag ${{sent:'wait',paid:'ok',failed:'bad'}[x.st]}">${{sent:'en route',paid:'arrivé',failed:'refusé'}[x.st]}</span>`:''}</span></p>`).join('')}</div>`;
+  return `<h2 data-new>Mes versements</h2><p class="grey">Chaque ligne explique ton solde de <b class="num">${eur(balance(p.id))}</b>.</p><div class="list">${l.map(x=>`<p class="row"><span>${{share:'Part du '+x.sv,adj:'Ajustement du '+x.sv,payout:'Virement',back:'Montant rendu'}[x.kind]}<br><span class="grey">${esc(dayName(x.day,{weekday:'long',day:'numeric'}))}</span></span><span style="text-align:right"><b class="num ${x.c>0?'up':''}">${x.c>0?'+ ':'− '}${eur(Math.abs(x.c))}</b>${x.st?`<br><span class="tag ${{sent:'wait',paid:'ok',failed:'bad'}[x.st]}">${{sent:'en route',paid:'arrivé',failed:'refusé'}[x.st]}</span>`:''}</span></p>`).join('')}</div>`;
 }
 function eMe(p){
   const m=payroll().find(x=>x.p.id===p.id);
   return `<h2 data-new>${p.name}</h2><div class="box"><p class="row"><b>Identité</b><span class="tag ${p.kyc?'ok':'wait'}">${p.kyc?'vérifiée':'à vérifier'}</span></p>${p.kyc?'':'<p class="grey">Obligatoire avant le premier virement. Ta part reste réservée en attendant.</p><button class="go" data-a="kyc">Simuler la vérification</button>'}</div>
+    <div class="box"><p class="row"><b>Rôle</b><span>${named(p,S.roles).role}</span></p></div>
     <div class="box"><p class="row"><b>Compte bancaire</b><span class="num">•••• ${p.iban}</span></p><label class="sw"><input type="checkbox" id="auto" data-c="auto" ${p.auto?'checked':''}> Virement automatique après chaque clôture, dès 10 €</label></div>
     <div class="box"><p class="row"><b>Total sur ${m.n} services</b><b class="num">${eur(m.c)}</b></p><p class="grey">Utile pour ta déclaration et tes projets.</p></div>`;
 }
 
 /* ---------- affichage ---------- */
+/* moments utiles, calculés avec les horaires du restaurant */
+const times=()=>{const h=S.cfg.hours;return [[h.midi.from-90,'avant l’ouverture'],[h.midi.from+95,'midi'],[h.midi.to+80,'entre midi et soir'],[h.soir.from+190,'soir'],[h.soir.to+15,'après la fermeture']].map(([t,l])=>[t,`${hm(t)}, ${l}`])};
+function setClock(t){if(S.closed)nextDay();S.clock=t;const sv=serviceAt(t+3).sv;if(sv)S.view=sv;if(S.cl.step!=='wait'&&S.cl.step!=='slow')newForm();S.mtab='service'}
 let seen={};
 function put(id,html){
-  const el=$(id),b=el.querySelector('.body'),key=b?.dataset.page,y=b?.scrollTop||0,open=[...el.querySelectorAll('details')].filter(d=>d.id).map(d=>[d.id,d.open]);
+  const el=$(id),b=el.querySelector('.body'),key=b?.dataset.page,y=b?.scrollTop||0,keep=['newname','newrole'].map(i=>[i,$(i)?.value]),open=[...el.querySelectorAll('details')].filter(d=>d.id).map(d=>[d.id,d.open]);
   el.innerHTML=html.replace(/ ([?!:;%€»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');const n=el.querySelector('.body'),tabs=el.querySelector('.tabs'),on=tabs?.querySelector('[aria-current=true]');
   if(on)tabs.scrollLeft=on.offsetLeft-tabs.offsetLeft-tabs.clientWidth/2+on.offsetWidth/2;
   if(n&&n.dataset.page===key&&key)n.scrollTop=y;
+  if(id==='gerant')for(const [i,v] of keep){const f=$(i);if(f&&v!=null&&v!=='')f.value=v}
   for(const [i,o] of open){const d=$(i);if(d)d.open=o}
 }
 function draw(){
   const f=document.activeElement,fid=f?.id,fa=f?.dataset?.a,pos=fid&&'selectionStart' in f?f.selectionStart:null;
   document.body.classList.toggle('shownew',S.showNew);
-  const mx=$('more')?.scrollLeft||0;
+  const mx=$('more')?.scrollLeft||0,nowT=times().filter(([t])=>t<=S.clock+3).at(-1)||times()[0];
   $('play').innerHTML='<div class="steps">'+[['s1','1. Le client laisse 10 €'],['s2',`2. Il est ${S.cfg.dayEnd} h, on clôture`],['s3','3. L’employé reçoit']].map(([a,l])=>`<button class="go" data-a="${a}">${l}</button>`).join('')
     +'</div><div class="more" id="more"><span>Incidents</span>'+[['webhook','Webhook perdu'],['amount','Montant différent'],['bank','Virement refusé']].map(([k,l])=>`<button data-a="inc:${k}" aria-pressed="${S.inc===k}">${l}</button>`).join('')
-    +`<button data-a="shownew" aria-pressed="${S.showNew}">Nouveautés</button><button data-a="reset">Recommencer</button></div>`;$('more').scrollLeft=mx;
+    +`<label class="at"><span>Il est</span><select id="clock" data-c="clock" aria-label="Heure de la démo">${S.closed?`<option value="" selected>${hm(S.clock)}, journée clôturée</option>`:''}${times().map(([t,l])=>`<option value="${t}" ${!S.closed&&l===nowT[1]?'selected':''}>${l}</option>`).join('')}</select></label><button data-a="shownew" aria-pressed="${S.showNew}">Nouveautés</button><button data-a="reset">Recommencer</button></div>`;$('more').scrollLeft=mx;
   $('who').innerHTML=[['client','Client'],['gerant','Gérant'],['employe','Employé']].map(([k,l])=>`<button data-a="tab:${k}" aria-current="${S.tab===k}">${l}</button>`).join('');
   document.querySelectorAll('.dev').forEach(d=>d.classList.toggle('on',d.dataset.dev===S.tab));
   $('stage').classList.toggle('wide',S.wide);$('wide').textContent=S.wide?'Voir les trois écrans':'Agrandir';
-  $('emp').innerHTML=S.team.map(p=>`<option value="${p.id}" ${p.id===S.emp?'selected':''}>${p.name}</option>`).join('');
+  $('emp').innerHTML=S.team.map(p=>`<option value="${p.id}" ${p.id===S.emp?'selected':''}>${p.name}${p.off?' (parti)':''}</option>`).join('');
   put('client',client());put('gerant',gerant());put('employe',employe());
   $('feed').innerHTML=S.log.slice(0,7).map(l=>`<li><span>${hm(l.t)}</span><b>${esc(l.e)}</b><span>${esc(l.d)}${l.isNew?' <em>nouveau</em>':''}</span></li>`).join('');
   $('toast').textContent=S.toast;
@@ -498,24 +590,37 @@ const ACT={
   amount:c=>{S.cl.c=+c;S.cl.other=''},to:k=>{S.cl.to=k},who:k=>{S.cl.who=k},how:k=>{S.cl.pay=k},n:d=>{S.cl.n=Math.min(8,Math.max(1,S.cl.n+ +d))},
   pay,again:newForm,part:()=>{S.cl.i++;S.cl.step='form';pay()},receipt:()=>{S.cl.receipt=true},
   sendmsg:()=>{const t=S.tips.find(t=>t.id===S.cl.tip),m=S.cl.msg.trim();if(!m||!t)return say('Écrivez d’abord un petit mot.');t.msg=m;S.cl.sent=true},
-  close:closeDay,nextday:nextDay,mode:k=>{S.draft.mode=k},direct:v=>{S.draft.direct=+v},apply:()=>{S.nextRule={...S.draft};note('policy.updated',`${RULES[S.draft.mode]} · au prochain service`,1);say('Règle enregistrée pour le prochain service.')},
+  close:closeDay,nextday:nextDay,mode:k=>{S.draft.mode=k},lvl:(k,id,d)=>{const o=S.draft[k];o[id]=Math.min(k==='pct'?100:9,Math.max(0,(o[id]??(k==='pct'?0:1))+ +d))},
+  fill:()=>{const l=S.roles.filter(x=>S.draft.pct[x.id]>0);if(!l.length)return say('Donnez d’abord un pourcentage à un rôle.');S.draft.pct=Object.fromEntries(split(100,l,x=>S.draft.pct[x.id],0).map(x=>[x.id,x.c]))},
+  edit:id=>{S.edit=id||null},hire:()=>{const name=clean($('newname').value),rid=$('newrole').value;if(!name)return say('Écrivez un prénom.');if(S.team.some(p=>p.name.toLowerCase()===name.toLowerCase()))return say(`${name} existe déjà dans l’équipe.`);
+    const p={id:'p'+(++S.seq),name,rid,sh:sh(null,null),kyc:false,iban:String(1000+S.seq*37%9000),auto:false};if(!S.closed)p.sh[S.view].on=true;S.team.push(p);$('newname').value='';note('team.member_added',`${name} · ${named(p,S.roles).role}`,1);say(`${name} est dans l’équipe. Son identité reste à vérifier.`)},
+  leave:id=>{const p=person(id);p.off=true;for(const sv of SV)p.sh[sv].on=false;S.edit=null;if(S.cl.who===id)S.cl.who=null;note('team.member_left',`${p.name} · solde gardé`,1);say(`${p.name} quitte l’équipe et garde son solde.`)},
+  back:id=>{person(id).off=false;say(`${person(id).name} est de retour.`)},
+  sameteam:()=>{const l=[...S.past.map(x=>x.d),...Object.keys(HIST).map(Number)].filter(d=>d<S.day).sort((a,b)=>b-a).map(d=>S.past.find(x=>x.d===d)||HIST[d]).find(x=>x.team.some(p=>p.sh[S.view].on));if(!l)return;for(const p of S.team){const o=l.team.find(x=>x.id===p.id);if(!p.off)p.sh[S.view]=o?{...o.sh[S.view]}:{...p.sh[S.view],on:false}}say(`Équipe du ${dayName(l.d,{weekday:'long'})} reprise pour le ${S.view}.`)},
+  newrole:()=>{S.roles.push({id:'r'+(++S.seq),name:'Nouveau rôle',group:'salle'});say('Donnez-lui un nom, puis ses points ou son pourcentage dans Partage.')},
+  delrole:id=>{if(S.roles.length<2||S.team.some(p=>p.rid===id&&!p.off))return;S.roles=S.roles.filter(x=>x.id!==id);for(const p of S.team)if(p.rid===id)p.rid=S.roles[0].id;for(const q of [S.draft,S.nextRule])if(q){delete q.pct[id];delete q.pts[id]}},apply:()=>{S.nextRule=structuredClone(S.draft);note('policy.updated',`${RULES[S.draft.mode]} · dès demain`,1);say('Règle enregistrée, elle commence demain.')},
   decide:(id,y)=>decide(id,y==='1'),ask:id=>{note('reconcile.requested','le gérant redemande au prestataire',1);confirmTip(id,'reconciliation')},
-  req:(id,y)=>{const r=S.requests.find(r=>r.id===id);r.st=y==='1'?'yes':'no';if(y==='1')Object.assign(person(r.emp),{in:r.in,out:r.out});note('presence.correction',y==='1'?'acceptée par le gérant':'refusée par le gérant',1)},
-  open:d=>{d=+d;const o=S.cfg.off;S.cfg.off=o.includes(d)?o.filter(x=>x!==d):[...o,d]},
-  days:k=>{S.days=+k;S.pick=null},pick:d=>{S.pick=S.pick===+d?null:+d},wide:()=>{S.wide=!S.wide},tryhours:()=>{S.draft={...S.rule,mode:'hours'};S.mtab='rules'},
+  req:(id,y)=>{const r=S.requests.find(r=>r.id===id);r.st=y==='1'?'yes':'no';if(y==='1')Object.assign(person(r.emp).sh[r.sv],{in:r.in,out:r.out});note('presence.correction',y==='1'?'acceptée par le gérant':'refusée par le gérant',1)},
+  view:sv=>{S.view=sv},assign:(id,sv)=>assign(id,sv),move:id=>{const t=tipBy(id);assign(id,t.sv==='midi'?'soir':'midi')},svf:k=>{S.svf=k;S.pick=null},
+  days:k=>{S.days=+k;S.pick=null},pick:d=>{S.pick=S.pick===+d?null:+d},wide:()=>{S.wide=!S.wide},tryhours:()=>{S.draft={...structuredClone(S.rule),mode:'hours'};S.mtab='rules'},
   usepreset:c=>{const p=S.cfg.presets,all=period(S.days,0).ok,n=p.map(v=>all.filter(t=>t.c===v).length);p[n.indexOf(Math.min(...n))]=+c;p.sort((a,b)=>a-b);if(S.cl.step==='form'&&!S.cl.other)S.cl.c=p[1];note('restaurant.updated','montants proposés : '+p.map(eur).join(', '),1);say('Le client voit déjà les nouveaux montants.')},
   copy:()=>{const csv='Personne;Services;Total\n'+payroll().map(x=>`${x.p.name};${x.n};${(x.c/100).toFixed(2).replace('.',',')}`).join('\n');navigator.clipboard?.writeText(csv).then(()=>{say('Copié : collez dans un tableur.');$('toast').textContent=S.toast},()=>{say('Copie refusée par le navigateur.');$('toast').textContent=S.toast})},
   payout:()=>payout(S.emp),kyc:()=>{person(S.emp).kyc=true;note('identity.verified',person(S.emp).name,1);S.etab='home'},
-  fix:()=>{S.fix=S.emp},sendfix:()=>{const a=$('fin').value,b=$('fout').value;if(!a||!b||toMin(b)<=toMin(a))return say('Vérifie les deux heures.');S.requests.push({id:'r'+(++S.seq),emp:S.emp,in:toMin(a),out:toMin(b),st:'open'});S.fix=null;S.mtab='team';note('presence.correction_requested',person(S.emp).name,1)}
+  fix:sv=>{S.fix=S.emp+sv},sendfix:()=>{const a=$('fin').value,b=$('fout').value;if(!a||!b||toMin(b)<=toMin(a))return say('Vérifie les deux heures.');S.requests.push({id:'r'+(++S.seq),emp:S.emp,sv:S.fix.slice(S.emp.length),in:toMin(a),out:toMin(b),st:'open'});S.view=S.fix.slice(S.emp.length);S.fix=null;S.mtab='team';note('presence.correction_requested',person(S.emp).name,1)}
 };
 const CHG={
   other:v=>{S.cl.other=v.trim();const c=Math.round(parseFloat(v.replace(',','.'))*100);S.cl.c=v.trim()?(c>0?c:0):S.cfg.presets[1]},
-  here:(v,e,id)=>{person(id).here=e.checked},kon:(v,e)=>{S.draft.barOn=e.checked},kpc:v=>{S.draft.bar=+v},choose:(v,e)=>{S.cfg.choose=e.checked;if(S.cl.step==='form')S.cl.to='all'},one:(v,e)=>{S.cfg.one=e.checked;if(S.cl.step==='form')S.cl.to='all'},
+  here:(v,e,id)=>{person(id).sh[S.view].on=e.checked},open:(v,e,d,sv)=>{S.cfg.open[d][sv]=e.checked},clock:v=>{if(v)setClock(+v)},
+  hours:(v,e,sv,k)=>{if(!v)return;const h=structuredClone(S.cfg.hours);h[sv][k]=toMin(v);if(h.midi.from<h.midi.to&&h.midi.to<=h.soir.from&&h.soir.from<h.soir.to)S.cfg.hours=h;else say('Les deux services ne peuvent pas se chevaucher.')},noop:()=>{},direct:v=>{S.draft.direct=+v},
+  pname:(v,e,id)=>{const n=clean(v);if(!n||S.team.some(p=>p.id!==id&&p.name.toLowerCase()===n.toLowerCase()))return say('Prénom vide ou déjà pris.');person(id).name=n},prole:(v,e,id)=>{person(id).rid=v;note('team.role_changed',`${person(id).name} · ${named(person(id),S.roles).role}`,1)},
+  ptime:(v,e,id,k)=>{if(!v)return;const w={...person(id).sh[S.view],[k]:toMin(v)};if(w.out<=w.in)return say('L’heure de départ doit être après l’arrivée.');person(id).sh[S.view]={...w,on:true}},
+  rname:(v,e,id)=>{const n=clean(v),x=S.roles.find(x=>x.id===id);if(n)x.name=n;else say('Donnez un nom au rôle.')},rgroup:(v,e,id)=>{S.roles.find(x=>x.id===id).group=v},
+  choose:(v,e)=>{S.cfg.choose=e.checked;if(S.cl.step==='form')S.cl.to='all'},one:(v,e)=>{S.cfg.one=e.checked;if(S.cl.step==='form')S.cl.to='all'},
   preset:(v,e,i)=>{const c=Math.round(parseFloat(v.replace(',','.'))*100);if(c>=100&&c<=50000){S.cfg.presets[i]=c;if(S.cl.step==='form'&&!S.cl.other)S.cl.c=S.cfg.presets[1]}else say('Entre 1 € et 500 €.')},
   dayend:v=>{S.cfg.dayEnd=+v},auto:(v,e)=>{person(S.emp).auto=e.checked}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const [k,...a]=b.dataset.a.split(':');S.toast='';ACT[k](...a);draw()});
-document.addEventListener('change',e=>{if(e.target.id==='emp'){S.emp=e.target.value;S.fix=null;return draw()}const c=e.target.dataset?.c;if(!c)return;const [k,a]=c.split(':');CHG[k](e.target.value,e.target,a);draw()});
+document.addEventListener('change',e=>{if(e.target.id==='emp'){S.emp=e.target.value;S.fix=null;return draw()}const c=e.target.dataset?.c;if(!c)return;const [k,...a]=c.split(':');S.toast='';CHG[k](e.target.value,e.target,...a);draw()});
 document.addEventListener('input',e=>{if(e.target.dataset?.i==='msg')S.cl.msg=e.target.value;if(e.target.id==='other'){CHG.other(e.target.value);const b=document.querySelector('#client [data-a=pay]');if(b)b.textContent=b.textContent.split(' · ')[0]+' · '+eur(parts()[S.cl.i]||0)}});
 const tip=e=>{const t=e.target.closest?.('[data-tip]'),el=$('tip');el.textContent=t?t.dataset.tip:'';if(!t)return;const b=t.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientX?e.clientY:b.top;el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x-el.offsetWidth/2))+'px';el.style.top=Math.max(8,y-el.offsetHeight-14)+'px'};
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')tip(e)});document.addEventListener('focusin',tip);document.addEventListener('focusout',()=>{$('tip').textContent=''});
