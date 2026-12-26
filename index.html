@@ -127,6 +127,13 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-c
 .op{grid-column:span 12;background:var(--card);color:var(--tx);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .op h3{font-size:15px}.op .m{color:var(--mu);font-size:13px}#obs .op code{overflow-wrap:anywhere;font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--mu)}
 .ok5{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:span 12}.ok5 .op{gap:2px;grid-column:auto}.ok5 b{font-size:28px;line-height:1.15}
+#obs .prob{background:#fff;color:var(--ink);border-color:#cdbfd5;font-size:15px;min-height:44px}
+.enq{display:grid;gap:10px;margin:12px 0}#obs .enq button{display:block;text-align:left;background:var(--card);border-color:var(--card);padding:12px 14px;min-height:92px;font-size:15px;line-height:1.4}#obs .enq button b{display:block;color:var(--vi);font-size:14px;margin-bottom:2px}#obs .enq.bad button{border-color:#ff7a70;border-width:2px}#obs .enq button[aria-pressed=true]{background:#2c1740;color:var(--tx);box-shadow:inset 0 -4px 0 var(--vi)}
+.fin{background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;font-size:15px;display:grid;gap:4px}
+.ot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}#obs .ot button{background:#fff;color:var(--ink);border-color:#cdbfd5;font-size:17px;font-weight:600;min-height:50px}#obs .ot button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.tip2{font-size:15px;color:var(--tx);background:#2c1740;border-radius:10px;padding:10px 12px}.miss{border:2px dashed #ff7a70;color:#ffb4ab;border-radius:10px;padding:10px 12px;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.key i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:4px;margin-right:6px}
+@media(min-width:900px){.enq{grid-template-columns:repeat(4,1fr)}.enq~.ot{display:none}}
 .hot{background:#6d1420}.hot .m,.hot code{color:#ffd9d6}
 .ch{position:relative;height:130px;margin-top:8px;margin-left:44px;border-bottom:1px solid var(--ln)}.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ch .y{position:absolute;left:-44px;width:38px;text-align:right;font-size:13px;color:var(--mu);transform:translateY(-50%)}.ch .g{position:absolute;left:0;right:0;border-top:1px solid var(--ln)}
@@ -268,7 +275,7 @@ function fresh(){
   ledger.sort((a,b)=>a.day-b.day);
   const T=[[1000,1289,8,'Merci pour le conseil du vin !'],[500,1271,3],[800,1262,11],[2000,1249,6,'Très belle soirée, service parfait.'],[300,1236,2],[1000,1221,9],[500,1206,4]],M=[[500,858,5,'Le plat du jour était parfait.'],[200,846,3],[1000,829,7],[500,812,10],[800,793,2],[300,771,4]];
   return {run:1,tab:'client',mtab:'service',etab:'home',emp:'alice',lang:'fr',showNew:false,day:0,clock:1300,closed:false,seq:100,
-    rule,draft:structuredClone(RULE),nextRule:null,roles:structuredClone(ROLES),edit:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,hours:{midi:{from:690,to:900},soir:{from:1110,to:1470}},open:openDays()},team,past:[],late:[],obs:false,traces:[],olog:[],tr:null,lq:'',lv:'all',fired:{},view:'soir',svf:'all',days:7,pick:null,wide:false,
+    rule,draft:structuredClone(RULE),nextRule:null,roles:structuredClone(ROLES),edit:null,cfg:{presets:[200,500,1000],dayEnd:5,choose:true,one:true,hours:{midi:{from:690,to:900},soir:{from:1110,to:1470}},open:openDays()},team,past:[],late:[],obs:false,ot:'m',traces:[],olog:[],tr:null,lq:'',lv:'all',fired:{},view:'soir',svf:'all',days:7,pick:null,wide:false,
     tips:[...T.map(x=>[...x.slice(0,3),x[3]||'','soir']),...M.map(x=>[...x.slice(0,3),x[3]||'','midi'])].map(([c,t,table,msg,sv],i)=>({id:'t'+(90-i),c,to:'all',table,t,sv,st:'ok',msg})),
     closings,ledger,requests:[],inc:null,fix:null,
     cl:{step:'form',c:500,other:'',to:'all',who:null,pay:'phone',tip:null,msg:'',sent:false,receipt:false},
@@ -289,8 +296,8 @@ const go=tab=>{if(S.obs)return;S.tab=tab;if(matchMedia('(max-width:1099px)').mat
 const hex=n=>((n*2654435761)>>>0).toString(16).padStart(8,'0');
 const ms=v=>v<1000?Math.round(v)+' ms':v<60000?(v/1000).toFixed(1).replace('.',',')+' s':Math.floor(v/60000)+' min '+Math.round(v%60000/1000)+' s';
 const stamp=t=>{const d=Math.floor(t)%86400000,p=(n,l=2)=>String(n).padStart(l,'0');return p(Math.floor(d/3600000))+':'+p(Math.floor(d/60000)%60)+':'+p(Math.floor(d/1000)%60)+'.'+p(d%1000,3)};
-const M={req:[],delay:[],pend:[]};
-{let a=77;const q=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<30;i++){M.req.push(Math.round(11+q()*9));M.delay.push(1.3+q()*1.5);M.pend.push(q()<.25?1:0)}M.pend[29]=0}
+const M={req:[],delay:[],pend:[],p50:[],p95:[],p99:[],err:[]};
+{let a=77;const q=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<30;i++){M.req.push(Math.round(11+q()*9));M.delay.push(1.3+q()*1.5);M.pend.push(q()<.25?1:0);M.p50.push(36+q()*8);M.p95.push(95+q()*45);M.p99.push(160+q()*80);M.err.push(0)}M.pend[29]=0}
 const olog=(T,off,lv,svc,ev,x)=>{S.olog.unshift({t:T.at+off,lv,svc,ev,x,id:T.id});S.olog.length=Math.min(S.olog.length,90)};
 function traceTip(state,t){
   const n=state.traces.length+state.seq,T={id:t.id,kind:'tip',c:t.c,at:state.day*864e5+t.t*60000+(n*7919)%50000,st:'pending',g:[]},r1=hex(n);
@@ -308,7 +315,7 @@ const spanTip=(t,f)=>{const T=S.traces.find(x=>x.id===t);if(T)f(T)};
 function tick(){
   const p=S.tips.filter(t=>t.st==='pending').length;
   for(const k in M)M[k].shift();
-  M.req.push(Math.round(11+Math.random()*9)+p*6);M.delay.push(1.3+Math.random()*1.5);M.pend.push(p);
+  M.req.push(Math.round(11+Math.random()*9)+p*6);M.delay.push(1.3+Math.random()*1.5);M.pend.push(p);M.p50.push(36+Math.random()*8);M.p95.push(95+Math.random()*45);M.p99.push(160+Math.random()*80);M.err.push(0);
   for(const t of S.tips)if(t.st==='pending')t.age=(t.age||0)+1;
   if(S.obs){const a=document.activeElement?.id;if(a!=='lq')draw()}
 }
@@ -320,25 +327,43 @@ function alerts(){
     row('lost','Webhook abandonné par le prestataire','webhook_abandoned_total > 0',lost,false,'retrouvé'),
     row('held','Montant différent à vérifier','tips_held > 0',held>0,false,'décidé'),
     row('bank','Virement refusé par la banque','payouts_failed_total > 0',bank>0,false),
-    row('5xx','Plus de 1 % d’erreurs 5xx','http_requests_total{status=5xx}',false,false)];
+    row('5xx','Plus de 1 % d’erreurs 5xx','http_errors_ratio > 0.01',Math.max(...M.err.slice(-4))>1,false),
+    row('p99','API lente : p99 au-dessus de 1 s','http_duration_p99 > 1',Math.max(...M.p99.slice(-4))>1000,false)];
 }
+/* chaque problème : ce que dit la métrique, la trace, le log, puis la cause et l'action */
+const PROB={
+  webhook:['Webhook perdu','Un paiement reste en attente plus d’une minute.','La partie « Recevoir le webhook » manque.','webhook.delivery_failed, six fois, avec ECONNREFUSED.','L’API ne répondait pas quand le prestataire a appelé.','Rien à faire : le job redemande et confirme le paiement.'],
+  amount:['Montant différent','Un paiement est à vérifier.','L’étape « comparer le montant » est rouge.','tip.anomaly : attendu 1000, reçu 800.','Le prestataire a confirmé un autre montant.','Le gérant accepte ou rembourse, dans « À vérifier ».'],
+  slow:['API lente','p99 monte à 2,4 s, mais p50 reste à 40 ms.','INSERT tips prend presque tout le temps.','db.slow_query : la requête attend un verrou.','Une autre transaction bloque la table, par exemple une migration.','Raccourcir cette transaction et fixer un lock_timeout.'],
+  e500:['Erreur 500','Les erreurs 5xx passent à 5 %.','INSERT tips est rouge, et rien ne suit.','db.unavailable, puis unexpected_error.','La base ne répond pas.','Relancer la base. Le client réessaie avec la même clé : il ne paie pas deux fois.'],
+  bank:['Virement refusé','Un virement est refusé.','UPDATE payouts passe à « failed ».','payout.failed, raison : invalid_iban.','L’IBAN de l’employé n’est plus valable.','Le montant est déjà rendu. L’employé corrige son IBAN.']};
 function obsView(){
-  const A=alerts(),red=A.filter(a=>a.s==='r').length,p=S.tips.filter(t=>t.st==='pending').length,ok=S.tips.filter(t=>t.st==='ok').length,all=S.tips.filter(t=>t.st!=='pending').length,rec=S.traces.filter(t=>t.how==='reconciliation').length;
-  const last=M.delay.at(-1),top=Math.max(4,...M.delay),rmax=Math.max(20,...M.req),pmax=Math.max(2,...M.pend),ago=i=>i===29?'maintenant':`il y a ${29-i} min`;
-  const chart=(arr,max,f,line)=>`<div class="ch"><div class="g" style="top:0"></div><div class="g" style="top:50%"></div><span class="y" style="top:0">${f(max)}</span><span class="y" style="top:50%">${f(max/2)}</span><span class="y" style="top:100%">0</span>${line?`<svg viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${arr.map((v,i)=>i*10+','+(100-v/max*100)).join(' ')}" fill="none" stroke="#c79ade" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`:`<div class="cb">${arr.map(v=>`<i style="height:${v/max*100}%"></i>`).join('')}</div>`}<div class="hit">${arr.map((v,i)=>`<i data-tip="${ago(i)} : ${f(v)}"></i>`).join('')}</div></div>`;
-  const kpi=(l,v,q,hot)=>`<div class="op ${hot?'hot':''}"><span class="m">${l}</span><b class="num" data-k="o-${q}">${v}</b><code>${q}</code></div>`;
-  const T=S.traces.find(t=>t.id===S.tr)||S.traces[0],q=S.lq.toLowerCase();
-  const logs=S.olog.filter(l=>(S.lv==='all'||l.lv===S.lv)&&(!q||(l.ev+' '+l.x+' '+l.svc+' tipid '+l.id).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t).slice(0,14);
-  return `<div class="oh"><div><h2 data-new>Observabilité</h2><p style="font-size:15px">Une alerte dit qu’il y a un problème, la trace dit où, les logs disent pourquoi.</p></div><p style="font-size:14px;max-width:520px">Données simulées. En vrai : Prometheus pour les métriques, Tempo pour les traces, Loki pour les logs, Grafana pour tout afficher.</p></div>
-  <div class="og"><div class="ok5">${kpi('Alertes actives',red,'alerts_firing',red)}${kpi('Paiements en attente',p,'tips_pending',A[0].s==='r')}${kpi('Délai du webhook',last.toFixed(1).replace('.',',')+' s','webhook_delay_seconds')}${kpi('Paiements réussis',(all?Math.round(ok/all*100):100)+' %','tips_success_ratio')}${kpi('Retrouvés par le job',rec,'reconcile_recovered')}${kpi('Erreurs 5xx','0 %','http_5xx_ratio')}</div>
-    <div class="op w4"><h3>Délai entre paiement et confirmation</h3><code>webhook_delay_seconds</code>${chart(M.delay,top,v=>v<10?v.toFixed(1).replace('.',',')+' s':Math.round(v)+' s',1)}<span class="m">30 dernières minutes</span></div>
-    <div class="op w4"><h3>Requêtes par minute</h3><code>http_requests_total</code>${chart(M.req,rmax,v=>String(Math.round(v)))}<span class="m">30 dernières minutes</span></div>
-    <div class="op w4"><h3>Paiements en attente</h3><code>tips_pending</code>${chart(M.pend,pmax,v=>String(Math.round(v)))}<span class="m">Doit revenir à zéro</span></div>
-    <div class="op w7"><div class="row" style="flex-wrap:wrap"><h3>Trace d’un paiement</h3><span class="m">tipId ${T?T.id:''}</span></div><div class="wrap">${S.traces.slice(0,5).map(t=>`<button data-a="trace:${t.id}" aria-pressed="${T===t}">${t.kind==='tip'?'':'Virement '}${eur(t.c)} · ${{ok:t.end?ms(t.end):'ok',pending:'en cours',held:'à vérifier',failed:'refusé'}[t.st]}</button>`).join('')}</div>
-      ${T?T.g.map(g=>g.gap?`<p class="gp">${g.gap}</p>`:`<div><p class="row" style="font-size:14px"><b>${g.h}</b><code>${g.rid.startsWith('job')?g.rid:'requestId '+g.rid} · ${ms(g.total)}</code></p>${g.sp.map(([v,n,a,d,e])=>`<div class="sp ${e?'e':''}"><code>${v}</code><span>${e?'✗ ':''}${n}</span><div class="bx"><i style="left:${Math.min(98,a/g.total*100)}%;width:${d/g.total*100}%"></i></div><span class="num">${ms(d)}</span></div>`).join('')}</div>`).join(''):''}</div>
-    <div class="op w5"><h3>Alertes</h3><div>${A.map(a=>`<div class="al"><span>${a.n}</span><span class="st ${a.s}">${a.l}</span><code style="grid-column:1/-1">${a.why}</code></div>`).join('')}</div><span class="m">Une alerte part à l’astreinte avec le lien vers la trace.</span></div>
-    <div class="op"><div class="row" style="flex-wrap:wrap"><h3>Logs</h3><div class="wrap" style="flex:1 1 260px;justify-content:flex-end"><input id="lq" data-c="lq" value="${esc(S.lq)}" placeholder="tipId, requestId, événement…" aria-label="Filtrer les logs" style="max-width:280px">${['all','info','warn','error'].map(k=>`<button data-a="lv:${k}" aria-pressed="${S.lv===k}">${k==='all'?'tout':k}</button>`).join('')}${S.lq?'<button data-a="clearlog">Effacer le filtre</button>':''}</div></div>
-      <div class="lg">${logs.map(l=>`<button data-a="trace:${l.id}"><span class="t">${stamp(l.t)}</span><span class="${l.lv}">${l.lv}</span><span class="s">${l.svc}</span><span>${esc(l.ev)} <span class="t">${esc(l.x)}</span></span></button>`).join('')||'<p class="m">Aucune ligne pour ce filtre.</p>'}</div></div></div>`;
+  const A=alerts(),p=S.tips.filter(t=>t.st==='pending').length,at=k=>M[k].at(-1);
+  const T=S.traces.find(t=>t.id===S.tr)||S.traces[0],B=S.traces.find(t=>t.why),P=B&&PROB[B.why],open=B&&{webhook:[0,1],amount:[2],bank:[3],e500:[4],slow:[5]}[B.why].some(i=>A[i].s!=='g'),ot=S.ot;
+  const ago=i=>i===29?'maintenant':`il y a ${29-i} min`,dms=v=>v<1000?Math.round(v)+' ms':(v/1000).toFixed(1).replace('.',',')+' s';
+  const frame=(max,f,body,tip)=>`<div class="ch"><div class="g" style="top:0"></div><div class="g" style="top:50%"></div><span class="y" style="top:0">${f(max)}</span><span class="y" style="top:50%">${f(max/2)}</span><span class="y" style="top:100%">0</span>${body}<div class="hit">${M.req.map((_,i)=>`<i data-tip="${ago(i)} : ${tip(i)}"></i>`).join('')}</div></div>`;
+  const lines=(max,l)=>`<svg viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true">${l.map(([k,c,w])=>`<polyline points="${M[k].map((v,i)=>i*10+','+(100-v/max*100)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+  const bars=(k,max)=>`<div class="cb">${M[k].map(v=>`<i style="height:${v/max*100}%"></i>`).join('')}</div>`;
+  const kpi=(l,v,why,hot,k)=>`<div class="op ${hot?'hot':''}"><span class="m">${l}</span><b class="num" data-k="o-${k}">${v}</b><span class="m">${why}</span></div>`;
+  const lmax=Math.max(400,...M.p99),emax=Math.max(5,...M.err),pmax=Math.max(2,...M.pend),dmax=Math.max(4,...M.delay),LC=[['p50','#8f62a6',2],['p95','#bf86d4',2],['p99','#f6dcfd',3]];
+  const metrics=()=>`<div class="og"><div class="ok5">${kpi('Latence p99',dms(at('p99')),'1 requête sur 100 est plus lente',at('p99')>1000,'p99')}${kpi('Latence p95',dms(at('p95')),'5 requêtes sur 100 sont plus lentes',false,'p95')}${kpi('Latence p50',dms(at('p50')),'la moitié est plus rapide',false,'p50')}${kpi('Erreurs 5xx',at('err').toFixed(0)+' %','doit rester sous 1 %',at('err')>1,'err')}${kpi('Requêtes',at('req')+' / min','le trafic normal',false,'req')}${kpi('Paiements en attente',p,'doit revenir à zéro',A[0].s==='r','pend')}</div>
+    <div class="op w7"><h3>Temps de réponse de l’API</h3><div class="key">${LC.slice().reverse().map(([k,c])=>`<span><i style="background:${c}"></i>${k} ${dms(at(k))}</span>`).join('')}</div>${frame(lmax,dms,lines(lmax,LC),i=>['p99','p95','p50'].map(k=>k+' '+dms(M[k][i])).join(', '))}<span class="m">30 dernières minutes. Une moyenne cacherait les requêtes lentes, le p99 les montre.</span></div>
+    <div class="op w5"><h3>Alertes</h3><div>${A.map(a=>`<div class="al"><span>${a.n}</span><span class="st ${a.s}">${a.l}</span></div>`).join('')}</div></div>
+    <div class="op w4"><h3>Erreurs 5xx</h3>${frame(emax,v=>Math.round(v)+' %',bars('err',emax),i=>M.err[i].toFixed(0)+' %')}</div>
+    <div class="op w4"><h3>Paiements en attente</h3>${frame(pmax,v=>String(Math.round(v)),bars('pend',pmax),i=>M.pend[i])}</div>
+    <div class="op w4"><h3>Délai du webhook</h3>${frame(dmax,v=>v<10?v.toFixed(1).replace('.',',')+' s':Math.round(v)+' s',lines(dmax,[['delay','#c79ade',2]]),i=>M.delay[i].toFixed(1).replace('.',',')+' s')}</div></div>`;
+  const label=t=>`${t.kind==='tip'?'':'Virement '}${eur(t.c)} · ${{ok:t.end?ms(t.end):'ok',pending:'en cours',held:'à vérifier',failed:'refusé',error:'erreur 500'}[t.st]}`;
+  const trace=()=>`<div class="og"><div class="op"><p class="tip2">Cherchez trois choses : une étape <b>rouge</b>, une étape <b>trop longue</b>, ou une étape qui <b>manque</b>.</p><div class="wrap">${S.traces.slice(0,6).map(t=>`<button data-a="trace:${t.id}" aria-pressed="${T===t}">${label(t)}</button>`).join('')}</div>
+    ${T?T.g.map(g=>g.gap?`<p class="gp">${g.gap}</p>`:`<div><p class="row" style="font-size:15px"><b>${g.h}</b><code>${g.rid.startsWith('job')?g.rid:'requestId '+g.rid} · ${ms(g.total)}</code></p>${g.sp.map(([v,n,a,d,e])=>`<div class="sp ${e?'e':''}"><code>${v}</code><span>${e?'✗ ':''}${n}</span><div class="bx"><i style="left:${Math.min(98,a/g.total*100)}%;width:${d/g.total*100}%"></i></div><span class="num">${ms(d)}</span></div>`).join('')}</div>`).join(''):''}
+    ${T&&T.st==='pending'&&T.lost?'<p class="miss">✗ Recevoir le webhook : cette étape manque</p>':''}</div></div>`;
+  const q=S.lq.toLowerCase(),logs=S.olog.filter(l=>(S.lv==='all'||l.lv===S.lv)&&(!q||(l.ev+' '+l.x+' '+l.svc+' tipid '+l.id).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t).slice(0,16);
+  const log=()=>`<div class="og"><div class="op"><p class="tip2">Filtrez d’abord par <b>error</b>. Puis cherchez l’id du paiement pour lire toute son histoire.</p><div class="wrap"><input id="lq" data-c="lq" value="${esc(S.lq)}" placeholder="tipId, requestId, événement…" aria-label="Filtrer les logs" style="flex:1 1 220px;width:auto">${['all','info','warn','error'].map(k=>`<button data-a="lv:${k}" aria-pressed="${S.lv===k}">${k==='all'?'tout':k}</button>`).join('')}${T?`<button data-a="only:${T.id}">Seulement ${T.id}</button>`:''}${S.lq?'<button data-a="clearlog">Effacer</button>':''}</div>
+    <div class="lg">${logs.map(l=>`<button data-a="trace:${l.id}"><span class="t">${stamp(l.t)}</span><span class="${l.lv}">${l.lv}</span><span class="s">${l.svc}</span><span>${esc(l.ev)} <span class="t">${esc(l.x)}</span></span></button>`).join('')||'<p class="m">Aucune ligne pour ce filtre.</p>'}</div><code>docker compose logs api payment-provider | grep ${esc(S.lq||T?.id||'')}</code></div></div>`;
+  const step=(n,k,t,x)=>`<button data-a="ot:${k}" aria-pressed="${ot===k}"><b>${n}. ${t}</b>${x}</button>`;
+  return `<div class="oh"><div><h2 data-new>Observabilité</h2><p style="font-size:15px">La métrique dit quoi, la trace dit où, les logs disent pourquoi.</p></div><p style="font-size:14px;max-width:460px">Données simulées. En vrai : Prometheus, Tempo, Loki et Grafana.</p></div>
+  <div class="wrap"><b>Provoquer un problème :</b>${Object.entries(PROB).map(([k,v])=>`<button class="prob" data-a="prob:${k}">${v[0]}</button>`).join('')}</div>
+  ${P?`<div class="enq ${open?'bad':''}">${step(1,'m','Métrique : quoi ?',P[1])}${step(2,'t','Trace : où ?',P[2])}${step(3,'l','Logs : pourquoi ?',P[3])}<div class="fin"><span class="st ${open?'r':'g'}" style="justify-self:start">${open?'en cours':'terminé'}</span><span><b>Cause :</b> ${P[4]}</span><span><b>Action :</b> ${P[5]}</span></div></div>`:'<p style="margin:10px 0 12px">Tout va bien. Provoquez un problème : l’enquête s’affiche ici, étape par étape.</p>'}
+  <div class="ot" role="group" aria-label="Vue">${[['m','Métriques'],['t','Trace'],['l','Logs']].map(([k,l])=>`<button data-a="ot:${k}" aria-pressed="${ot===k}">${l}</button>`).join('')}</div>${{m:metrics,t:trace,l:log}[ot]()}`;
 }
 /* trois paiements déjà passés, dont un retrouvé par la réconciliation */
 function seedObs(st){
@@ -362,19 +387,27 @@ function pay(){
   S.clock+=3;
   const c=k.c,id='t'+(++S.seq),inc=S.inc==='bank'?null:S.inc;
   if(inc)S.inc=null;
+  if(inc==='e500'){
+    const T=traceTip(S,{id:'req'+S.seq,c,t:S.clock}),g=T.g[0];Object.assign(T,{id:g.rid,st:'error',why:'e500'});S.tr=T.id;S.lq='';
+    g.total=14;g.sp=[['nginx','POST /tips · 500',0,14,1],['api','tips.service',2,11],['db','INSERT tips : connexion refusée',5,6,1]];M.err[29]=5;
+    olog(T,11,'error','api','db.unavailable',`requestId ${g.rid} ECONNREFUSED`);olog(T,13,'error','api','unexpected_error',`requestId ${g.rid} status 500 POST /tips`);
+    k.step='error';note('db.unavailable','rien n’est enregistré, le client peut réessayer');return;
+  }
   S.tips.unshift({id,c,to:k.to==='one'?'p:'+k.who:sv.sv?k.to:'all',table:12,t:S.clock,sv:sv.sv,after:!!sv.after,st:'pending',msg:''});if(sv.sv)S.view=sv.sv;
   k.tip=id;k.step='wait';k.msg='';k.sent=false;k.receipt=false;
   note('tip.created',`${eur(c)} · table 12${k.to==='one'?' · pour '+person(k.who).name:''} · pending`);note('tip.service_assigned',sv.sv?`${sv.sv} · équipe de ${team.filter(p=>p.here).length}${sv.after?' · après la fermeture':''}`:'hors des horaires, le gérant choisit',1);note('provider.payment_created',`tipId ${id}`);
   const T=traceTip(S,S.tips[0]),rq=T.g[0].rid;S.tr=id;S.lq='';olog(T,5,'info','api','tip.created',`tipId ${id} amountCents ${c} requestId ${rq}`);olog(T,22,'info','psp','payment.created',`reference ${id} requestId ${rq}`);olog(T,35,'info','api','provider.payment_created',`tipId ${id} requestId ${rq}`);
+  if(inc==='webhook'||inc==='amount')T.why=inc;
+  if(inc==='slow'){T.why='slow';const g=T.g[0];g.total=2412;g.sp=[['nginx','POST /tips',0,2412],['api','tips.service',2,2408],['db','INSERT tips : attend un verrou',5,2361,1],['psp','POST /payments',2380,20],['db','UPDATE provider_payment_id',2404,4]];M.p99[29]=2412;M.p95[29]=310;olog(T,2366,'warn','db','db.slow_query',`tipId ${id} durationMs 2361 waiting lock requestId ${rq}`)}
   if(inc==='webhook'){
-    later(2200,()=>{if(k.tip===id&&k.step==='wait')k.step='slow';note('webhook.abandoned','le prestataire abandonne, le pourboire reste pending');tipBy(id).lost=true;traceWait(T,'6 essais de webhook en 34 s, tous perdus');for(const [i,w] of [0,1000,3000,7000,15000,31000].entries())olog(T,1800+w,'warn','psp','webhook.delivery_failed',`tipId ${id} attempt ${i+1} ECONNREFUSED`);olog(T,34000,'error','psp','webhook.abandoned',`tipId ${id} attempts 6`)});
+    later(2200,()=>{if(k.tip===id&&k.step==='wait')k.step='slow';note('webhook.abandoned','le prestataire abandonne, le pourboire reste pending');tipBy(id).lost=true;T.lost=true;traceWait(T,'6 essais de webhook en 34 s, tous perdus');for(const [i,w] of [0,1000,3000,7000,15000,31000].entries())olog(T,1800+w,'warn','psp','webhook.delivery_failed',`tipId ${id} attempt ${i+1} ECONNREFUSED`);olog(T,34000,'error','psp','webhook.abandoned',`tipId ${id} attempts 6`)});
     later(9000,()=>confirmTip(id,'reconciliation',129600));
   }else if(inc==='amount')later(1500,()=>{
     const t=tipBy(id);t.st='held';t.recv=Math.max(100,c-200);if(t.recv===c)t.recv=c+200;k.step='held';
     traceWait(T,'1,6 s : la banque décide');traceEnd(T,'webhook',1600,true);olog(T,1607,'error','api','tip.anomaly',`tipId ${id} reason amount_mismatch expected ${c} received ${t.recv} requestId ${T.g.at(-1).rid}`);
     note('tip.anomaly',`amount_mismatch · attendu ${eur(c)}, reçu ${eur(t.recv)}`);note('tip.held','un humain doit décider',1);say('Montant différent : le gérant doit vérifier.');
   });
-  else later(1500,()=>confirmTip(id,'webhook'));
+  else later(inc==='slow'?3200:1500,()=>confirmTip(id,'webhook'));
 }
 function confirmTip(id,source,wait){
   const t=tipBy(id);if(!t||t.st!=='pending')return;
@@ -433,7 +466,7 @@ function payout(id){
   const p=person(id),c=balance(id);if(!p.kyc||c<=0)return;
   const row={id:'l'+(++S.seq),emp:id,kind:'payout',c:-c,day:S.day,st:'sent'},bad=S.inc==='bank';if(bad)S.inc=null;
   S.ledger.push(row);note('payout.created',`${eur(c)} · Idempotency-Key ${row.id}`,1);
-  const T={id:row.id,kind:'payout',c,at:(S.day+(S.closed?1:0))*864e5+S.clock*60000+(S.seq*7919)%50000,st:'pending',g:[{h:'Demander le virement',rid:hex(S.seq),total:52,sp:[['api','POST /payouts',0,52],['db','INSERT payouts + ledger',4,6],['psp','POST /payouts',14,31],['db','UPDATE provider_payout_id',47,4]]}]};
+  const T={id:row.id,kind:'payout',c,why:bad?'bank':'',at:(S.day+(S.closed?1:0))*864e5+S.clock*60000+(S.seq*7919)%50000,st:'pending',g:[{h:'Demander le virement',rid:hex(S.seq),total:52,sp:[['api','POST /payouts',0,52],['db','INSERT payouts + ledger',4,6],['psp','POST /payouts',14,31],['db','UPDATE provider_payout_id',47,4]]}]};
   S.traces.unshift(T);S.traces.length=Math.min(S.traces.length,8);S.tr=T.id;S.lq='';olog(T,10,'info','api','payout.created',`payoutId ${row.id} amountCents ${c} requestId ${T.g[0].rid}`);
   later(2600,()=>{
     traceWait(T,'2,6 s : la banque répond');T.g.push({h:'Recevoir le webhook',rid:hex(S.seq+1),total:12,sp:[['api','POST /webhooks/payout',0,12],['db','SELECT … FOR UPDATE',2,2],bad?['db','UPDATE payouts · failed',5,2,1]:['db','UPDATE payouts · paid',5,2],...(bad?[['db','INSERT ledger · montant rendu',8,3]]:[])]});T.st=bad?'failed':'ok';T.end=2600;olog(T,2600,bad?'error':'info','api',bad?'payout.failed':'payout.paid',`payoutId ${row.id}${bad?' reason invalid_iban':''} requestId ${T.g.at(-1).rid}`);
@@ -444,8 +477,8 @@ function payout(id){
 const toMin=v=>{const [h,m]=v.split(':').map(Number);return (h<6?h+24:h)*60+m};
 
 /* ---------- écran du client ---------- */
-const TXT={fr:{table:'Table 12',bill:'Votre addition',midi:'Ce midi',soir:'Ce soir',shut:'Le restaurant est fermé pour l’instant. Votre pourboire est gardé, et l’équipe le recevra.',round:'Arrondir à 50 €',other:'Autre montant (€)',who:'Pour qui ?',all:'Toute l’équipe',salle:'La salle',bar:'Le bar',one:'Une personne',pick:'Qui voulez-vous remercier ?',full:'reçoit tout.',half:'reçoit # %, l’équipe partage le reste.',how:'Payer avec',phone:'Mon téléphone',phone2:'Apple Pay, Google Pay',card:'Ma carte',pay:'Payer',wait:'Paiement en cours…',slow:'Nous vérifions avec votre banque',slow2:'Ne payez pas une deuxième fois. Cette page se met à jour toute seule.',held:'Paiement reçu, montant à vérifier',held2:'Le restaurant regarde et vous répond.',ref:'Vous êtes remboursé',ref2:'Le restaurant a annulé ce paiement.',thanks:'Merci !',goes:'vont à',word:'Un mot pour ',team:'l’équipe',send:'Envoyer',sent:'Message envoyé à ',receipt:'Voir mon reçu',again:'Nouveau pourboire',title:'Un pourboire pour l’équipe ?'},
-en:{table:'Table 12',bill:'Your bill',midi:'At lunch today',soir:'Tonight',shut:'The restaurant is closed right now. Your tip is kept, and the team will receive it.',round:'Round up to €50',other:'Other amount (€)',who:'Who is it for?',all:'Whole team',salle:'Service',bar:'Bar',one:'One person',pick:'Who would you like to thank?',full:'receives all of it.',half:'receives #%, the team shares the rest.',how:'Pay with',phone:'My phone',phone2:'Apple Pay, Google Pay',card:'My card',pay:'Pay',wait:'Payment in progress…',slow:'We are checking with your bank',slow2:'Please do not pay twice. This page updates by itself.',held:'Payment received, amount to check',held2:'The restaurant is looking into it.',ref:'You have been refunded',ref2:'The restaurant cancelled this payment.',thanks:'Thank you!',goes:'for',word:'A word for ',team:'the team',send:'Send',sent:'Message sent to ',receipt:'See my receipt',again:'New tip',title:'A tip for the team?'}};
+const TXT={fr:{table:'Table 12',bill:'Votre addition',midi:'Ce midi',soir:'Ce soir',shut:'Le restaurant est fermé pour l’instant. Votre pourboire est gardé, et l’équipe le recevra.',round:'Arrondir à 50 €',other:'Autre montant (€)',who:'Pour qui ?',all:'Toute l’équipe',salle:'La salle',bar:'Le bar',one:'Une personne',pick:'Qui voulez-vous remercier ?',full:'reçoit tout.',half:'reçoit # %, l’équipe partage le reste.',how:'Payer avec',phone:'Mon téléphone',phone2:'Apple Pay, Google Pay',card:'Ma carte',pay:'Payer',wait:'Paiement en cours…',slow:'Nous vérifions avec votre banque',slow2:'Ne payez pas une deuxième fois. Cette page se met à jour toute seule.',held:'Paiement reçu, montant à vérifier',held2:'Le restaurant regarde et vous répond.',err:'Le paiement n’est pas passé',err2:'Vous n’avez pas été débité. Vous pouvez réessayer.',retry:'Réessayer',ref:'Vous êtes remboursé',ref2:'Le restaurant a annulé ce paiement.',thanks:'Merci !',goes:'vont à',word:'Un mot pour ',team:'l’équipe',send:'Envoyer',sent:'Message envoyé à ',receipt:'Voir mon reçu',again:'Nouveau pourboire',title:'Un pourboire pour l’équipe ?'},
+en:{table:'Table 12',bill:'Your bill',midi:'At lunch today',soir:'Tonight',shut:'The restaurant is closed right now. Your tip is kept, and the team will receive it.',round:'Round up to €50',other:'Other amount (€)',who:'Who is it for?',all:'Whole team',salle:'Service',bar:'Bar',one:'One person',pick:'Who would you like to thank?',full:'receives all of it.',half:'receives #%, the team shares the rest.',how:'Pay with',phone:'My phone',phone2:'Apple Pay, Google Pay',card:'My card',pay:'Pay',wait:'Payment in progress…',slow:'We are checking with your bank',slow2:'Please do not pay twice. This page updates by itself.',held:'Payment received, amount to check',held2:'The restaurant is looking into it.',err:'The payment did not go through',err2:'You have not been charged. You can try again.',retry:'Try again',ref:'You have been refunded',ref2:'The restaurant cancelled this payment.',thanks:'Thank you!',goes:'for',word:'A word for ',team:'the team',send:'Send',sent:'Message sent to ',receipt:'See my receipt',again:'New tip',title:'A tip for the team?'}};
 
 function client(){
   const k=S.cl,x=TXT[S.lang],t=S.tips.find(t=>t.id===k.tip),btn=(a,on,label)=>`<button data-a="${a}" aria-pressed="${on}">${label}</button>`;
@@ -454,6 +487,7 @@ function client(){
   if(k.step==='wait')return mid(x.wait,eur(t.c),'<div class="ring"></div>');
   if(k.step==='slow')return mid(x.slow,x.slow2,'<div class="ring"></div>');
   if(k.step==='held')return mid(x.held,x.held2);
+  if(k.step==='error')return `${head}<div class="body"><div class="mid"><h2>${x.err}</h2><p class="grey">${x.err2}</p><button class="go" data-a="retry">${x.retry}</button></div></div>`;
   if(k.step==='refunded')return `${head}<div class="body"><div class="mid"><h2>${x.ref}</h2><p class="grey">${x.ref2}</p><button data-a="again">${x.again}</button></div></div>`;
   const dest=t?.to.startsWith('p:')?toTxt(t.to):x.team;
   if(k.step==='done'&&t)return `${head}<div class="body">
@@ -661,8 +695,8 @@ function draw(){
   document.body.classList.toggle('shownew',S.showNew);
   const mx=$('more')?.scrollLeft||0,nowT=times().filter(([t])=>t<=S.clock+3).at(-1)||times()[0];
   $('play').innerHTML='<div class="steps">'+[['s1','1. Le client laisse 10 €'],['s2',`2. Il est ${S.cfg.dayEnd} h, on clôture`],['s3','3. L’employé reçoit']].map(([a,l])=>`<button class="go" data-a="${a}">${l}</button>`).join('')
-    +'</div><div class="more" id="more"><span>Incidents</span>'+[['webhook','Webhook perdu'],['amount','Montant différent'],['bank','Virement refusé']].map(([k,l])=>`<button data-a="inc:${k}" aria-pressed="${S.inc===k}">${l}</button>`).join('')
-    +`<button data-a="obs" aria-pressed="${S.obs}">Observabilité</button><label class="at"><span>Il est</span><select id="clock" data-c="clock" aria-label="Heure de la démo">${S.closed?`<option value="" selected>${hm(S.clock)}, journée clôturée</option>`:''}${times().map(([t,l])=>`<option value="${t}" ${!S.closed&&l===nowT[1]?'selected':''}>${l}</option>`).join('')}</select></label><button data-a="shownew" aria-pressed="${S.showNew}">Nouveautés</button><button data-a="reset">Recommencer</button></div>`;$('more').scrollLeft=mx;
+    +'</div><div class="more" id="more">'+(S.obs?'':'<span>Incidents</span>')+(S.obs?[]:[['webhook','Webhook perdu'],['amount','Montant différent'],['bank','Virement refusé']]).map(([k,l])=>`<button data-a="inc:${k}" aria-pressed="${S.inc===k}">${l}</button>`).join('')
+    +`<button data-a="obs" aria-pressed="${S.obs}">${S.obs?'Revenir aux trois écrans':'Observabilité'}</button><label class="at"><span>Il est</span><select id="clock" data-c="clock" aria-label="Heure de la démo">${S.closed?`<option value="" selected>${hm(S.clock)}, journée clôturée</option>`:''}${times().map(([t,l])=>`<option value="${t}" ${!S.closed&&l===nowT[1]?'selected':''}>${l}</option>`).join('')}</select></label><button data-a="shownew" aria-pressed="${S.showNew}">Nouveautés</button><button data-a="reset">Recommencer</button></div>`;$('more').scrollLeft=mx;
   $('who').innerHTML=[['client','Client'],['gerant','Gérant'],['employe','Employé'],['obs','Technique']].map(([k,l])=>`<button style="padding-inline:4px;font-size:15px" data-a="tab:${k}" aria-current="${S.tab===k}">${l}</button>`).join('');
   document.body.classList.toggle('obs',S.obs);if(S.obs)$('obs').innerHTML=nb(obsView());
   document.querySelectorAll('.dev').forEach(d=>d.classList.toggle('on',d.dataset.dev===S.tab));
@@ -677,7 +711,8 @@ function draw(){
 }
 const newForm=()=>{Object.assign(S.cl,{step:'form',c:S.cfg.presets[1],other:'',to:'all',who:null,tip:null,msg:'',sent:false,receipt:false})};
 const ACT={
-  tab:k=>{S.obs=k==='obs';if(S.obs){S.tab=k;scrollTo(0,0)}else go(k)},obs:()=>{S.obs=!S.obs;S.tab=S.obs?'obs':'gerant';scrollTo(0,0)},trace:id=>{S.tr=id;S.lq=id},lv:k=>{S.lv=k},clearlog:()=>{S.lq=''},mtab:k=>{S.mtab=k},etab:k=>{S.etab=k},lang:k=>{S.lang=k},shownew:()=>{S.showNew=!S.showNew},
+  tab:k=>{S.obs=k==='obs';if(S.obs){S.tab=k;scrollTo(0,0)}else go(k)},obs:()=>{S.obs=!S.obs;S.tab=S.obs?'obs':'gerant';scrollTo(0,0)},trace:id=>{S.tr=id;S.ot='t'},only:id=>{S.lq=id;S.lv='all'},ot:k=>{S.ot=k;const B=S.traces.find(t=>t.why);if(B){S.tr=B.id;if(k==='l'&&!S.lq)S.lq=B.id}},retry:()=>{S.cl.step='form';pay()},
+  prob:k=>{if(['wait','slow'].includes(S.cl.step))return say('Un paiement est déjà en cours : attendez quelques secondes.');S.ot='m';S.lq='';S.lv='all';if(k==='bank'){const p=[person(S.emp),...S.team].find(p=>p.kyc&&!p.off&&balance(p.id)>0);if(!p)return say('Aucun solde à verser. Cliquez sur Recommencer.');S.inc='bank';return payout(p.id)}newForm();S.cl.c=1000;S.inc=k;pay()},lv:k=>{S.lv=k},clearlog:()=>{S.lq=''},mtab:k=>{S.mtab=k},etab:k=>{S.etab=k},lang:k=>{S.lang=k},shownew:()=>{S.showNew=!S.showNew},
   reset:()=>{const run=S.run+1,o=S.obs;S=seedObs(fresh());S.run=run;if(o){S.obs=true;S.tab='obs'}seen={}},
   inc:k=>{S.inc=S.inc===k?null:k;if(S.inc)say(k==='bank'?'Le prochain virement sera refusé. Allez chez l’employé.':'Le prochain paiement aura ce problème. Payez côté client.')},
   s1:()=>{S.wide=false;if(['wait','slow'].includes(S.cl.step))return;newForm();S.cl.c=1000;S.mtab='service';go('client');pay()},
